@@ -17,7 +17,8 @@
   --color-graphite: #2a2f38;
 
   --color-cobalt: #001ec9;
-  --color-cobalt-light: #4d63ff;
+  /* Dunkles Theme: mind. 4,6:1 auf allen dunklen Flächen (vorher #4d63ff, 4,1:1) */
+  --color-cobalt-light: #6a7bff;
   --color-cobalt-glow: rgba(36, 64, 240, 0.45);
   --color-cobalt-tint: rgba(0, 30, 201, 0.08);
 
@@ -43,7 +44,7 @@
 
   --color-text-on-carbon: #e8eaf0;
   --color-text-on-carbon-muted: #a9afbc;
-  --color-text-on-carbon-faint: #6e7480;
+  --color-text-on-carbon-faint: #828896; /* 5,0:1 auf #14181f (vorher 3,8:1) */
 
   --font-display: "Cantarell", system-ui, sans-serif;
   --font-sans: "Cantarell", system-ui, sans-serif;
@@ -80,7 +81,7 @@
 
   --color-text-on-carbon: #10131a;
   --color-text-on-carbon-muted: #5a6070;
-  --color-text-on-carbon-faint: #8a90a0;
+  --color-text-on-carbon-faint: #676d7c; /* 4,75:1 auf #f4f5f7, 5,3:1 auf Weiß (vorher 3,2:1) */
 
   --color-text-on-bone: #ffffff;
   --color-text-on-bone-muted: #c8cbd4;
@@ -252,9 +253,10 @@
     border: 1px solid var(--color-cobalt);
     box-shadow: 0 0 0 0 var(--color-cobalt-glow);
   }
+  /* Hover dunkler statt heller: weiße Schrift bleibt in beiden Themes über 4,5:1 */
   .btn-primary:hover {
-    background-color: var(--color-cobalt-light);
-    border-color: var(--color-cobalt-light);
+    background-color: #0016a0;
+    border-color: #0016a0;
   }
 
   /* Dossier-CTA: gestempelter Rahmen. Hover = Tinten-Invertierung, kein Glow, kein Lift. */
