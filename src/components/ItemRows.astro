@@ -21,23 +21,47 @@ const accentVar = accent === "green" ? "var(--color-saj-green-bright)" : "var(--
 
 <ul class="mt-10">
   {items.map((item, idx) => (
-    <li
-      class:list={[
-        "grid grid-cols-1 gap-y-2 py-7 md:grid-cols-12 md:gap-x-12 md:py-8",
-        idx > 0 && "border-t border-[var(--color-hairline-dark)]",
-      ]}
-    >
-      <div class="md:col-span-5">
-        {item.tag && <p class="mono-label" style={`color: ${accentVar};`}>{item.tag}</p>}
-        {item.href ? (
-          <a href={item.href} class="heading-card mt-1 block text-[var(--color-text-on-carbon)] underline decoration-[var(--color-hairline-dark)] decoration-1 underline-offset-4 hover:text-[var(--color-cobalt-light)] hover:decoration-[var(--color-cobalt-light)]">
-            {item.title}
-          </a>
-        ) : (
-          <h3 class="heading-card mt-1 text-[var(--color-text-on-carbon)]">{item.title}</h3>
-        )}
-      </div>
-      <p class="max-w-[62ch] text-base leading-relaxed text-[var(--color-text-on-carbon-muted)] md:col-span-7 md:pt-1">{item.text}</p>
+    <li class:list={[idx > 0 && "border-t border-[var(--color-hairline-dark)]"]}>
+      {item.href ? (
+        <!-- Ganze Zeile ist der Link: Pfeil am Ende, Hover hebt Zeile und Titel hervor -->
+        <a
+          href={item.href}
+          class="item-row-link group grid grid-cols-[1fr_auto] gap-x-6 gap-y-2 py-7 md:grid-cols-12 md:gap-x-12 md:py-8"
+        >
+          <div class="md:col-span-5">
+            {item.tag && <p class="mono-label" style={`color: ${accentVar};`}>{item.tag}</p>}
+            <h3 class="heading-card mt-1 text-[var(--color-text-on-carbon)] transition-colors group-hover:text-[var(--color-cobalt-light)] group-focus-visible:text-[var(--color-cobalt-light)]">
+              {item.title}
+            </h3>
+          </div>
+          <span class="col-start-2 row-start-1 self-start pt-1 text-xl text-[var(--color-cobalt-light)] transition-transform group-hover:translate-x-1 md:order-last md:col-span-1 md:col-start-auto md:row-start-auto md:text-right" aria-hidden="true">→</span>
+          <p class="col-span-2 max-w-[62ch] text-base leading-relaxed text-[var(--color-text-on-carbon-muted)] md:col-span-6 md:pt-1">{item.text}</p>
+        </a>
+      ) : (
+        <div class="grid grid-cols-1 gap-y-2 py-7 md:grid-cols-12 md:gap-x-12 md:py-8">
+          <div class="md:col-span-5">
+            {item.tag && <p class="mono-label" style={`color: ${accentVar};`}>{item.tag}</p>}
+            <h3 class="heading-card mt-1 text-[var(--color-text-on-carbon)]">{item.title}</h3>
+          </div>
+          <p class="max-w-[62ch] text-base leading-relaxed text-[var(--color-text-on-carbon-muted)] md:col-span-7 md:pt-1">{item.text}</p>
+        </div>
+      )}
     </li>
   ))}
 </ul>
+
+<style>
+  .item-row-link {
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    transition: background-color 150ms linear;
+  }
+  .item-row-link:hover,
+  .item-row-link:focus-visible {
+    background-color: color-mix(in srgb, var(--color-cobalt-light) 7%, transparent);
+  }
+  .item-row-link:focus-visible {
+    outline: 2px solid var(--color-cobalt-light);
+    outline-offset: -2px;
+  }
+</style>
