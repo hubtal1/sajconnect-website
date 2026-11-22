@@ -417,7 +417,7 @@
         },
         {
           "n": "04",
-          "text": "On any given project, we either deliver or verify. Never both."
+          "text": "On any given project, we either deliver or verify. Never both. We never sign off on what we built ourselves."
         },
         {
           "n": "05",
@@ -1560,7 +1560,7 @@
           "outcome": "Stable operation with measurable KPIs and clear ownership."
         }
       ],
-      "independence": "On any given project, we either deliver or verify. Never both."
+      "independence": "On any given project, we either deliver or verify. Never both. We never sign off on what we built ourselves."
     }
   },
   "automotive": {
@@ -1624,8 +1624,8 @@
           "text": "Same device, different environment. If it works one room over, the question is answered."
         },
         {
-          "title": "Treat the first answer as a starting point.",
-          "text": "Test environments collect configuration over years, and the person answering usually inherited it."
+          "title": "Check what you are told about the test setup.",
+          "text": "Labs collect configuration over years that nobody fully knows any more. We verify instead of assuming."
         },
         {
           "title": "Report evidence, not verdicts.",
@@ -1798,7 +1798,8 @@
     "statusNotOptedOut": "No opt-out — default behavior active.",
     "statusGpc": "Your browser sends the Global Privacy Control signal. We automatically treat this as an opt-out — no further action is needed.",
     "optOutBtn": "Opt out — do not sell or share my data",
-    "optInBtn": "Withdraw opt-out"
+    "optInBtn": "Withdraw opt-out",
+    "privacyLink": "Privacy Policy"
   },
   "language": {
     "label": "Language",

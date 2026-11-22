@@ -4,7 +4,7 @@ locale: "pt-br"
 description: "SLP, faixa de 3,7 GHz, custos e prazos: como empresas conseguem espectro para redes privativas no Brasil e o que muda em relação a outros países."
 author: "SAJ Connect Team"
 publishedAt: 2026-08-14
-tags: ["private-5g", "anatel", "rede-privativa"]
+tags: ["private-5g", "spectrum", "anatel", "brazil"]
 draft: false
 ---
 

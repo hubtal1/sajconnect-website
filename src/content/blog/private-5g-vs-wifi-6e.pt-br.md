@@ -4,7 +4,7 @@ locale: "pt-br"
 description: "Quando uma rede celular privada compensa, quando o Wi-Fi é a melhor escolha — e por que a resposta muitas vezes é 'os dois'. Com checklist para a sua decisão."
 author: "SAJ Connect Team"
 publishedAt: 2026-07-10
-tags: ["private-5g", "wifi", "indústria"]
+tags: ["private-5g", "wifi", "industry"]
 draft: false
 ---
 

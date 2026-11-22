@@ -4,7 +4,7 @@ locale: "en"
 description: "No licence, no auction, no waiting: how enterprises get on air with CBRS, what a SAS does, and when a PAL is worth the money."
 author: "SAJ Connect Team"
 publishedAt: 2026-08-14
-tags: ["private-5g", "cbrs", "campus-network"]
+tags: ["private-5g", "spectrum", "cbrs", "usa"]
 draft: false
 ---
 

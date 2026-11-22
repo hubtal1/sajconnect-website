@@ -4,7 +4,7 @@ locale: "de"
 description: "Antrag, Kosten, Fristen: Was Unternehmen für ein lizenziertes Campusnetz im 3,7-GHz-Band wirklich brauchen. Mit Beispielrechnung."
 author: "SAJ Connect Team"
 publishedAt: 2026-08-14
-tags: ["private-5g", "bnetza", "campusnetz"]
+tags: ["private-5g", "spectrum", "bnetza", "germany"]
 draft: false
 ---
 

@@ -5,7 +5,7 @@ description: "Estamos lançando nosso blog — e compartilhando o que aprendemos
 author: "SAJ Connect Team"
 publishedAt: 2026-04-15
 tags: ["news", "team"]
-draft: false
+draft: true
 ---
 
 Bem-vindo ao nosso novo blog. Aqui compartilhamos insights, experiências técnicas e

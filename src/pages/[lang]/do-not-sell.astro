@@ -22,7 +22,7 @@ const tt = t(lang);
         <p>{tt("usPrivacy.note")}</p>
         <p>
           {tt("usPrivacy.moreInfo")}
-          <a href={localizedPath(lang, "/privacy")}>{tt("footer.privacy")}</a>.
+          <a href={localizedPath(lang, "/privacy")}>{tt("usPrivacy.privacyLink")}</a>.
         </p>
       </article>
       <OptOutToggle client:load locale={lang} />

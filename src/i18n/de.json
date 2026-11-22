@@ -417,7 +417,7 @@
         },
         {
           "n": "04",
-          "text": "Pro Projekt liefern wir oder wir prüfen. Nie beides."
+          "text": "Pro Projekt liefern wir oder wir prüfen. Nie beides. Was wir bauen, nehmen wir nicht selbst ab."
         },
         {
           "n": "05",
@@ -429,7 +429,7 @@
   },
   "careers": {
     "title": "Karriere bei SAJ Connect",
-    "lead": "Wir suchen Ingenieur:innen und Berater:innen, die die Zukunft von Wireless und vernetzter Mobilität mitgestalten wollen — von Tag eins an.",
+    "lead": "Wir suchen Ingenieure und Berater, die die Zukunft von Wireless und vernetzter Mobilität mitgestalten wollen — von Tag eins an.",
     "openPositions": "Offene Stellen",
     "noPositions": "Aktuell keine offenen Stellen — wir freuen uns trotzdem auf Initiativbewerbungen.",
     "applyNow": "Jetzt bewerben",
@@ -1017,7 +1017,7 @@
         "title": "Das Energiebudget",
         "paras": [
           "Mit dem Power Saving Mode und eDRX schläft ein Gerät die meiste Zeit und wacht nur für kurze Sendefenster auf. Die GSMA nennt so bis zu zehn Jahre Battery Life, abhängig vom Datenprofil.",
-          "Die Timer wünscht sich allerdings das Gerät, entscheiden tut das Netz. Und eine ungünstig eingestellte Verbindung im Backend kann den Spareffekt zunichtemachen. Deshalb rechnen wir das Energiebudget mit dem echten Netzverhalten durch, nicht nur mit dem Datenblatt."
+          "Die Timer wünscht sich allerdings das Gerät, entscheidet das Netz. Und eine ungünstig eingestellte Verbindung im Backend kann den Spareffekt zunichtemachen. Deshalb rechnen wir das Energiebudget mit dem echten Netzverhalten durch, nicht nur mit dem Datenblatt."
         ],
         "bullets": [],
         "after": []
@@ -1459,7 +1459,7 @@
       "note": "Im Gespräch sitzen Ihnen Ingenieure gegenüber."
     },
     "problem": {
-      "title": "Jeder verantwortet ein Teil. Niemand das Ganze.",
+      "title": "Jeder verantwortet einen Teil. Niemand das Ganze.",
       "paras": [
         "Der Netzbetreiber verantwortet das Netz, der Ausrüster die Funktechnik, der Zulieferer das Gerät, Ihr Team den Prozess.",
         "Wenn etwas nicht funktioniert, besteht jedes Teil seinen eigenen Test, und das Projekt steht trotzdem. Meist fällt der Verdacht zuerst auf das Gerät: Es ist das neueste Glied in der Kette, und niemand im Raum hat es gebaut."
@@ -1530,7 +1530,7 @@
     },
     "story": {
       "label": "Field Story",
-      "quote": "Ein Netzbetreiber verweigerte die Freigabe für das Gerät unseres Kunden. Der Trace zeigte, dass das Netz den Attach Request tatsächlich rejected hat. Beide hatten recht, und keiner war das Problem.",
+      "quote": "Ein Netzbetreiber verweigerte die Freigabe für das Gerät unseres Kunden. Der Trace zeigte, dass das Netz den Attach Request tatsächlich abgelehnt hat. Beide hatten recht, und keiner war das Problem.",
       "line": "Vom ersten Trace bis zur Auflösung vergingen etwa vierzig Minuten.",
       "link": "„Cause 15“ lesen"
     },
@@ -1560,14 +1560,14 @@
           "outcome": "Stabiler Betrieb mit messbaren KPIs und klarer Verantwortung."
         }
       ],
-      "independence": "Pro Projekt liefern wir oder wir prüfen. Nie beides."
+      "independence": "Pro Projekt liefern wir oder wir prüfen. Nie beides. Was wir bauen, nehmen wir nicht selbst ab."
     }
   },
   "automotive": {
     "label": "Automotive",
     "title": "Wenn Fahrzeug, Netz und Backend sich uneinig sind, finden wir heraus, warum.",
     "lede": "Integration und Testing für Connected Vehicles und Automotive-Geräte: Mobilfunk und V2X, eSIM, OTA-Updates und Backend-Anbindung, vom Laborplatz über die Teststrecke bis ins Feld.",
-    "metaTitle": "Connected Vehicle Integration & Testing",
+    "metaTitle": "Integration und Test vernetzter Fahrzeuge",
     "metaDescription": "Mobilfunk-, V2X-, eSIM- und OTA-Testing für OEMs und Tier-1. Ursachenanalyse auf Trace-Basis, wenn Fahrzeug, Netz und Backend sich uneinig sind.",
     "storyLink": "„Cause 15“ lesen",
     "stuck": {
@@ -1624,8 +1624,8 @@
           "text": "Gleiches Gerät, andere Umgebung. Funktioniert es einen Raum weiter, ist die Frage beantwortet."
         },
         {
-          "title": "Die erste Antwort als Ausgangspunkt nehmen.",
-          "text": "Testumgebungen sammeln über Jahre Konfiguration an, und wer antwortet, hat sie meist geerbt."
+          "title": "Auskünfte zur Testumgebung prüfen.",
+          "text": "Labore sammeln über Jahre Konfiguration an, die niemand mehr vollständig kennt. Wir prüfen nach, statt anzunehmen."
         },
         {
           "title": "Belege liefern, keine Urteile.",
@@ -1798,7 +1798,8 @@
     "statusNotOptedOut": "Kein Opt-out — Standardverhalten aktiv.",
     "statusGpc": "Ihr Browser sendet das Global-Privacy-Control-Signal. Wir behandeln das automatisch als Widerspruch — Sie müssen nichts weiter tun.",
     "optOutBtn": "Opt out — Daten nicht verkaufen oder teilen",
-    "optInBtn": "Opt-out zurücknehmen"
+    "optInBtn": "Opt-out zurücknehmen",
+    "privacyLink": "Datenschutzerklärung"
   },
   "language": {
     "label": "Sprache",

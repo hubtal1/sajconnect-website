@@ -5,7 +5,7 @@ description: "Wir starten unseren Blog — und teilen, was wir bei der Arbeit le
 author: "SAJ Connect Team"
 publishedAt: 2026-04-15
 tags: ["news", "team"]
-draft: false
+draft: true
 ---
 
 Willkommen auf unserem neuen Blog. Hier teilen wir Einblicke, technische Erfahrungen

@@ -417,7 +417,7 @@
         },
         {
           "n": "04",
-          "text": "Em cada projeto, ou entregamos ou verificamos. Nunca os dois."
+          "text": "Em cada projeto, ou entregamos ou verificamos. Nunca os dois. Não fazemos o aceite do que nós mesmos construímos."
         },
         {
           "n": "05",
@@ -1560,14 +1560,14 @@
           "outcome": "Operação estável com KPIs mensuráveis e responsabilidades claras."
         }
       ],
-      "independence": "Em cada projeto, ou entregamos ou verificamos. Nunca os dois."
+      "independence": "Em cada projeto, ou entregamos ou verificamos. Nunca os dois. Não fazemos o aceite do que nós mesmos construímos."
     }
   },
   "automotive": {
     "label": "Automotive",
     "title": "Quando veículo, rede e backend discordam, descobrimos o porquê.",
     "lede": "Integração e testes para veículos conectados e dispositivos automotivos: celular e V2X, eSIM, atualizações OTA e conexão com o backend, da bancada de laboratório à pista de testes e ao campo.",
-    "metaTitle": "Connected Vehicle Integration & Testing",
+    "metaTitle": "Integração e testes de veículos conectados",
     "metaDescription": "Testes de celular, V2X, eSIM e OTA para montadoras e fornecedores Tier-1. Análise de causa raiz baseada em trace quando veículo, rede e backend discordam.",
     "storyLink": "Ler “Cause 15”",
     "stuck": {
@@ -1624,8 +1624,8 @@
           "text": "Mesmo dispositivo, outro ambiente. Se funciona na sala ao lado, a pergunta está respondida."
         },
         {
-          "title": "Tratar a primeira resposta como ponto de partida.",
-          "text": "Ambientes de teste acumulam configuração ao longo dos anos, e quem responde normalmente a herdou."
+          "title": "Verificar as informações sobre o ambiente de teste.",
+          "text": "Laboratórios acumulam configuração ao longo dos anos que ninguém mais conhece por completo. Nós verificamos em vez de supor."
         },
         {
           "title": "Entregar evidências, não vereditos.",
@@ -1798,7 +1798,8 @@
     "statusNotOptedOut": "Sem opt-out — comportamento padrão ativo.",
     "statusGpc": "Seu navegador envia o sinal Global Privacy Control. Tratamos isso automaticamente como uma objeção — nenhuma ação adicional é necessária.",
     "optOutBtn": "Opt out — não vender nem compartilhar meus dados",
-    "optInBtn": "Retirar opt-out"
+    "optInBtn": "Retirar opt-out",
+    "privacyLink": "Política de Privacidade"
   },
   "language": {
     "label": "Idioma",
