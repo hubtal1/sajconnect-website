@@ -1,7 +1,7 @@
 ---
 title: "Seu próprio espectro 5G na Alemanha: o que o pedido envolve"
 locale: "pt-br"
-description: "Autorizações locais de 5G na faixa de 3,7 a 3,8 GHz são concedidas mediante pedido, sem leilão. O que se pode solicitar, como a taxa é calculada e o que a autorização não resolve."
+description: "Licenças locais de 5G em 3,7–3,8 GHz são concedidas mediante pedido, sem leilão. O que solicitar, quanto custa e o que a autorização não resolve."
 author: "SAJ Connect Team"
 publishedAt: 2026-10-02
 tags: ["private-5g", "spectrum", "campus-network", "germany"]

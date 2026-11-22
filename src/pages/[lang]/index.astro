@@ -37,7 +37,7 @@ const markets = (getDict<{ title: string; text: string }[]>(lang, "start.markets
 const VIEW_COLORS = ["var(--color-saj-green-bright)", "var(--color-cobalt-light)", "var(--color-text-on-carbon)"];
 ---
 
-<Layout title={`${tt("site.name")} — ${tt("site.tagline")}`} description={tt("site.description")}>
+<Layout title={tt("site.tagline")} description={tt("site.description")}>
   <Hero />
 
   <!-- Das Problem: volle Fläche in SAJ-Blau -->

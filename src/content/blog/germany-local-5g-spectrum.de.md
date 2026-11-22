@@ -1,7 +1,7 @@
 ---
 title: "Die eigene 5G-Frequenz in Deutschland: Was der Antrag wirklich umfasst"
 locale: "de"
-description: "Lokale 5G-Frequenzen im Band 3,7 bis 3,8 GHz werden auf Antrag zugeteilt, ohne Auktion. Was Sie beantragen können, wie sich die Gebühr berechnet und was die Zuteilung nicht löst."
+description: "Lokale 5G-Frequenzen bei 3,7 bis 3,8 GHz gibt es auf Antrag, ohne Auktion. Was Sie beantragen können, was es kostet und was die Zuteilung nicht löst."
 author: "SAJ Connect Team"
 publishedAt: 2026-10-02
 tags: ["private-5g", "spectrum", "campus-network", "germany"]

@@ -2,7 +2,7 @@
   "site": {
     "name": "SAJ Connect",
     "tagline": "Engenharia wireless que funciona em operação",
-    "description": "Consultoria de engenharia para projetos wireless em automotive, indústria e ferrovia: rede, dispositivos e as pessoas que os operam, integrados e testados. Alemanha e EUA."
+    "description": "Consultoria de engenharia para projetos wireless em automotive, indústria e ferrovia: rede, dispositivos e pessoas, integrados e testados. Alemanha e EUA."
   },
   "nav": {
     "home": "Início",
@@ -513,6 +513,7 @@
   "frmcs": {
     "chapter": "FRMCS",
     "title": "FRMCS: o novo rádio ferroviário em 5G",
+    "metaTitle": "FRMCS",
     "lede": "O GSM-R é o rádio digital dos trens na Europa desde os anos 2000 e é baseado em 2G. Seu sucessor, o FRMCS (Future Railway Mobile Communication System), leva o 5G para a ferrovia. Apoiamos gestores de infraestrutura, fabricantes de material rodante e fornecedores na preparação técnica da migração.",
     "teaser": "Migração do GSM-R para o FRMCS: RF Planning em n100 e n101, Coexistence, integração embarcada e conceitos de teste.",
     "pitch": {
@@ -672,6 +673,7 @@
   "kritis": {
     "chapter": "KRITIS & NIS2",
     "title": "KRITIS e NIS2: o que as novas obrigações na Alemanha significam para suas redes",
+    "metaTitle": "KRITIS e NIS2",
     "lede": "A lei alemã de implementação da NIS2 vale desde dezembro de 2025, e a lei-quadro KRITIS desde março de 2026. As duas exigem que muito mais empresas do que antes protejam sua TI e suas instalações contra falhas e ataques, e redes de rádio, móveis e de campus fazem parte disso. Esta página trata do marco alemão e europeu; no Brasil e nos EUA valem outras regras, que avaliamos projeto a projeto.",
     "teaser": "Implementação técnica das obrigações da NIS2 e da KRITIS para redes de rádio, móveis e de campus.",
     "factsTitle": "Dados-chave",
@@ -838,6 +840,7 @@
   "esim": {
     "chapter": "eSIM & iSIM",
     "title": "eSIM e iSIM: perfis de SIM que podem ser trocados remotamente",
+    "metaTitle": "eSIM e iSIM",
     "lede": "Uma eSIM não é mais um cartão, e sim um chip no qual perfis de operadora são carregados pela rede. Para dispositivos IoT que funcionam por dez ou quinze anos, isso decide se ainda será possível trocar de operadora depois. Planejamos a arquitetura de eSIM da fábrica até a troca de perfil em campo.",
     "teaser": "Arquitetura de eSIM e iSIM segundo a GSMA SGP.32: Profile Management, fabricação, Lifecycle e segurança.",
     "factsTitle": "Dados-chave",
@@ -970,6 +973,7 @@
   "iot": {
     "chapter": "IoT Connectivity",
     "title": "IoT Connectivity: muitos dispositivos, poucos dados, longa vida útil",
+    "metaTitle": "IoT Connectivity",
     "lede": "Medidores, sensores e rastreadores enviam pouco e raramente, mas precisam funcionar por anos com uma bateria e ter sinal até no subsolo. NB-IoT, LTE-M e RedCap são a tecnologia móvel certa para isso. Ajudamos na escolha e planejamos a migração para longe do 2G.",
     "teaser": "Connectivity para Massive IoT: NB-IoT, LTE-M e RedCap, Energy Budget, Coverage e migração do 2G.",
     "factsTitle": "Dados-chave",
@@ -1090,6 +1094,7 @@
   "ntn": {
     "chapter": "NTN",
     "title": "Non-Terrestrial Networks: Mobile Connectivity via satélite",
+    "metaTitle": "NTN: 5G via satélite",
     "lede": "Desde o 3GPP Release 17, os satélites fazem parte do padrão móvel. Os dispositivos podem usar a mesma tecnologia pela torre de celular e pelo satélite, em regiões sem Coverage, em navios, dutos ou como Fallback para instalações críticas. Avaliamos onde isso funciona e como satélite e rede terrestre trabalham juntos.",
     "teaser": "5G via satélite segundo o 3GPP: escolha de órbita, Link Budget, operação híbrida com a rede terrestre e Resilience.",
     "factsTitle": "Dados-chave",
@@ -1209,6 +1214,7 @@
   "sixg": {
     "chapter": "6G",
     "title": "6G: o que já está definido e o que você pode preparar hoje",
+    "metaTitle": "Preparação para o 6G",
     "lede": "Pelo plano atual, o 6G chega por volta de 2030. Os pilares estão definidos: a UIT estabeleceu o marco, o 3GPP trabalha nos primeiros estudos, e as bandas candidatas serão discutidas em 2027. Orientamos sobre quais decisões tomadas hoje continuarão valendo em uma rede 6G.",
     "teaser": "Preparação para o 6G segundo a UIT IMT-2030 e o 3GPP Rel-20/21: cronograma, espectro e arquitetura preparada para o futuro.",
     "factsTitle": "Dados-chave",
@@ -1335,6 +1341,7 @@
   "platform": {
     "chapter": "Connectivity Platform",
     "title": "Connectivity Platforms: SIMs, redes e dados sob controle",
+    "metaTitle": "Connectivity Platform",
     "lede": "Quem opera milhares de dispositivos conectados em vários países precisa de visão geral: qual SIM está ativa, quanto consome, onde uma conexão cai. Para isso existem Connectivity Management Platforms e Open Network APIs. Planejamos a arquitetura para que você não dependa de um único fornecedor.",
     "teaser": "Connectivity Management, Open Network APIs (CAMARA, Open Gateway) e telemetria com MQTT e LwM2M.",
     "factsTitle": "Dados-chave",
@@ -1686,7 +1693,7 @@
           "links": [
             {
               "label": "Private 5G ou Wi-Fi 6E na fábrica?",
-              "href": "/pt-br/blog/private-5g-vs-wifi-6e"
+              "href": "/pt-br/blog/private-5g-vs-wifi-6e/"
             }
           ]
         },
@@ -1696,11 +1703,11 @@
           "links": [
             {
               "label": "Espectro 5G próprio na Alemanha",
-              "href": "/pt-br/blog/germany-local-5g-spectrum"
+              "href": "/pt-br/blog/germany-local-5g-spectrum/"
             },
             {
               "label": "CBRS nos EUA (em inglês)",
-              "href": "/en/blog/private-5g-spectrum"
+              "href": "/en/blog/private-5g-spectrum/"
             }
           ]
         },
@@ -1710,7 +1717,7 @@
           "links": [
             {
               "label": "KRITIS & NIS2",
-              "href": "/pt-br/kritis"
+              "href": "/pt-br/kritis/"
             }
           ]
         },
@@ -1781,11 +1788,11 @@
     "read": [
       {
         "label": "Espectro 5G próprio na Alemanha",
-        "href": "/pt-br/blog/germany-local-5g-spectrum"
+        "href": "/pt-br/blog/germany-local-5g-spectrum/"
       },
       {
         "label": "CBRS nos EUA (em inglês)",
-        "href": "/en/blog/private-5g-spectrum"
+        "href": "/en/blog/private-5g-spectrum/"
       }
     ]
   },
@@ -1799,7 +1806,8 @@
     "statusGpc": "Seu navegador envia o sinal Global Privacy Control. Tratamos isso automaticamente como uma objeção — nenhuma ação adicional é necessária.",
     "optOutBtn": "Opt out — não vender nem compartilhar meus dados",
     "optInBtn": "Retirar opt-out",
-    "privacyLink": "Política de Privacidade"
+    "privacyLink": "Política de Privacidade",
+    "metaDescription": "Visitantes dos EUA podem se opor aqui à venda e ao compartilhamento de seus dados pessoais (CCPA/CPRA)."
   },
   "language": {
     "label": "Idioma",

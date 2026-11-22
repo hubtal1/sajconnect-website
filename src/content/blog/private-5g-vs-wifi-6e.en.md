@@ -58,4 +58,4 @@ Three or more "yes" answers to questions 1–4: run the numbers on private 5G se
 
 Most factories we see end up hybrid: Wi-Fi for the office, commodity devices and stationary connectivity — private 5G for the mobile and critical processes. What matters is not the religious question of "5G or WLAN" but a clean mapping: which process needs which properties, and what does an outage actually cost?
 
-That mapping is the first step of our method — analysis comes before any technology decision. If you are facing this question right now: [let's talk about your project](/en/contact) — a first conversation usually shows which way your factory leans.
+That mapping is the first step of our method — analysis comes before any technology decision. If you are facing this question right now: [let's talk about your project](/en/contact/) — a first conversation usually shows which way your factory leans.

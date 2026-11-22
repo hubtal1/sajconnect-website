@@ -18,6 +18,8 @@ export default defineConfig({
     react(),
     mdx(),
     sitemap({
+      // Redaktionsoberfläche gehört nicht in die Sitemap
+      filter: (page) => !/\/(admin|verwaltung)\/?$/.test(new URL(page).pathname),
       i18n: {
         defaultLocale: "de",
         locales: {

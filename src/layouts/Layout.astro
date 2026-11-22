@@ -18,7 +18,9 @@ interface Props {
 const locale: Locale = getLocaleFromUrl(Astro.url);
 const tt = t(locale);
 
-const title = Astro.props.title ?? tt("site.name");
+// Einheitliches Muster "Thema — SAJ Connect"; Titel, die schon auf die Marke enden, bleiben.
+const rawTitle = Astro.props.title ?? tt("site.name");
+const title = rawTitle.endsWith(tt("site.name")) ? rawTitle : `${rawTitle} — ${tt("site.name")}`;
 const description = Astro.props.description ?? tt("site.description");
 const pagePath = Astro.props.pagePath ?? Astro.url.pathname;
 

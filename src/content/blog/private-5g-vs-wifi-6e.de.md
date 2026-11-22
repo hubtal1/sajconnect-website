@@ -58,4 +58,4 @@ Dreimal oder öfter „ja“ bei 1–4: Rechnen Sie Private 5G ernsthaft durch. 
 
 Die meisten Fabriken, die wir sehen, fahren am Ende hybrid: Wi-Fi für Büro, Commodity-Geräte und stationäre Anbindung — Private 5G für die mobilen und kritischen Prozesse. Entscheidend ist nicht die Religionsfrage „5G oder WLAN“, sondern eine saubere Zuordnung: Welcher Prozess braucht welche Eigenschaften, und was kostet ein Ausfall wirklich?
 
-Genau diese Zuordnung ist der erste Schritt in unserer Methodik — vor jeder Technologie-Entscheidung steht die Analyse. Wenn Sie gerade vor dieser Frage stehen: [Sprechen wir über Ihr Vorhaben](/de/contact) — ein Erstgespräch klärt meist schon, in welche Richtung Ihre Fabrik tendiert.
+Genau diese Zuordnung ist der erste Schritt in unserer Methodik — vor jeder Technologie-Entscheidung steht die Analyse. Wenn Sie gerade vor dieser Frage stehen: [Sprechen wir über Ihr Vorhaben](/de/contact/) — ein Erstgespräch klärt meist schon, in welche Richtung Ihre Fabrik tendiert.

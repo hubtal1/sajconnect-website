@@ -2,7 +2,7 @@
   "site": {
     "name": "SAJ Connect",
     "tagline": "Wireless engineering that works in operation",
-    "description": "Engineering consultancy for wireless projects in automotive, industry and rail: network, devices and the people who run them, integrated and tested. Germany and the US."
+    "description": "Engineering consultancy for wireless projects in automotive, industry and rail: network, devices and people, integrated and tested. Germany and the US."
   },
   "nav": {
     "home": "Home",
@@ -513,6 +513,7 @@
   "frmcs": {
     "chapter": "FRMCS",
     "title": "FRMCS: the new 5G rail radio",
+    "metaTitle": "FRMCS",
     "lede": "GSM-R has been Europe's digital train radio since the 2000s and is based on 2G. Its successor FRMCS (Future Railway Mobile Communication System) brings 5G to the railway. We help infrastructure managers, rolling stock manufacturers and suppliers prepare the migration technically.",
     "teaser": "Migration from GSM-R to FRMCS: radio planning in n100 and n101, coexistence, on-board integration and test concepts.",
     "pitch": {
@@ -672,6 +673,7 @@
   "kritis": {
     "chapter": "KRITIS & NIS2",
     "title": "KRITIS and NIS2: what Germany's new obligations mean for your networks",
+    "metaTitle": "KRITIS and NIS2",
     "lede": "Germany's NIS2 Implementation Act has applied since December 2025, the KRITIS umbrella act since March 2026. Both require far more companies than before to protect their IT and facilities against outages and attacks, and radio, mobile and campus networks are part of that. This page covers the German and EU framework; in the US and Brazil different rules apply, which we assess project by project.",
     "teaser": "Technical implementation of NIS2 and KRITIS obligations for radio, mobile and campus networks.",
     "factsTitle": "Key facts",
@@ -838,6 +840,7 @@
   "esim": {
     "chapter": "eSIM & iSIM",
     "title": "eSIM and iSIM: SIM profiles you can change remotely",
+    "metaTitle": "eSIM and iSIM",
     "lede": "An eSIM is no longer a card but a chip onto which mobile network profiles are loaded over the air. For IoT devices that run for ten or fifteen years, that decides whether you can still switch operators later. We plan the eSIM architecture from manufacturing to profile changes in the field.",
     "teaser": "eSIM and iSIM architecture to GSMA SGP.32: profile management, manufacturing, lifecycle and security.",
     "factsTitle": "Key facts",
@@ -970,6 +973,7 @@
   "iot": {
     "chapter": "IoT Connectivity",
     "title": "IoT connectivity: many devices, little data, long lifetimes",
+    "metaTitle": "IoT Connectivity",
     "lede": "Meters, sensors and trackers send rarely and little, but they have to run on one battery for years and still have coverage in the basement. NB-IoT, LTE-M and RedCap provide the right mobile technology for this. We help you choose and plan the migration away from 2G.",
     "teaser": "Connectivity for massive IoT: NB-IoT, LTE-M and RedCap, energy budget, coverage and 2G migration.",
     "factsTitle": "Key facts",
@@ -1090,6 +1094,7 @@
   "ntn": {
     "chapter": "NTN",
     "title": "Non-terrestrial networks: mobile connectivity via satellite",
+    "metaTitle": "NTN: mobile connectivity via satellite",
     "lede": "Since 3GPP Release 17, satellites are part of the mobile standard. Devices can use the same technology via a cell tower and via satellite, for regions without coverage, for ships, pipelines or as a fallback for critical facilities. We assess where that works and how satellite and terrestrial networks play together.",
     "teaser": "Satellite 5G to 3GPP: orbit choice, link budget, hybrid operation with the terrestrial network and resilience.",
     "factsTitle": "Key facts",
@@ -1209,6 +1214,7 @@
   "sixg": {
     "chapter": "6G",
     "title": "6G: what is settled and what you can prepare today",
+    "metaTitle": "6G readiness",
     "lede": "According to today's plan, 6G arrives around 2030. The cornerstones are in place: the ITU has set the framework, 3GPP is working on the first studies, and candidate bands will be discussed in 2027. We advise on which decisions made today will still hold in a 6G network.",
     "teaser": "6G readiness along ITU IMT-2030 and 3GPP Rel-20/21: timeline, spectrum and future-proof architecture.",
     "factsTitle": "Key facts",
@@ -1335,6 +1341,7 @@
   "platform": {
     "chapter": "Connectivity Platform",
     "title": "Connectivity platforms: SIMs, networks and data under control",
+    "metaTitle": "Connectivity Platform",
     "lede": "Anyone operating thousands of connected devices in several countries needs an overview: which SIM is active, what it consumes, where a connection drops. Connectivity management platforms and open network interfaces exist for exactly this. We plan the architecture so that you do not depend on a single provider.",
     "teaser": "Connectivity management, open network APIs (CAMARA, Open Gateway) and telemetry with MQTT and LwM2M.",
     "factsTitle": "Key facts",
@@ -1686,7 +1693,7 @@
           "links": [
             {
               "label": "Private 5G or Wi-Fi 6E on the Factory Floor?",
-              "href": "/en/blog/private-5g-vs-wifi-6e"
+              "href": "/en/blog/private-5g-vs-wifi-6e/"
             }
           ]
         },
@@ -1696,11 +1703,11 @@
           "links": [
             {
               "label": "Your Own 5G Spectrum in Germany",
-              "href": "/en/blog/germany-local-5g-spectrum"
+              "href": "/en/blog/germany-local-5g-spectrum/"
             },
             {
               "label": "How CBRS Actually Works",
-              "href": "/en/blog/private-5g-spectrum"
+              "href": "/en/blog/private-5g-spectrum/"
             }
           ]
         },
@@ -1710,7 +1717,7 @@
           "links": [
             {
               "label": "KRITIS & NIS2",
-              "href": "/en/kritis"
+              "href": "/en/kritis/"
             }
           ]
         },
@@ -1781,11 +1788,11 @@
     "read": [
       {
         "label": "Your Own 5G Spectrum in Germany",
-        "href": "/en/blog/germany-local-5g-spectrum"
+        "href": "/en/blog/germany-local-5g-spectrum/"
       },
       {
         "label": "How CBRS Actually Works",
-        "href": "/en/blog/private-5g-spectrum"
+        "href": "/en/blog/private-5g-spectrum/"
       }
     ]
   },
@@ -1799,7 +1806,8 @@
     "statusGpc": "Your browser sends the Global Privacy Control signal. We automatically treat this as an opt-out — no further action is needed.",
     "optOutBtn": "Opt out — do not sell or share my data",
     "optInBtn": "Withdraw opt-out",
-    "privacyLink": "Privacy Policy"
+    "privacyLink": "Privacy Policy",
+    "metaDescription": "Visitors from the United States can opt out of the sale and sharing of their personal information here (CCPA/CPRA)."
   },
   "language": {
     "label": "Language",
