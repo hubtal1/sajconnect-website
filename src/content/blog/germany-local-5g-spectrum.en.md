@@ -12,17 +12,17 @@ Germany assigns part of the 3.7 GHz band to companies on application. There is n
 
 The framework opened in late 2019. In the Bundesnetzagentur's list from November 2025, there are 484 applications and 484 assignments.
 
-What you can apply for
+## What you can apply for
 
 The band runs from 3,700 to 3,800 MHz. You can apply for 10 to 100 MHz of it, in steps of 10 MHz, for a defined area and for a period you choose, and the amount you ask for should match what the network needs.
 
 The licence covers a network for your own use. You cannot run a public network on it or sell connectivity to third parties. Industrial parks, exhibition grounds and agricultural and forestry land are all covered. The spectrum is assigned technology-neutral, and on your own site you are free in how you plan the network.
 
-Who can apply
+## Who can apply
 
 You need a right to the site. That can be ownership, another right of use such as a lease or rental agreement, or a commission from someone who holds one of those rights. Several owners in one industrial park can also apply together for the whole area. Check that your right lasts as long as the licence you ask for, since a ten-year licence on a site you have leased for five years is a problem to solve before you submit.
 
-What it costs
+## What it costs
 
 The fee follows a published formula. Bandwidth, duration and area all count, and built-up land costs six times as much per square kilometre as other land, because it needs more coordination with neighbouring users.
 
@@ -34,19 +34,19 @@ Take 100 MHz for ten years on a site with 0.5 km² of built-up area. That comes 
 
 These are the licence fees only. Radio planning, the core network, devices and operations are paid for separately.
 
-How to apply
+## How to apply
 
 Applications go to the Bundesnetzagentur electronically, using its application forms. Most of the effort sits in defining your area. You are responsible for the coordinates of the area and of the planned base stations, and they decide both the fee and who your neighbours are.
 
 The Bundesnetzagentur publishes a list of assignment holders, so that applicants can find adjacent users early and agree on interference-free operation with them. Read it before you apply. The band also sits directly above the national operators' spectrum, and any guard band towards that adjacent use has to come from the local licence holder. Treat coordination with neighbours as part of the project and not as a formality at the end.
 
-Conditions people overlook
+## Conditions people overlook
 
 A licence can be revoked if you have not started using the spectrum within a year of the assignment, or if it then goes unused for longer than a year. The framework expects the network to be built, and spectrum held in reserve for later is a bad fit for it.
 
 Close to the border, the Bundesnetzagentur has to coordinate with the neighbouring countries, and the result can limit what is possible at your site. If your site is anywhere near the Czech or Austrian border, ask early. Existing satellite earth station receivers in the band are protected, and so are some of the Bundesnetzagentur's own monitoring stations, so a few locations come with extra conditions.
 
-What the licence does not solve
+## What the licence does not solve
 
 The licence gives you spectrum. It does not give you a working network.
 
@@ -58,7 +58,7 @@ Devices have to support the band, which here means n78. Not every industrial dev
 
 SIM management needs an owner for a network that will live for eight to ten years. And someone has to operate the network once the project team has moved on.
 
-The 26 GHz band
+## The 26 GHz band
 
 Germany also assigns local spectrum in the 26 GHz band, from 24.25 to 27.5 GHz. The procedure opened on 1 January 2021, and the Bundesnetzagentur still offers the application documents. It has its own administrative rule and its own fee formula, which makes it a separate application, and anyone can apply.
 
@@ -66,7 +66,7 @@ The blocks are much wider. The fee formula starts at 50 MHz, and blocks of up to
 
 Millimetre waves do not travel far, so this band suits short-range, high-capacity uses on compact sites. If your use case needs capacity more than coverage, it is worth a look.
 
-Where to start
+## Where to start
 
 Start with what the network has to do: which processes depend on it, what latency they need, how many devices it will carry, how the site will look in three years, and who will operate it. The spectrum application follows from those answers and takes an afternoon once you have them.
 

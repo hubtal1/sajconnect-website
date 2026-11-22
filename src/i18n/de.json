@@ -481,7 +481,15 @@
         "Sonstiges"
       ],
       "optional": "optional",
-      "successMore": "Bis dahin: So arbeiten wir im Feld."
+      "successMore": "Bis dahin: So arbeiten wir im Feld.",
+      "errors": {
+        "required": "Bitte füllen Sie dieses Feld aus.",
+        "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+        "nameMin": "Bitte geben Sie mindestens 2 Zeichen ein.",
+        "messageMin": "Bitte beschreiben Sie Ihr Projekt in mindestens 10 Zeichen.",
+        "consent": "Bitte bestätigen Sie die Datenschutzhinweise."
+      },
+      "requiredHint": "Pflichtfelder sind mit * markiert."
     },
     "officeGermany": "Deutschland",
     "officeUsa": "USA",
@@ -1840,7 +1848,8 @@
     "apply": "Bewerben",
     "menu": "Menü",
     "imprintLabel": "Impressum",
-    "privacyLabel": "Datenschutz"
+    "privacyLabel": "Datenschutz",
+    "responseValue": "Innerhalb eines Werktags"
   },
   "connectedCar": {
     "platformLabel": "Fahrzeugplattform",

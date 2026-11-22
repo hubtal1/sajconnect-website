@@ -481,7 +481,15 @@
         "Outro"
       ],
       "optional": "opcional",
-      "successMore": "Enquanto isso, veja como trabalhamos em campo:"
+      "successMore": "Enquanto isso, veja como trabalhamos em campo:",
+      "errors": {
+        "required": "Preencha este campo.",
+        "email": "Informe um endereço de e-mail válido.",
+        "nameMin": "Informe pelo menos 2 caracteres.",
+        "messageMin": "Descreva o seu projeto em pelo menos 10 caracteres.",
+        "consent": "Confirme o aviso de privacidade."
+      },
+      "requiredHint": "Campos obrigatórios estão marcados com *."
     },
     "officeGermany": "Alemanha",
     "officeUsa": "EUA",
@@ -1840,7 +1848,8 @@
     "apply": "Candidatar-se",
     "menu": "Menu",
     "imprintLabel": "Imprint",
-    "privacyLabel": "Privacidade"
+    "privacyLabel": "Privacidade",
+    "responseValue": "Em até um dia útil"
   },
   "connectedCar": {
     "platformLabel": "Plataforma veicular",

@@ -481,7 +481,15 @@
         "Other"
       ],
       "optional": "optional",
-      "successMore": "In the meantime, here's how we work in the field:"
+      "successMore": "In the meantime, here's how we work in the field:",
+      "errors": {
+        "required": "Please fill in this field.",
+        "email": "Please enter a valid email address.",
+        "nameMin": "Please enter at least 2 characters.",
+        "messageMin": "Please describe your project in at least 10 characters.",
+        "consent": "Please confirm the privacy notice."
+      },
+      "requiredHint": "Required fields are marked with *."
     },
     "officeGermany": "Germany",
     "officeUsa": "USA",
@@ -1840,7 +1848,8 @@
     "apply": "Apply",
     "menu": "Menu",
     "imprintLabel": "Imprint",
-    "privacyLabel": "Privacy"
+    "privacyLabel": "Privacy",
+    "responseValue": "Within one business day"
   },
   "connectedCar": {
     "platformLabel": "Vehicle Platform",
