@@ -4,7 +4,7 @@ locale: "pt-br"
 description: "SLP, faixa de 3,7 GHz, custos e prazos: como empresas conseguem espectro para redes privativas no Brasil e o que muda em relação a outros países."
 author: "SAJ Connect Team"
 publishedAt: 2026-08-14
-tags: ["private-5g", "anatel", "rede-privativa"]
+tags: ["private-5g", "spectrum", "anatel", "brazil"]
 draft: false
 ---
 
@@ -56,4 +56,4 @@ Claro, Vivo e TIM vendem redes privativas como produto, sobre o espectro que arr
 
 O Brasil montou um dos modelos mais acessíveis do mundo para redes privativas: espectro dedicado sem leilão, processo eletrônico e custos que não assustam. O que o modelo não entrega é exclusividade territorial — e é exatamente isso que o RF Planning precisa compensar.
 
-Planejamos e operamos redes privativas dos dois lados do Atlântico. Se você avalia um projeto no Brasil: [vamos falar sobre o seu projeto](/pt-br/contact).
+Planejamos e operamos redes privativas dos dois lados do Atlântico. Se você avalia um projeto no Brasil: [vamos falar sobre o seu projeto](/pt-br/contact/).

@@ -37,12 +37,12 @@ const nav = [
 
     <nav class="hidden items-center gap-6 text-sm xl:flex">
       {focus.map((item) => (
-        <a href={item.href} class="text-[var(--color-text-on-carbon-muted)] hover:text-[var(--color-cobalt-light)] transition-colors">
+        <a href={item.href} class="inline-flex min-h-6 items-center text-[var(--color-text-on-carbon-muted)] hover:text-[var(--color-cobalt-light)] transition-colors">
           {item.label}
         </a>
       ))}
       <details class="group relative">
-        <summary class="flex cursor-pointer list-none items-center gap-1 text-[var(--color-text-on-carbon-muted)] hover:text-[var(--color-cobalt-light)] transition-colors">
+        <summary class="flex min-h-6 cursor-pointer list-none items-center gap-1 text-[var(--color-text-on-carbon-muted)] hover:text-[var(--color-cobalt-light)] transition-colors">
           {tt("nav.capabilities")}
           <svg width="9" height="9" viewBox="0 0 10 10" fill="none" class="transition-transform group-open:rotate-180">
             <path d="M2 4l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -60,7 +60,7 @@ const nav = [
       </details>
 
       {nav.map((item) => (
-        <a href={item.href} class="text-[var(--color-text-on-carbon-muted)] hover:text-[var(--color-cobalt-light)] transition-colors">
+        <a href={item.href} class="inline-flex min-h-6 items-center text-[var(--color-text-on-carbon-muted)] hover:text-[var(--color-cobalt-light)] transition-colors">
           {item.label}
         </a>
       ))}
@@ -72,14 +72,24 @@ const nav = [
       <a href={localizedPath(locale, "/contact")} class="btn-dossier ml-1 hidden !px-4 !py-2 md:inline-flex">
         {tt("nav.projectCheck")}
       </a>
+      <!-- Menü-Symbol unterhalb der Desktop-Navigation: eine Kopfzeile statt zwei -->
+      <button
+        type="button"
+        class="site-menu-toggle inline-flex h-10 w-10 items-center justify-center border border-[var(--color-hairline-dark)] text-[var(--color-text-on-carbon)] transition-colors hover:border-[var(--color-cobalt-light)] hover:text-[var(--color-cobalt-light)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-cobalt-light)] xl:hidden"
+        aria-controls="site-menu"
+        aria-expanded="false"
+        aria-label={tt("ui.menu")}
+      >
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path class="site-menu-icon-open" d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          <path class="site-menu-icon-close hidden" d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </button>
     </div>
   </div>
 
-  <details class="xl:hidden border-t border-[var(--color-hairline-dark)]">
-    <summary class="container-prose flex items-center justify-between py-3 cursor-pointer text-sm">
-      {tt("ui.menu")}
-    </summary>
-    <nav class="container-prose flex flex-col gap-1 pb-5 text-sm">
+  <div id="site-menu" class="border-t border-[var(--color-hairline-dark)] xl:hidden" hidden>
+    <nav class="container-prose flex max-h-[calc(100dvh-5rem)] flex-col gap-1 overflow-y-auto pb-6 pt-3 text-base" aria-label={tt("ui.menu")}>
       {focus.map((s) => (
         <a href={s.href} class="py-2 text-[var(--color-text-on-carbon-muted)] hover:text-[var(--color-cobalt-light)]">
           {s.label}
@@ -101,6 +111,47 @@ const nav = [
           {item.label}
         </a>
       ))}
+      <a href={localizedPath(locale, "/contact")} class="btn btn-primary mt-6 self-start">
+        {tt("nav.projectCheck")}
+      </a>
     </nav>
-  </details>
+  </div>
 </header>
+
+<script>
+  // Mobiles Menü: Knopf mit aria-expanded, Escape schließt und gibt den Fokus zurück.
+  function setupSiteMenu() {
+    const btn = document.querySelector<HTMLButtonElement>(".site-menu-toggle");
+    const panel = document.getElementById("site-menu");
+    if (!btn || !panel || btn.dataset.ready) return;
+    btn.dataset.ready = "1";
+    const setOpen = (open: boolean) => {
+      panel.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+      btn.querySelector(".site-menu-icon-open")?.classList.toggle("hidden", open);
+      btn.querySelector(".site-menu-icon-close")?.classList.toggle("hidden", !open);
+    };
+    btn.addEventListener("click", () => setOpen(panel.hidden));
+    panel.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+    btn.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setOpen(false);
+    });
+  }
+  setupSiteMenu();
+  document.addEventListener("astro:page-load", setupSiteMenu);
+</script>
+
+<style is:global>
+  /* Schmale Handys: Logo etwas kleiner, damit alles in eine Zeile passt */
+  @media (max-width: 400px) {
+    header .saj-logo {
+      width: 150px !important;
+      height: 54px !important;
+    }
+  }
+</style>

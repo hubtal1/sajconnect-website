@@ -1,4 +1,5 @@
 import type { Locale } from "../i18n/utils";
+import { COMPANY } from "../config/company";
 
 const SITE = "https://www.sajconnect.com";
 
@@ -36,16 +37,16 @@ export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    legalName: "SAJ Connect GmbH",
+    legalName: COMPANY.legalName,
     name: "SAJ Connect",
     url: SITE,
     logo: `${SITE}/logo.svg`,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Egensbach 310",
-      postalCode: "91238",
-      addressLocality: "Offenhausen",
-      addressCountry: "DE",
+      streetAddress: COMPANY.address.street,
+      postalCode: COMPANY.address.postalCode,
+      addressLocality: COMPANY.address.city,
+      addressCountry: COMPANY.address.countryCode,
     },
     contactPoint: {
       "@type": "ContactPoint",

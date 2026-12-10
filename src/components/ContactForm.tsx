@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import deRaw from "../i18n/de.json";
@@ -22,6 +22,8 @@ const Schema = z.object({
 
 type FormValues = z.infer<typeof Schema>;
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 interface Props {
   locale: Locale;
   endpoint?: string;
@@ -29,15 +31,27 @@ interface Props {
 
 export default function ContactForm({ locale, endpoint }: Props) {
   const t = dicts[locale].contact.form;
+  const e = t.errors;
+  // Eindeutige IDs je Formular-Instanz für <label for> und aria-describedby
+  const uid = useId();
+  const id = (name: string) => `${uid}-${name}`;
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const {
     register,
     handleSubmit,
     reset,
-    formState: { errors, isValid },
-  } = useForm<FormValues>({ mode: "onTouched" });
+    formState: { errors },
+  } = useForm<FormValues>({
+    // Geprüft wird beim Absenden; danach aktualisiert sich jede Meldung bei der Korrektur.
+    // shouldFocusError setzt den Fokus auf das erste fehlerhafte Feld.
+    mode: "onSubmit",
+    reValidateMode: "onChange",
+    shouldFocusError: true,
+  });
 
   async function onSubmit(values: FormValues) {
+    // Der Button bleibt bedienbar; ein zweiter Klick während des Versands wird ignoriert.
+    if (status === "submitting") return;
     const parsed = Schema.safeParse(values);
     if (!parsed.success) {
       setStatus("error");
@@ -71,9 +85,16 @@ export default function ContactForm({ locale, endpoint }: Props) {
     }
   }
 
+  // aria-Attribute für ein Feld mit möglicher Fehlermeldung
+  const a11y = (name: keyof FormValues, hasError: boolean) => ({
+    id: id(name),
+    "aria-invalid": hasError ? true : undefined,
+    "aria-describedby": hasError ? id(`${name}-error`) : undefined,
+  });
+
   if (status === "success") {
     return (
-      <div className="border border-[var(--color-saj-green-bright)] bg-[var(--color-carbon-soft)] p-10 text-center">
+      <div className="border border-[var(--color-saj-green-bright)] bg-[var(--color-carbon-soft)] p-10 text-center" role="status">
         <span
           className="inline-block h-2 w-2 rounded-full bg-[var(--color-saj-green-bright)]"
           style={{ boxShadow: "0 0 16px rgba(43,190,13,0.7)" }}
@@ -85,10 +106,10 @@ export default function ContactForm({ locale, endpoint }: Props) {
         <p className="heading-card mt-3 text-[var(--color-bone)]">
           {t.success}
         </p>
-        <p className="mt-4 text-sm text-[var(--color-text-on-carbon-muted)]">
+        <p className="mt-4 text-base text-[var(--color-text-on-carbon-muted)]">
           {t.successMore}{" "}
           <a
-            href={`/${locale}/blog/cause-15`}
+            href={`/${locale}/blog/cause-15/`}
             className="font-bold text-[var(--color-cobalt-light)] underline decoration-1 underline-offset-2"
           >
             Cause 15 →
@@ -100,27 +121,39 @@ export default function ContactForm({ locale, endpoint }: Props) {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
+      <p className="text-sm text-[var(--color-text-on-carbon-muted)]">{t.requiredHint}</p>
       <div className="grid gap-6 md:grid-cols-2">
-        <Field label={t.name} error={errors.name?.message}>
+        <Field htmlFor={id("name")} label={t.name} required error={errors.name?.message} errorId={id("name-error")}>
           <input
-            {...register("name", { required: true, minLength: 2 })}
+            {...register("name", {
+              required: e.required,
+              minLength: { value: 2, message: e.nameMin },
+            })}
+            {...a11y("name", !!errors.name)}
             type="text"
             autoComplete="name"
+            required
             className="form-input"
           />
         </Field>
-        <Field label={t.email} error={errors.email?.message}>
+        <Field htmlFor={id("email")} label={t.email} required error={errors.email?.message} errorId={id("email-error")}>
           <input
-            {...register("email", { required: true })}
+            {...register("email", {
+              required: e.required,
+              pattern: { value: EMAIL_RE, message: e.email },
+            })}
+            {...a11y("email", !!errors.email)}
             type="email"
             autoComplete="email"
+            required
             className="form-input"
           />
         </Field>
       </div>
-      <Field label={t.company}>
+      <Field htmlFor={id("company")} label={t.company}>
         <input
           {...register("company")}
+          id={id("company")}
           type="text"
           autoComplete="organization"
           className="form-input"
@@ -132,25 +165,30 @@ export default function ContactForm({ locale, endpoint }: Props) {
           <input {...register("website")} type="text" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      <Field label={t.message} error={errors.message?.message}>
+      <Field htmlFor={id("message")} label={t.message} required error={errors.message?.message} errorId={id("message-error")}>
         <textarea
-          {...register("message", { required: true, minLength: 10 })}
+          {...register("message", {
+            required: e.required,
+            minLength: { value: 10, message: e.messageMin },
+          })}
+          {...a11y("message", !!errors.message)}
           rows={4}
+          required
           placeholder={t.messagePlaceholder}
           className="form-input resize-none"
         />
       </Field>
       <div className="grid gap-6 md:grid-cols-2">
-        <Field label={`${t.stage} (${t.optional})`}>
-          <select {...register("stage")} className="form-input" defaultValue="">
+        <Field htmlFor={id("stage")} label={`${t.stage} (${t.optional})`}>
+          <select {...register("stage")} id={id("stage")} className="form-input" defaultValue="">
             <option value="">—</option>
             {t.stageOptions.map((o) => (
               <option key={o} value={o}>{o}</option>
             ))}
           </select>
         </Field>
-        <Field label={`${t.source} (${t.optional})`}>
-          <select {...register("source")} className="form-input" defaultValue="">
+        <Field htmlFor={id("source")} label={`${t.source} (${t.optional})`}>
+          <select {...register("source")} id={id("source")} className="form-input" defaultValue="">
             <option value="">—</option>
             {t.sourceOptions.map((o) => (
               <option key={o} value={o}>{o}</option>
@@ -158,34 +196,45 @@ export default function ContactForm({ locale, endpoint }: Props) {
           </select>
         </Field>
       </div>
-      <label className="flex items-start gap-3 text-sm text-[var(--color-text-on-carbon-muted)]">
-        <input
-          type="checkbox"
-          {...register("consent", { required: true })}
-          className="mt-1 h-4 w-4 rounded-none border-[var(--color-hairline-dark)] bg-[var(--color-carbon-soft)] accent-[var(--color-cobalt-light)]"
-        />
-        <span>
-          {t.consent}{" "}
-          <a
-            href={`/${locale}/privacy`}
-            target="_blank"
-            rel="noopener"
-            className="underline decoration-1 underline-offset-2 hover:text-[var(--color-cobalt-light)]"
-          >
-            ({dicts[locale].footer.privacy})
-          </a>
-        </span>
-      </label>
+      <div>
+        <div className="flex items-start gap-3 text-base text-[var(--color-text-on-carbon-muted)]">
+          <input
+            type="checkbox"
+            {...register("consent", { required: e.consent })}
+            {...a11y("consent", !!errors.consent)}
+            required
+            className="mt-1 h-4 w-4 shrink-0 rounded-none border-[var(--color-hairline-dark)] bg-[var(--color-carbon-soft)] accent-[var(--color-cobalt-light)]"
+          />
+          <span>
+            <label htmlFor={id("consent")}>
+              {t.consent} <span aria-hidden="true">*</span>
+            </label>{" "}
+            <a
+              href={`/${locale}/privacy/`}
+              target="_blank"
+              rel="noopener"
+              className="underline decoration-1 underline-offset-2 hover:text-[var(--color-cobalt-light)]"
+            >
+              ({dicts[locale].footer.privacy})
+            </a>
+          </span>
+        </div>
+        {errors.consent?.message && (
+          <p id={id("consent-error")} className="form-error mt-1.5 text-sm">
+            {errors.consent.message}
+          </p>
+        )}
+      </div>
       <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="submit"
-          disabled={status === "submitting" || !isValid}
-          className="btn btn-primary disabled:opacity-50 sm:w-auto"
+          aria-disabled={status === "submitting" || undefined}
+          className="btn btn-primary sm:w-auto"
         >
           {status === "submitting" ? t.submitting : t.submit} →
         </button>
         {status === "error" && (
-          <p className="text-sm text-red-400">
+          <p className="form-error text-sm" role="alert">
             {t.error}
           </p>
         )}
@@ -199,7 +248,7 @@ export default function ContactForm({ locale, endpoint }: Props) {
           background-color: var(--color-carbon-soft);
           color: var(--color-bone);
           font: inherit;
-          font-size: 0.9375rem;
+          font-size: 1rem;
           transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
         }
         .form-input::placeholder {
@@ -214,28 +263,44 @@ export default function ContactForm({ locale, endpoint }: Props) {
           box-shadow: 0 0 0 1px var(--color-cobalt-light), 0 0 16px -4px var(--color-cobalt-glow);
           background-color: var(--color-carbon);
         }
+        .form-input[aria-invalid="true"] {
+          border-color: var(--form-error-color);
+        }
+        /* Fehlerfarbe je Theme mit mindestens 4,5:1 auf dem Seitenhintergrund */
+        :root { --form-error-color: #f87171; }
+        [data-theme="light"] { --form-error-color: #b91c1c; }
+        .form-error {
+          color: var(--form-error-color);
+        }
       `}</style>
     </form>
   );
 }
 
 function Field({
+  htmlFor,
   label,
+  required,
   error,
+  errorId,
   children,
 }: {
+  htmlFor: string;
   label: string;
+  required?: boolean;
   error?: string;
+  errorId?: string;
   children: React.ReactNode;
 }) {
   return (
     <div>
-      <label className="mono-label mb-2 block text-[var(--color-text-on-carbon-faint)]">
+      <label htmlFor={htmlFor} className="mono-label mb-2 block text-[var(--color-text-on-carbon-faint)]">
         {label}
+        {required && <span aria-hidden="true"> *</span>}
       </label>
       {children}
       {error && (
-        <p className="mt-1.5 text-sm text-red-400">
+        <p id={errorId} className="form-error mt-1.5 text-sm">
           {error}
         </p>
       )}

@@ -2,7 +2,7 @@
   "site": {
     "name": "SAJ Connect",
     "tagline": "Funk-Engineering, das im Betrieb funktioniert",
-    "description": "Ingenieurberatung für Funkprojekte in Automotive, Industrie und Bahn: Netz, Geräte und die Menschen, die sie betreiben, integriert und getestet. Deutschland und USA."
+    "description": "Ingenieurberatung für Funkprojekte in Automotive, Industrie und Bahn: Netz, Geräte und Menschen, integriert und getestet. Deutschland und USA."
   },
   "nav": {
     "home": "Start",
@@ -417,7 +417,7 @@
         },
         {
           "n": "04",
-          "text": "Pro Projekt liefern wir oder wir prüfen. Nie beides."
+          "text": "Pro Projekt liefern wir oder wir prüfen. Nie beides. Was wir bauen, nehmen wir nicht selbst ab."
         },
         {
           "n": "05",
@@ -429,7 +429,7 @@
   },
   "careers": {
     "title": "Karriere bei SAJ Connect",
-    "lead": "Wir suchen Ingenieur:innen und Berater:innen, die die Zukunft von Wireless und vernetzter Mobilität mitgestalten wollen — von Tag eins an.",
+    "lead": "Wir suchen Ingenieure und Berater, die die Zukunft von Wireless und vernetzter Mobilität mitgestalten wollen — von Tag eins an.",
     "openPositions": "Offene Stellen",
     "noPositions": "Aktuell keine offenen Stellen — wir freuen uns trotzdem auf Initiativbewerbungen.",
     "applyNow": "Jetzt bewerben",
@@ -481,7 +481,15 @@
         "Sonstiges"
       ],
       "optional": "optional",
-      "successMore": "Bis dahin: So arbeiten wir im Feld."
+      "successMore": "Bis dahin: So arbeiten wir im Feld.",
+      "errors": {
+        "required": "Bitte füllen Sie dieses Feld aus.",
+        "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+        "nameMin": "Bitte geben Sie mindestens 2 Zeichen ein.",
+        "messageMin": "Bitte beschreiben Sie Ihr Projekt in mindestens 10 Zeichen.",
+        "consent": "Bitte bestätigen Sie die Datenschutzhinweise."
+      },
+      "requiredHint": "Pflichtfelder sind mit * markiert."
     },
     "officeGermany": "Deutschland",
     "officeUsa": "USA",
@@ -505,6 +513,7 @@
   "frmcs": {
     "chapter": "FRMCS",
     "title": "FRMCS: der neue Bahnfunk auf 5G-Basis",
+    "metaTitle": "FRMCS",
     "lede": "GSM-R ist seit den 2000er-Jahren der digitale Zugfunk in Europa und basiert auf 2G. Sein Nachfolger FRMCS (Future Railway Mobile Communication System) bringt 5G auf die Schiene. Wir unterstützen Infrastrukturbetreiber, Fahrzeughersteller und Zulieferer dabei, die Migration technisch vorzubereiten.",
     "teaser": "Migration von GSM-R auf FRMCS: RF-Planung in n100 und n101, Coexistence, Bordintegration und Testkonzepte.",
     "pitch": {
@@ -664,6 +673,7 @@
   "kritis": {
     "chapter": "KRITIS & NIS2",
     "title": "KRITIS und NIS2: Was die neuen Pflichten für Ihre Netze bedeuten",
+    "metaTitle": "KRITIS und NIS2",
     "lede": "Seit Dezember 2025 gilt in Deutschland das NIS2-Umsetzungsgesetz, seit März 2026 das KRITIS-Dachgesetz. Beide verlangen von deutlich mehr Unternehmen als bisher, IT und Anlagen gegen Ausfälle und Angriffe abzusichern. Funk-, Mobilfunk- und Campusnetze gehören dazu.",
     "teaser": "Technische Umsetzung der NIS2- und KRITIS-Pflichten für Funk-, Mobilfunk- und Campusnetze.",
     "factsTitle": "Eckdaten",
@@ -830,6 +840,7 @@
   "esim": {
     "chapter": "eSIM & iSIM",
     "title": "eSIM und iSIM: SIM-Profile, die man aus der Ferne wechseln kann",
+    "metaTitle": "eSIM und iSIM",
     "lede": "Eine eSIM ist kein Kärtchen mehr, sondern ein Chip, auf den Mobilfunkprofile über das Netz geladen werden. Für IoT-Geräte mit zehn oder fünfzehn Jahren Laufzeit entscheidet das darüber, ob man den Netzbetreiber später noch wechseln kann. Wir planen die eSIM-Architektur von der Fertigung bis zum Profilwechsel im Feld.",
     "teaser": "eSIM- und iSIM-Architektur nach GSMA SGP.32: Profilverwaltung, Fertigung, Lifecycle und Sicherheit.",
     "factsTitle": "Eckdaten",
@@ -962,6 +973,7 @@
   "iot": {
     "chapter": "IoT Connectivity",
     "title": "IoT Connectivity: viele Geräte, kleine Datenmengen, lange Laufzeit",
+    "metaTitle": "IoT Connectivity",
     "lede": "Zähler, Sensoren und Tracker senden selten und wenig, müssen dafür aber jahrelang mit einer Batterie auskommen und auch im Keller Coverage haben. Mit NB-IoT, LTE-M und RedCap gibt es dafür passende Mobilfunktechnik. Wir helfen bei der Auswahl und planen die Migration weg von 2G.",
     "teaser": "Connectivity für Massive IoT: NB-IoT, LTE-M und RedCap, Energiebudget, Coverage und 2G-Migration.",
     "factsTitle": "Eckdaten",
@@ -1009,7 +1021,7 @@
         "title": "Das Energiebudget",
         "paras": [
           "Mit dem Power Saving Mode und eDRX schläft ein Gerät die meiste Zeit und wacht nur für kurze Sendefenster auf. Die GSMA nennt so bis zu zehn Jahre Battery Life, abhängig vom Datenprofil.",
-          "Die Timer wünscht sich allerdings das Gerät, entscheiden tut das Netz. Und eine ungünstig eingestellte Verbindung im Backend kann den Spareffekt zunichtemachen. Deshalb rechnen wir das Energiebudget mit dem echten Netzverhalten durch, nicht nur mit dem Datenblatt."
+          "Die Timer wünscht sich allerdings das Gerät, entscheidet das Netz. Und eine ungünstig eingestellte Verbindung im Backend kann den Spareffekt zunichtemachen. Deshalb rechnen wir das Energiebudget mit dem echten Netzverhalten durch, nicht nur mit dem Datenblatt."
         ],
         "bullets": [],
         "after": []
@@ -1082,6 +1094,7 @@
   "ntn": {
     "chapter": "NTN",
     "title": "Non-Terrestrial Networks: Mobilfunk über Satellit",
+    "metaTitle": "NTN: Mobilfunk über Satellit",
     "lede": "Seit 3GPP Release 17 gehören Satelliten zum Mobilfunkstandard. Geräte können dieselbe Technik über Mobilfunkmast und Satellit nutzen, für Regionen ohne Netz, für Schiffe, Leitungstrassen oder als Fallback für kritische Anlagen. Wir prüfen, wo das trägt und wie Satellit und terrestrisches Netz zusammenspielen.",
     "teaser": "Satelliten-5G nach 3GPP: Orbitwahl, Link Budget, Hybridbetrieb mit dem terrestrischen Netz und Resilience.",
     "factsTitle": "Eckdaten",
@@ -1201,6 +1214,7 @@
   "sixg": {
     "chapter": "6G",
     "title": "6G: was feststeht und was Sie heute schon vorbereiten können",
+    "metaTitle": "6G-Readiness",
     "lede": "6G kommt nach heutigem Plan um 2030. Die Eckpunkte stehen: Die ITU hat den Rahmen festgelegt, 3GPP arbeitet an den ersten Studien, die Kandidatenbänder werden 2027 beraten. Wir beraten dazu, welche Entscheidungen von heute auch in einem 6G-Netz noch tragen.",
     "teaser": "6G-Readiness entlang von ITU IMT-2030 und 3GPP Rel-20/21: Zeitplan, Spektrum und zukunftsfähige Architektur.",
     "factsTitle": "Eckdaten",
@@ -1327,6 +1341,7 @@
   "platform": {
     "chapter": "Connectivity Platform",
     "title": "Connectivity Platforms: SIMs, Netze und Daten im Griff",
+    "metaTitle": "Connectivity Platform",
     "lede": "Wer tausende vernetzte Geräte in mehreren Ländern betreibt, braucht einen Überblick: welche SIM aktiv ist, was sie verbraucht, wo eine Verbindung abreißt. Dafür gibt es Connectivity Management Platforms und Open Network APIs. Wir planen die Architektur so, dass Sie nicht von einem einzelnen Anbieter abhängen.",
     "teaser": "Connectivity Management, Open Network APIs (CAMARA, Open Gateway) und Telemetrie mit MQTT und LwM2M.",
     "factsTitle": "Eckdaten",
@@ -1451,7 +1466,7 @@
       "note": "Im Gespräch sitzen Ihnen Ingenieure gegenüber."
     },
     "problem": {
-      "title": "Jeder verantwortet ein Teil. Niemand das Ganze.",
+      "title": "Jeder verantwortet einen Teil. Niemand das Ganze.",
       "paras": [
         "Der Netzbetreiber verantwortet das Netz, der Ausrüster die Funktechnik, der Zulieferer das Gerät, Ihr Team den Prozess.",
         "Wenn etwas nicht funktioniert, besteht jedes Teil seinen eigenen Test, und das Projekt steht trotzdem. Meist fällt der Verdacht zuerst auf das Gerät: Es ist das neueste Glied in der Kette, und niemand im Raum hat es gebaut."
@@ -1522,7 +1537,7 @@
     },
     "story": {
       "label": "Field Story",
-      "quote": "Ein Netzbetreiber verweigerte die Freigabe für das Gerät unseres Kunden. Der Trace zeigte, dass das Netz den Attach Request tatsächlich rejected hat. Beide hatten recht, und keiner war das Problem.",
+      "quote": "Ein Netzbetreiber verweigerte die Freigabe für das Gerät unseres Kunden. Der Trace zeigte, dass das Netz den Attach Request tatsächlich abgelehnt hat. Beide hatten recht, und keiner war das Problem.",
       "line": "Vom ersten Trace bis zur Auflösung vergingen etwa vierzig Minuten.",
       "link": "„Cause 15“ lesen"
     },
@@ -1552,14 +1567,14 @@
           "outcome": "Stabiler Betrieb mit messbaren KPIs und klarer Verantwortung."
         }
       ],
-      "independence": "Pro Projekt liefern wir oder wir prüfen. Nie beides."
+      "independence": "Pro Projekt liefern wir oder wir prüfen. Nie beides. Was wir bauen, nehmen wir nicht selbst ab."
     }
   },
   "automotive": {
     "label": "Automotive",
     "title": "Wenn Fahrzeug, Netz und Backend sich uneinig sind, finden wir heraus, warum.",
     "lede": "Integration und Testing für Connected Vehicles und Automotive-Geräte: Mobilfunk und V2X, eSIM, OTA-Updates und Backend-Anbindung, vom Laborplatz über die Teststrecke bis ins Feld.",
-    "metaTitle": "Connected Vehicle Integration & Testing",
+    "metaTitle": "Integration und Test vernetzter Fahrzeuge",
     "metaDescription": "Mobilfunk-, V2X-, eSIM- und OTA-Testing für OEMs und Tier-1. Ursachenanalyse auf Trace-Basis, wenn Fahrzeug, Netz und Backend sich uneinig sind.",
     "storyLink": "„Cause 15“ lesen",
     "stuck": {
@@ -1616,8 +1631,8 @@
           "text": "Gleiches Gerät, andere Umgebung. Funktioniert es einen Raum weiter, ist die Frage beantwortet."
         },
         {
-          "title": "Die erste Antwort als Ausgangspunkt nehmen.",
-          "text": "Testumgebungen sammeln über Jahre Konfiguration an, und wer antwortet, hat sie meist geerbt."
+          "title": "Auskünfte zur Testumgebung prüfen.",
+          "text": "Labore sammeln über Jahre Konfiguration an, die niemand mehr vollständig kennt. Wir prüfen nach, statt anzunehmen."
         },
         {
           "title": "Belege liefern, keine Urteile.",
@@ -1678,7 +1693,7 @@
           "links": [
             {
               "label": "Private 5G oder Wi-Fi 6E in der Fabrik?",
-              "href": "/de/blog/private-5g-vs-wifi-6e"
+              "href": "/de/blog/private-5g-vs-wifi-6e/"
             }
           ]
         },
@@ -1688,11 +1703,11 @@
           "links": [
             {
               "label": "Die eigene 5G-Frequenz in Deutschland",
-              "href": "/de/blog/germany-local-5g-spectrum"
+              "href": "/de/blog/germany-local-5g-spectrum/"
             },
             {
-              "label": "CBRS in den USA (englisch)",
-              "href": "/en/blog/private-5g-spectrum"
+              "label": "CBRS in den USA",
+              "href": "/de/blog/private-5g-spectrum/"
             }
           ]
         },
@@ -1702,7 +1717,7 @@
           "links": [
             {
               "label": "KRITIS & NIS2",
-              "href": "/de/kritis"
+              "href": "/de/kritis/"
             }
           ]
         },
@@ -1773,11 +1788,11 @@
     "read": [
       {
         "label": "Die eigene 5G-Frequenz in Deutschland",
-        "href": "/de/blog/germany-local-5g-spectrum"
+        "href": "/de/blog/germany-local-5g-spectrum/"
       },
       {
-        "label": "CBRS in den USA (englisch)",
-        "href": "/en/blog/private-5g-spectrum"
+        "label": "CBRS in den USA",
+        "href": "/de/blog/private-5g-spectrum/"
       }
     ]
   },
@@ -1790,7 +1805,9 @@
     "statusNotOptedOut": "Kein Opt-out — Standardverhalten aktiv.",
     "statusGpc": "Ihr Browser sendet das Global-Privacy-Control-Signal. Wir behandeln das automatisch als Widerspruch — Sie müssen nichts weiter tun.",
     "optOutBtn": "Opt out — Daten nicht verkaufen oder teilen",
-    "optInBtn": "Opt-out zurücknehmen"
+    "optInBtn": "Opt-out zurücknehmen",
+    "privacyLink": "Datenschutzerklärung",
+    "metaDescription": "Besucher aus den USA können hier dem Verkauf und der Weitergabe ihrer personenbezogenen Daten widersprechen (CCPA/CPRA)."
   },
   "language": {
     "label": "Sprache",
@@ -1840,7 +1857,8 @@
     "apply": "Bewerben",
     "menu": "Menü",
     "imprintLabel": "Impressum",
-    "privacyLabel": "Datenschutz"
+    "privacyLabel": "Datenschutz",
+    "responseValue": "Innerhalb eines Werktags"
   },
   "connectedCar": {
     "platformLabel": "Fahrzeugplattform",

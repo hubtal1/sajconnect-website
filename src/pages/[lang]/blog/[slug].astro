@@ -27,7 +27,7 @@ const publishedFormatted = new Date(entry.data.publishedAt).toLocaleDateString(d
 });
 ---
 
-<Layout title={`${entry.data.title} — ${tt("blog.title")}`} description={entry.data.description}>
+<Layout title={entry.data.title} description={entry.data.description}>
   <PageHero back={{ href: localizedPath(lang, "/blog"), label: tt("blog.back") }} label={tt("ui.article")} title={entry.data.title} lede={entry.data.description} />
 
   <section class="surface-carbon">

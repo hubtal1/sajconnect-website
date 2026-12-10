@@ -1,30 +1,30 @@
 ---
 title: "Die eigene 5G-Frequenz in Deutschland: Was der Antrag wirklich umfasst"
 locale: "de"
-description: "Lokale 5G-Frequenzen im Band 3,7 bis 3,8 GHz werden auf Antrag zugeteilt, ohne Auktion. Was Sie beantragen können, wie sich die Gebühr berechnet und was die Zuteilung nicht löst."
+description: "Lokale 5G-Frequenzen bei 3,7 bis 3,8 GHz gibt es auf Antrag, ohne Auktion. Was Sie beantragen können, was es kostet und was die Zuteilung nicht löst."
 author: "SAJ Connect Team"
 publishedAt: 2026-10-02
 tags: ["private-5g", "spectrum", "campus-network", "germany"]
 draft: false
 ---
 
-Die eigene 5G-Frequenz in Deutschland: Was der Antrag wirklich umfasst
-
-Deutschland teilt einen Teil des 3,7-GHz-Bands Unternehmen auf Antrag zu. Es gibt keine Auktion, und wer ein Grundstück hat, kann für ein Netz auf diesem Grundstück eine Zuteilung halten. Unser englischer Artikel zu CBRS in den USA beschreibt ein Modell, bei dem man ohne Antrag auf Sendung gehen kann. Dieser Artikel behandelt das deutsche Modell.
+Deutschland teilt einen Teil des 3,7-GHz-Bands Unternehmen auf Antrag zu. Es gibt keine Auktion, und wer ein Grundstück hat, kann für ein Netz auf diesem Grundstück eine Zuteilung halten. Unser Artikel zu [CBRS in den USA](/de/blog/private-5g-spectrum/) beschreibt ein Modell, bei dem man ohne Antrag auf Sendung gehen kann. Dieser Artikel behandelt das deutsche Modell.
 
 Das Verfahren gibt es seit Ende 2019. In der Übersicht der Bundesnetzagentur vom November 2025 stehen 484 Anträge und 484 Zuteilungen.
 
-Was Sie beantragen können
+## Was Sie beantragen können
 
-Das Band reicht von 3.700 bis 3.800 MHz. Sie können 10 bis 100 MHz davon beantragen, in Schritten von 10 MHz, für ein festgelegtes Gebiet und für eine Laufzeit, die Sie selbst wählen. Die beantragte Bandbreite sollte zu dem passen, was das Netz braucht.
+Das Band reicht von 3.700 bis 3.800 MHz. Sie können 10 bis 100 MHz davon beantragen, in Schritten von 10 MHz, für ein festgelegtes Gebiet und für eine Laufzeit, die Sie selbst wählen. Die beantragte Bandbreite sollte zu dem passen, was das Netz braucht. Wer fahrerlose Transportsysteme, Kameras und Sensorik plant, kommt mit 80 bis 100 MHz gut aus; für reine IoT-Anwendungen reicht oft weniger.
+
+Innerhalb des zugeteilten Gebiets nutzt niemand sonst Ihre Frequenz. Genau das unterscheidet ein Campusnetz von jedem WLAN: Die Funkumgebung gehört Ihnen, per Bescheid.
 
 Die Zuteilung gilt für ein Netz zur eigenen Nutzung. Ein öffentliches Netz lässt sich damit nicht betreiben, und Connectivity an Dritte zu verkaufen ist nicht erlaubt. Erfasst sind zum Beispiel Industrieparks, Messegelände sowie land- und forstwirtschaftliche Flächen. Die Frequenzen werden technologieneutral zugeteilt, und auf dem eigenen Grundstück sind Sie in der RF-Planung frei.
 
-Wer beantragen darf
+## Wer beantragen darf
 
 Sie brauchen ein Recht am Grundstück. Das kann Eigentum sein, ein anderes Nutzungsrecht wie Miete oder Pacht oder eine Beauftragung durch jemanden, der ein solches Recht hat. Mehrere Eigentümer eines Gewerbegebiets können auch gemeinsam für die ganze Fläche beantragen. Prüfen Sie, ob Ihr Recht so lange reicht wie die Zuteilung, die Sie beantragen. Eine Zuteilung über zehn Jahre auf einem Grundstück, das Sie nur fünf Jahre gemietet haben, sollten Sie vor dem Antrag klären.
 
-Was es kostet
+## Was es kostet
 
 Die Gebühr folgt einer veröffentlichten Formel. Bandbreite, Laufzeit und Fläche gehen ein, und Siedlungs- und Verkehrsfläche kostet pro Quadratkilometer das Sechsfache anderer Flächen, weil dort mehr Abstimmung mit Nachbarn nötig ist.
 
@@ -34,21 +34,31 @@ B ist die Bandbreite in MHz, t die Laufzeit in Jahren, a1 die Siedlungs- und Ver
 
 Ein Beispiel: 100 MHz über zehn Jahre auf einem Gelände mit 0,5 km² Siedlungsfläche ergeben 16.000 Euro. Ein kleinerer Fall, 50 MHz über fünf Jahre auf 0,2 km², ergibt 2.500 Euro.
 
-Das sind nur die Frequenzgebühren. RF-Planung, Core Network, Endgeräte und Betrieb kommen dazu.
+Das sind nur die einmaligen Zuteilungsgebühren. Dazu kommen geringe jährliche Beiträge für Frequenznutzung und EMV. RF-Planung, Core Network, Endgeräte und Betrieb kosten ein Vielfaches davon: Verglichen mit Hardware, Integration und Betrieb ist die Frequenz fast immer der kleinste Posten. Wer ein Campusnetz aus Kostengründen verwirft, sollte es jedenfalls nicht wegen der Lizenz tun.
 
-So stellen Sie den Antrag
+## So stellen Sie den Antrag
 
 Anträge gehen elektronisch an die Bundesnetzagentur, mit deren Antragsformblättern. Der meiste Aufwand steckt in der Abgrenzung des Gebiets. Für die Koordinaten des Gebiets und der geplanten Basisstationen sind Sie selbst verantwortlich, und sie bestimmen sowohl die Gebühr als auch, wer Ihre Nachbarn sind.
 
 Die Bundesnetzagentur veröffentlicht eine Liste der Zuteilungsinhaber, damit Antragsteller angrenzende Nutzer früh finden und mit ihnen einen störungsfreien Betrieb abstimmen können. Lesen Sie die Liste vor dem Antrag. Das Band liegt außerdem direkt über dem Spektrum der bundesweiten Mobilfunknetze, und ein möglicher Schutzabstand zu dieser angrenzenden Nutzung muss vom lokalen Zuteilungsinhaber kommen. Behandeln Sie die Abstimmung mit den Nachbarn als Teil des Projekts und nicht als Formalie am Ende.
 
-Bedingungen, die man leicht übersieht
+## Bedingungen, die man leicht übersieht
 
 Eine Zuteilung kann widerrufen werden, wenn Sie nicht innerhalb eines Jahres nach der Zuteilung mit der Nutzung beginnen oder die Frequenz danach länger als ein Jahr ungenutzt bleibt. Das Verfahren geht davon aus, dass das Netz gebaut wird. Frequenzen auf Vorrat passen schlecht dazu.
 
 In Grenznähe muss die Bundesnetzagentur sich mit den Nachbarländern abstimmen, und das Ergebnis kann einschränken, was an Ihrem Standort möglich ist. Liegt Ihr Standort in der Nähe der tschechischen oder österreichischen Grenze, fragen Sie früh nach. Bestehende, koordinierte Satelliten-Erdfunkempfänger im Band sind geschützt, ebenso einige Messstellen der Bundesnetzagentur. An einzelnen Standorten gelten deshalb zusätzliche Auflagen.
 
-Was die Zuteilung nicht löst
+## Stolpersteine aus der Praxis
+
+**Das Gebiet ist zu groß.** Wer großzügig die halbe Gemarkung einzeichnet, zahlt für Fläche, die das Netz nie ausleuchtet. Erst die RF-Planung, dann die Gebietsgrenzen.
+
+**Der Nachbar hat auch ein Campusnetz.** Angrenzende Zuteilungen müssen sich vertragen. In der Praxis heißt das: TDD-Frames synchronisieren und Leistungswerte an der Grundstücksgrenze einhalten. Das ist lösbar, gehört aber vor den Antrag, nicht danach.
+
+**Die Jahresfrist rutscht durch.** Ein Jahr bis zur Nutzung klingt lang. Wenn Hardware-Lieferzeiten, Integration und Abnahme dazwischenliegen, ist es das nicht. Der Antrag gehört deshalb in den Projektplan, abgestimmt auf Lieferung und Inbetriebnahme.
+
+**Die Laufzeit passt nicht zur Abschreibung.** Zehn Jahre Zuteilung zu fünf Jahren Hardware-Lifecycle oder umgekehrt: Beides lässt sich planen, wenn man es vorher durchrechnet.
+
+## Was die Zuteilung nicht löst
 
 Die Zuteilung gibt Ihnen Frequenzen. Ein funktionierendes Netz bekommen Sie dadurch noch nicht.
 
@@ -60,7 +70,7 @@ Endgeräte müssen das Band unterstützen, hier ist das n78. Nicht jedes Industr
 
 Das SIM-Management braucht einen Verantwortlichen für ein Netz, das acht bis zehn Jahre lebt. Und jemand muss das Netz betreiben, wenn das Projektteam weitergezogen ist.
 
-Das 26-GHz-Band
+## Das 26-GHz-Band
 
 Deutschland teilt lokale Frequenzen auch im 26-GHz-Band zu, von 24,25 bis 27,5 GHz. Das Antragsverfahren läuft seit dem 1. Januar 2021, und die Bundesnetzagentur stellt die Antragsunterlagen weiterhin bereit. Es hat eine eigene Verwaltungsvorschrift und eine eigene Gebührenformel und ist damit ein eigener Antrag. Antragsberechtigt ist jede natürliche oder juristische Person.
 
@@ -68,8 +78,8 @@ Die Blöcke sind deutlich breiter. Die Gebührenformel beginnt bei 50 MHz, in de
 
 Millimeterwellen reichen nicht weit. Das Band eignet sich deshalb für kurze Strecken und hohen Kapazitätsbedarf auf kompakten Geländen. Wenn Ihr Use Case mehr Kapazität als Reichweite braucht, lohnt ein Blick darauf.
 
-Wo Sie anfangen
+## Wo Sie anfangen
 
 Fangen Sie bei der Aufgabe des Netzes an: Welche Prozesse hängen davon ab, welche Latency sie brauchen, wie viele Geräte das Netz trägt, wie das Gelände in drei Jahren aussieht und wer das Netz betreibt. Der Frequenzantrag ergibt sich aus diesen Antworten und ist mit ihnen in einem Nachmittag erledigt.
 
-Wir planen und betreiben private Netze in Deutschland und den USA. Wenn Sie ein eigenes erwägen: Sprechen wir über Ihr Vorhaben.
+Wir planen und betreiben private Netze in Deutschland und den USA. Wenn Sie ein eigenes erwägen: [Sprechen wir über Ihr Vorhaben](/de/contact/).

@@ -4,7 +4,7 @@ locale: "en"
 description: "No licence, no auction, no waiting: how enterprises get on air with CBRS, what a SAS does, and when a PAL is worth the money."
 author: "SAJ Connect Team"
 publishedAt: 2026-08-14
-tags: ["private-5g", "cbrs", "campus-network"]
+tags: ["private-5g", "spectrum", "cbrs", "usa"]
 draft: false
 ---
 
@@ -46,4 +46,4 @@ There is no one-off spectrum fee. Instead you pay an ongoing SAS subscription pe
 
 The US model trades certainty for speed: you get on air in days, but you share the band. The German model trades speed for certainty: a formal application, then the spectrum is yours alone. Neither is better in the abstract — but your architecture, your redundancy planning and your business case need to know which world they live in.
 
-We plan and operate private networks on both sides of the Atlantic. If you are weighing up a US deployment: [let's talk about your project](/en/contact).
+We plan and operate private networks on both sides of the Atlantic. If you are weighing up a US deployment: [let's talk about your project](/en/contact/).

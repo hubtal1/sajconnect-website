@@ -39,6 +39,10 @@ interface Pitch {
 interface DeepDive {
   chapter: string;
   title: string;
+  /** Kurzer Seitentitel für <title> */
+  metaTitle: string;
+  /** Kurzbeschreibung, auch Meta-Description (max. 160 Zeichen) */
+  teaser: string;
   lede: string;
   factsTitle: string;
   facts: Fact[];
@@ -78,7 +82,7 @@ const bullet =
   "relative pl-6 before:absolute before:left-0 before:top-[0.8em] before:h-px before:w-3 before:bg-[var(--color-cobalt-light)]";
 ---
 
-<Layout title={pitch ? `${pitch.metaTitle} — SAJ Connect` : page.title} description={pitch?.lede ?? page.lede}>
+<Layout title={pitch?.metaTitle ?? page.metaTitle} description={pitch?.lede ?? page.teaser}>
   <PageHero label={page.chapter} title={pitch?.title ?? page.title} lede={pitch?.lede ?? page.lede} image={HERO[ns].image} imagePosition={HERO[ns].position}>
     {pitch && <HeroCta secondary={{ href: "#hintergrund", label: pitch.factsLink }} />}
   </PageHero>
@@ -168,7 +172,7 @@ const bullet =
           {page.limits && (
             <div class="mt-10">
               <p class="mono-label text-[var(--color-text-on-carbon-faint)]">{page.limitsTitle}</p>
-              <p class="mt-3 max-w-[68ch] text-sm leading-relaxed text-[var(--color-text-on-carbon-muted)]">{page.limits}</p>
+              <p class="mt-3 max-w-[68ch] text-base leading-relaxed text-[var(--color-text-on-carbon-muted)]">{page.limits}</p>
             </div>
           )}
         </div>

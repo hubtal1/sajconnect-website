@@ -56,9 +56,13 @@ export function contentSlug(entryId: string): string {
   return entryId.replace(/\.(de|en|pt-br)\.(md|mdx)$/i, "");
 }
 
+/** Interne Adresse mit Sprachpräfix und abschließendem "/" (vermeidet eine Weiterleitung je Klick). */
 export function localizedPath(locale: Locale, path: string): string {
   const clean = path.startsWith("/") ? path : `/${path}`;
-  return `/${locale}${clean === "/" ? "" : clean}`;
+  const [pathPart, hash] = clean.split("#");
+  let out = `/${locale}${pathPart === "/" ? "" : pathPart}`;
+  if (!out.endsWith("/")) out += "/";
+  return hash ? `${out}#${hash}` : out;
 }
 
 export function switchLocale(currentUrl: URL, target: Locale): string {
@@ -68,5 +72,5 @@ export function switchLocale(currentUrl: URL, target: Locale): string {
   } else {
     segments.unshift(target);
   }
-  return "/" + segments.join("/");
+  return "/" + segments.join("/") + "/";
 }

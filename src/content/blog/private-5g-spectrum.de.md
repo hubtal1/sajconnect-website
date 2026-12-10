@@ -1,54 +1,49 @@
 ---
-title: "Die eigene 5G-Frequenz: So läuft die Zuteilung bei der Bundesnetzagentur"
+title: "Die eigene 5G-Frequenz in den USA: So funktioniert CBRS"
 locale: "de"
-description: "Antrag, Kosten, Fristen: Was Unternehmen für ein lizenziertes Campusnetz im 3,7-GHz-Band wirklich brauchen. Mit Beispielrechnung."
+description: "Keine Lizenz, keine Auktion, keine Wartezeit: wie Unternehmen mit CBRS auf Sendung gehen, was ein SAS tut und wann sich eine PAL lohnt."
 author: "SAJ Connect Team"
 publishedAt: 2026-08-14
-tags: ["private-5g", "bnetza", "campusnetz"]
+tags: ["private-5g", "spectrum", "cbrs", "usa"]
 draft: false
 ---
 
-Wer über Private 5G nachdenkt, denkt zuerst an RF-Planung, Antennen und Core Network. Die eigentliche Grundlage ist deutlich unspektakulärer: ein Verwaltungsakt. Deutschland hat das Band 3,7–3,8 GHz für lokale Netze reserviert, und die Zuteilung beantragt man direkt bei der Bundesnetzagentur. Die gute Nachricht vorweg: Das ist kein Vergabeverfahren mit Auktion, sondern ein Antrag. Wer die Unterlagen beisammen hat, bekommt seine Frequenz.
+In Deutschland beantragt ein Unternehmen bei der Bundesnetzagentur einen eigenen, exklusiven Frequenzbereich. In den USA sieht die Antwort auf dieselbe Frage völlig anders aus: Für die meisten privaten Netze gibt es überhaupt keine Lizenz. Das Band heißt CBRS, und zu verstehen, wie es funktioniert, ist die erste echte Planungsentscheidung jedes Campusnetzes in den USA.
 
-## Was Sie da eigentlich bekommen
+## Was CBRS ist
 
-Die Zuteilung gibt Ihnen das exklusive Nutzungsrecht an bis zu 100 MHz im Band 3,7–3,8 GHz, begrenzt auf Ihr Betriebsgelände und auf eine Laufzeit von bis zu zehn Jahren (verlängerbar). Innerhalb dieser Fläche funkt niemand sonst auf Ihrer Frequenz. Genau das unterscheidet ein Campusnetz von jedem WLAN: Die Funkumgebung gehört Ihnen, per Bescheid.
+CBRS (Citizens Broadband Radio Service) umfasst 150 MHz zwischen 3,55 und 3,7 GHz und ist in FCC Part 96 geregelt. Das Band wird in drei Stufen geteilt. Oben stehen die Bestandsnutzer, vor allem Marineradar und Satelliten-Bodenstationen. In der Mitte stehen die Priority Access Licenses (PALs), Lizenzen auf County-Ebene, die 2020 versteigert wurden. Unten steht General Authorized Access (GAA), und dort laufen die meisten Unternehmensnetze.
 
-Für Sonderfälle mit extremem Kapazitätsbedarf gibt es zusätzlich lokale Zuteilungen bei 26 GHz (mmWave). Für die meisten Industrieanwendungen ist das 3,7-GHz-Band aber der richtige Startpunkt.
+## Mit GAA auf Sendung gehen
 
-## Wer beantragen darf
+GAA ist per Regel genehmigt: kein Antrag bei der FCC, keine Zuteilungsentscheidung, keine Wartezeit. Stattdessen meldet sich jede Basisstation (in der Sprache der FCC ein CBSD) bei einem Spectrum Access System an, einem Cloud-Dienst, den zertifizierte Betreiber wie Google, Federated Wireless oder Amdocs führen. Das SAS vergibt Kanäle und Sendeleistungen dynamisch und hält alle von den höheren Stufen fern.
 
-Antragsberechtigt ist, wer das Grundstück nutzt: als Eigentümer oder mit dessen Einverständnis. Ein Mieter in einem Gewerbepark kann also genauso beantragen wie ein Konzern für sein Werksgelände. Auch ein Dienstleister kann den Antrag im Auftrag stellen und das Netz betreiben. Die Zuteilung bleibt dabei an die Fläche und den Zweck gebunden.
+In der Praxis ist ein privates Netz in den USA damit regulatorisch in wenigen Tagen startklar. Die eigentliche Vorlaufzeit steckt in Hardware-Lieferung und Integration, nicht im Papierkram. Zwei Dinge sind allerdings Pflicht: Die Funktechnik muss nach Part 96 zertifiziert sein, und Installationen im Außenbereich oder mit höherer Leistung muss ein Certified Professional Installer (CPI) abnehmen.
 
-## Der Weg in fünf Schritten
+## Was GAA Ihnen nicht gibt
 
-1. **Fläche festlegen.** Sie definieren Ihr Nutzungsgebiet als Polygon mit Koordinaten. Wichtig: Die Gebühr wächst mit der Fläche. Das Polygon sollte Ihr Betriebsgelände abdecken, nicht die Nachbarschaft.
-2. **Bandbreite und Laufzeit wählen.** 10 bis 100 MHz, 1 bis 10 Jahre. Wer FTS, Kameras und Sensorik plant, fährt mit 80 bis 100 MHz gut. Für reine IoT-Anwendungen reicht oft weniger.
-3. **Nutzungsrecht nachweisen.** Als Eigentümer formlos, als Mieter mit dem Einverständnis des Eigentümers.
-4. **Antrag einreichen.** Das Formular der Bundesnetzagentur fragt Fläche, Bandbreite, Laufzeit und technische Eckdaten ab. Vollständige Anträge werden erfahrungsgemäß in wenigen Wochen beschieden.
-5. **In Betrieb nehmen.** Die Frequenz muss innerhalb eines Jahres nach Zuteilung tatsächlich genutzt werden. Ein Antrag auf Vorrat funktioniert nicht.
+Hier sollten Leser aus Deutschland genauer hinsehen. GAA gibt Ihnen Zugang zum Spektrum, kein Eigentum daran. Es gibt keine Exklusivität und keinen Schutz: Das SAS kann Ihre Kanäle jederzeit neu zuweisen, Bestandsnutzer und PAL-Inhaber haben Vorrang, und wenn das Unternehmen nebenan ebenfalls GAA nutzt, teilen Sie sich, was übrig bleibt. In Küstennähe kann Radaraktivität die Kanäle dynamisch verschieben.
 
-## Was es kostet: die ehrliche Rechnung
+Für ein Büro, ein Lager oder die meisten Werkshallen funktioniert das weit besser, als es klingt: Das Band ist breit, und das SAS macht seine Arbeit gut. Es ist aber ein grundlegend anderes Versprechen als eine deutsche Zuteilung.
 
-Die einmalige Zuteilungsgebühr folgt einer veröffentlichten Formel: 1.000 Euro Sockel plus ein Anteil, der mit Bandbreite, Laufzeit und Fläche wächst. Zwei Beispiele aus der Praxis:
+## Wann sich eine PAL lohnt
 
-- **Volle Ausbaustufe:** 100 MHz, zehn Jahre, 0,5 km² Werksgelände ergeben rund 16.000 Euro.
-- **Kompakter Einstieg:** 50 MHz, fünf Jahre, 0,2 km² ergeben rund 2.500 Euro.
+Wer garantiertes Spektrum braucht, etwa an dicht bebauten Standorten, für Mission-Critical-Prozesse oder ohne Toleranz für Kanalwechsel, kann PAL-Spektrum von den Unternehmen mieten, die es 2020 ersteigert haben, darunter Verizon, Dish, Charter und verschiedene Versorger. PALs laufen zehn Jahre, sind verlängerbar und auf dem Sekundärmarkt handelbar. Die meisten Unternehmen brauchen nie eine. Wer eine braucht, merkt es meist bei der Begehung vor Ort, nicht beim Lesen einer Broschüre.
 
-Dazu kommen geringe jährliche Frequenznutzungs- und EMV-Beiträge. Verglichen mit dem, was Hardware, Integration und Betrieb kosten, ist die Frequenz fast immer der kleinste Posten des Projekts. Wer ein Campusnetz aus Kostengründen verwirft, sollte es jedenfalls nicht wegen der Lizenz tun.
+## Was es kostet
+
+Eine einmalige Frequenzgebühr gibt es nicht. Stattdessen zahlen Sie laufend ein SAS-Abonnement je Funkzelle. Öffentliche Listenpreise gibt es kaum; als Planungsgröße können Sie je Access Point mit einem niedrigen dreistelligen Dollarbetrag pro Jahr rechnen, abhängig von Anbieter und Gerätekategorie. Wie in Deutschland ist das Spektrum der kleinste Posten im Projektbudget. Hardware, Integration und Betrieb bestimmen die Kosten.
 
 ## Die Stolpersteine aus der Praxis
 
-**Das Polygon ist zu groß.** Wer großzügig die halbe Gemarkung einzeichnet, zahlt für Fläche, die er nie ausleuchtet. Erst die RF-Planung, dann das Polygon.
+**GAA wie lizenziertes Spektrum behandeln.** Wenn Ihr Business Case von Exklusivität ausgeht, setzt er etwas voraus, das CBRS nicht verkauft. Planen Sie für Coexistence, oder rechnen Sie eine PAL-Miete ein.
 
-**Der Nachbar hat auch ein Campusnetz.** Angrenzende Zuteilungen müssen sich vertragen. In der Praxis heißt das: TDD-Frames synchronisieren und Leistungswerte an der Grundstücksgrenze einhalten. Das ist lösbar, gehört aber vor den Antrag, nicht danach.
+**Die Spektrummessung auslassen.** In dicht bebauten Gegenden kann GAA ausgelastet sein. Eine Stunde Messung vor der Designphase ist besser als eine Überraschung nach dem Rollout.
 
-**Die Inbetriebnahmefrist rutscht durch.** Ein Jahr klingt lang. Wenn Hardware-Lieferzeiten, Integration und Abnahme dazwischenliegen, ist es das nicht. Der Antrag gehört deshalb in den Projektplan, nicht an dessen Anfang oder Ende.
-
-**Die Laufzeit passt nicht zur Abschreibung.** Zehn Jahre Zuteilung zu fünf Jahren Hardware-Lifecycle oder umgekehrt: Beides lässt sich planen, wenn man es vorher durchrechnet.
+**Den CPI vergessen.** Installationen im Außenbereich und der Kategorie B brauchen einen Certified Professional Installer. Das ist ein Termin im Projektplan, keine Formalie.
 
 ## Fazit
 
-Die Frequenzzuteilung ist der am meisten überschätzte Schrecken und der am meisten unterschätzte Planungsbaustein eines Campusnetzes. Der Antrag selbst ist Routine. Entscheidend ist, dass Fläche, Bandbreite und Zeitplan zur RF-Planung passen, bevor das Formular ausgefüllt wird.
+Das US-Modell tauscht Sicherheit gegen Geschwindigkeit: Sie sind in Tagen auf Sendung, teilen sich aber das Band. Das deutsche Modell tauscht Geschwindigkeit gegen Sicherheit: erst ein förmlicher Antrag, dann gehört das Spektrum Ihnen allein. Keines ist für sich genommen besser. Aber Ihre Architektur, Ihre Redundanzplanung und Ihr Business Case müssen wissen, in welcher Welt sie leben. Wie der deutsche Antrag im Einzelnen läuft, beschreibt unser Artikel [Die eigene 5G-Frequenz in Deutschland](/de/blog/germany-local-5g-spectrum/).
 
-Genau diese Reihenfolge ist Teil unserer Projektmethodik. Wenn Sie ein Campusnetz planen und die Frequenzfrage klären wollen: [Sprechen wir über Ihr Vorhaben](/de/contact). Die Zuteilung selbst ist danach der einfachste Teil.
+Wir planen und betreiben private Netze auf beiden Seiten des Atlantiks. Wenn Sie ein Netz in den USA erwägen: [Sprechen wir über Ihr Vorhaben](/de/contact/).

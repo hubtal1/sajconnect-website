@@ -12,7 +12,7 @@ const { lang } = Astro.params as { lang: Locale };
 const tt = t(lang);
 ---
 
-<Layout title="Do Not Sell or Share My Personal Information" description={tt("usPrivacy.lead")}>
+<Layout title="Do Not Sell or Share My Personal Information" description={tt("usPrivacy.metaDescription")}>
   <PageHero label={tt("ui.legal")} title="Do Not Sell or Share My Personal Information" />
 
   <section class="surface-carbon">
@@ -22,7 +22,7 @@ const tt = t(lang);
         <p>{tt("usPrivacy.note")}</p>
         <p>
           {tt("usPrivacy.moreInfo")}
-          <a href={localizedPath(lang, "/privacy")}>{tt("footer.privacy")}</a>.
+          <a href={localizedPath(lang, "/privacy")}>{tt("usPrivacy.privacyLink")}</a>.
         </p>
       </article>
       <OptOutToggle client:load locale={lang} />

@@ -4,7 +4,7 @@ locale: "pt-br"
 description: "Quando uma rede celular privada compensa, quando o Wi-Fi é a melhor escolha — e por que a resposta muitas vezes é 'os dois'. Com checklist para a sua decisão."
 author: "SAJ Connect Team"
 publishedAt: 2026-07-10
-tags: ["private-5g", "wifi", "indústria"]
+tags: ["private-5g", "wifi", "industry"]
 draft: false
 ---
 
@@ -58,4 +58,4 @@ Três ou mais "sim" nas perguntas 1–4: leve o Private 5G a sério e faça as c
 
 A maioria das fábricas acaba híbrida: Wi-Fi para escritório, dispositivos commodity e Connectivity estacionária — Private 5G para os processos móveis e críticos. O que importa não é a questão religiosa "5G ou WLAN", e sim um mapeamento limpo: qual processo precisa de quais propriedades, e quanto custa de verdade uma parada?
 
-Esse mapeamento é o primeiro passo do nosso método — a análise vem antes de qualquer decisão de tecnologia. Se você está diante dessa pergunta agora: [vamos falar sobre o seu projeto](/pt-br/contact) — uma primeira conversa normalmente já mostra para que lado a sua fábrica tende.
+Esse mapeamento é o primeiro passo do nosso método — a análise vem antes de qualquer decisão de tecnologia. Se você está diante dessa pergunta agora: [vamos falar sobre o seu projeto](/pt-br/contact/) — uma primeira conversa normalmente já mostra para que lado a sua fábrica tende.
