@@ -69,10 +69,11 @@ export default function CookieBanner({ locale }: { locale: Locale }) {
       role="dialog"
       aria-live="polite"
       aria-label={t.headline}
-      className="fixed inset-x-0 bottom-0 z-50 px-4 pb-4 md:px-6 md:pb-6"
+      className="fixed inset-x-0 bottom-0 z-50 px-2 pb-2 sm:px-4 sm:pb-4 md:px-6 md:pb-6"
     >
-      <div className="mx-auto max-w-3xl border border-[var(--color-hairline-dark)] bg-[var(--color-carbon-soft)]/95 p-6 backdrop-blur-lg md:p-7">
-        <div className="flex items-center gap-2">
+      {/* Auf dem Handy kompakt (ohne Kopfzeile, Buttons nebeneinander), damit der Hero-Button sichtbar bleibt */}
+      <div className="mx-auto max-w-3xl border border-[var(--color-hairline-dark)] bg-[var(--color-carbon-soft)]/95 p-3 backdrop-blur-lg sm:p-6 md:p-7">
+        <div className="hidden items-center gap-2 sm:flex">
           <span
             className="block h-1.5 w-1.5 rounded-full bg-[var(--color-cobalt-light)]"
             style={{ boxShadow: "0 0 12px rgba(36,64,240,0.6)" }}
@@ -81,22 +82,22 @@ export default function CookieBanner({ locale }: { locale: Locale }) {
             Privacy
           </p>
         </div>
-        <h3 className="heading-card mt-3 text-[var(--color-bone)]">
+        <h3 className="heading-card mt-3 hidden text-[var(--color-bone)] sm:block">
           {t.headline}
         </h3>
-        <p className="mt-3 text-sm text-[var(--color-text-on-carbon-muted)]">{t.text}</p>
-        <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-end">
+        <p className="text-[0.8125rem] leading-snug text-[var(--color-text-on-carbon-muted)] sm:mt-3 sm:text-sm sm:leading-5">{t.text}</p>
+        <div className="mt-2 flex flex-row gap-2 sm:mt-5 sm:justify-end">
           <button
             type="button"
             onClick={() => decide("decline")}
-            className="btn btn-ghost !py-2 !px-4 text-sm"
+            className="btn btn-ghost flex-1 justify-center !py-1.5 !px-3 text-sm sm:flex-none sm:!py-2 sm:!px-4"
           >
             {t.decline}
           </button>
           <button
             type="button"
             onClick={() => decide("accept")}
-            className="btn btn-primary !py-2 !px-4 text-sm"
+            className="btn btn-primary flex-1 justify-center !py-1.5 !px-3 text-sm sm:flex-none sm:!py-2 sm:!px-4"
           >
             {t.accept}
           </button>
