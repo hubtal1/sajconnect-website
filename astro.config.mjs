@@ -18,8 +18,12 @@ export default defineConfig({
     react(),
     mdx(),
     sitemap({
-      // Redaktionsoberfläche gehört nicht in die Sitemap
-      filter: (page) => !/\/(admin|verwaltung)\/?$/.test(new URL(page).pathname),
+      // Redaktionsoberfläche gehört nicht in die Sitemap, die Wurzel "/" auch nicht
+      // (sie leitet per 301 auf /de/ weiter).
+      filter: (page) => {
+        const path = new URL(page).pathname;
+        return path !== "/" && !/^\/(admin|verwaltung)\/?$/.test(path);
+      },
       i18n: {
         defaultLocale: "de",
         locales: {
