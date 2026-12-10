@@ -8,6 +8,7 @@ import CtaBanner from "./CtaBanner.astro";
 import PageHero from "./PageHero.astro";
 import HeroCta from "./HeroCta.astro";
 import { getDict, type Locale } from "../i18n/utils";
+import { seoText, serviceJsonLd, serviceName } from "../lib/seo";
 
 interface Fact {
   k: string;
@@ -77,12 +78,16 @@ const page = getDict<DeepDive>(lang, ns);
 if (!page) throw new Error(`Fachseite ${ns} fehlt in ${lang}`);
 
 const pitch = page.pitch;
+const meta = seoText(lang, ns);
+const description = pitch?.lede ?? page.teaser;
+const svcName = serviceName(lang, ns);
+const jsonLd = svcName ? [serviceJsonLd({ locale: lang, path: Astro.url.pathname, name: svcName, description })] : [];
 
 const bullet =
   "relative pl-6 before:absolute before:left-0 before:top-[0.8em] before:h-px before:w-3 before:bg-[var(--color-cobalt-light)]";
 ---
 
-<Layout title={pitch?.metaTitle ?? page.metaTitle} description={pitch?.lede ?? page.teaser}>
+<Layout title={pitch?.metaTitle ?? page.metaTitle} seoTitle={meta?.title} description={meta?.description ?? description} jsonLd={jsonLd}>
   <PageHero label={page.chapter} title={pitch?.title ?? page.title} lede={pitch?.lede ?? page.lede} image={HERO[ns].image} imagePosition={HERO[ns].position}>
     {pitch && <HeroCta secondary={{ href: "#hintergrund", label: pitch.factsLink }} />}
   </PageHero>

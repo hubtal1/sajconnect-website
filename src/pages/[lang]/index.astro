@@ -4,6 +4,7 @@ import Hero from "../../components/Hero.astro";
 import ItemRows from "../../components/ItemRows.astro";
 import CtaBanner from "../../components/CtaBanner.astro";
 import { LOCALES, t, getDict, localizedPath, type Locale } from "../../i18n/utils";
+import { seoText } from "../../lib/seo";
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -22,6 +23,7 @@ interface Step {
 
 const { lang } = Astro.params as { lang: Locale };
 const tt = t(lang);
+const meta = seoText(lang, "home");
 const problemParas = getDict<string[]>(lang, "start.problem.paras") ?? [];
 const view = getDict<Note[]>(lang, "start.view.items") ?? [];
 const beliefs = getDict<Note[]>(lang, "start.beliefs.items") ?? [];
@@ -37,7 +39,7 @@ const markets = (getDict<{ title: string; text: string }[]>(lang, "start.markets
 const VIEW_COLORS = ["var(--color-saj-green-bright)", "var(--color-cobalt-light)", "var(--color-text-on-carbon)"];
 ---
 
-<Layout title={tt("site.tagline")} description={tt("site.description")}>
+<Layout title={tt("site.tagline")} seoTitle={meta?.title} description={meta?.description ?? tt("site.description")}>
   <Hero />
 
   <!-- Das Problem: volle Fläche in SAJ-Blau -->

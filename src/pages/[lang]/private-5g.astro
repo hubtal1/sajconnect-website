@@ -4,6 +4,7 @@ import PageHero from "../../components/PageHero.astro";
 import CtaBanner from "../../components/CtaBanner.astro";
 import HeroCta from "../../components/HeroCta.astro";
 import { LOCALES, t, getDict, type Locale } from "../../i18n/utils";
+import { seoText, serviceJsonLd, serviceName } from "../../lib/seo";
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -17,11 +18,16 @@ interface Step {
 
 const { lang } = Astro.params as { lang: Locale };
 const tt = t(lang);
+const meta = seoText(lang, "private5g");
+const svcName = serviceName(lang, "private5g");
+const jsonLd = svcName
+  ? [serviceJsonLd({ locale: lang, path: Astro.url.pathname, name: svcName, description: tt("private5g.metaDescription") })]
+  : [];
 const stall = getDict<string[]>(lang, "private5g.stall.items") ?? [];
 const steps = getDict<Step[]>(lang, "private5g.steps.items") ?? [];
 ---
 
-<Layout title={`${tt("private5g.metaTitle")} — ${tt("site.name")}`} description={tt("private5g.metaDescription")}>
+<Layout title={`${tt("private5g.metaTitle")} — ${tt("site.name")}`} seoTitle={meta?.title} description={meta?.description ?? tt("private5g.metaDescription")} jsonLd={jsonLd}>
   <PageHero label="Private 5G" title={tt("private5g.title")} lede={tt("private5g.lede")} image="/images/private5g-fabrik.webp" imagePosition="center 45%">
     <HeroCta />
   </PageHero>

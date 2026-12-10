@@ -2,6 +2,8 @@
 title: "Your Own 5G Spectrum in Germany: What the Application Involves"
 locale: "en"
 description: "Local 5G licences in the 3.7–3.8 GHz band are assigned on application, with no auction. What you can apply for, what it costs and what it does not solve."
+seoTitle: "Local 5G Spectrum in Germany: Application, Fees, Pitfalls"
+seoDescription: "Local 5G licences in 3.7–3.8 GHz are assigned on application, no auction. What to apply for, how the fee works and what the licence does not solve."
 author: "SAJ Connect Team"
 publishedAt: 2026-10-02
 tags: ["private-5g", "spectrum", "campus-network", "germany"]

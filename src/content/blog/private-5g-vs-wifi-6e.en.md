@@ -2,6 +2,8 @@
 title: "Private 5G or Wi-Fi 6E on the Factory Floor? An Honest Decision Guide"
 locale: "en"
 description: "When a private cellular network pays off, when Wi-Fi is the better choice — and why the answer is often 'both'. With a checklist for your decision."
+seoTitle: "Private 5G or Wi-Fi 6E on the Factory Floor? Decision Guide"
+seoDescription: "When a private cellular network pays off, when Wi-Fi is the better choice, and why the answer is often both. Includes a decision checklist."
 author: "SAJ Connect Team"
 publishedAt: 2026-07-10
 tags: ["private-5g", "wifi", "industry"]

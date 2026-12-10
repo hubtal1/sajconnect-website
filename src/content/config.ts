@@ -21,6 +21,10 @@ const blog = defineCollection({
     title: z.string(),
     locale: z.enum(["de", "en", "pt-br"]),
     description: z.string(),
+    /** Optionaler <title> ohne Markenzusatz (max. 60 Zeichen); sonst gilt title */
+    seoTitle: z.string().optional(),
+    /** Optionale Meta-Description (max. 160 Zeichen); sonst gilt description */
+    seoDescription: z.string().optional(),
     author: z.string(),
     publishedAt: z.coerce.date(),
     tags: z.array(z.string()).default([]),

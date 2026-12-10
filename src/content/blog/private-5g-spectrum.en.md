@@ -2,6 +2,7 @@
 title: "Your Own 5G Spectrum in the US: How CBRS Actually Works"
 locale: "en"
 description: "No licence, no auction, no waiting: how enterprises get on air with CBRS, what a SAS does, and when a PAL is worth the money."
+seoTitle: "CBRS Explained: Your Own 5G Spectrum in the US"
 author: "SAJ Connect Team"
 publishedAt: 2026-08-14
 tags: ["private-5g", "spectrum", "cbrs", "usa"]

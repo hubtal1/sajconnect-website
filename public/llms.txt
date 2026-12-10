@@ -1,0 +1,30 @@
+# SAJ Connect — Wireless engineering that works in operation
+
+> Engineering consultancy for wireless projects in automotive, industry and rail: network, devices and the people who run them, integrated and tested. Germany and the US.
+
+## Pages
+
+- [Automotive](https://www.sajconnect.com/en/automotive/)
+- [Private 5G](https://www.sajconnect.com/en/private-5g/)
+- [Rail & FRMCS](https://www.sajconnect.com/en/frmcs/)
+- [Overview](https://www.sajconnect.com/en/capabilities/)
+- [eSIM & iSIM](https://www.sajconnect.com/en/esim/)
+- [IoT Connectivity](https://www.sajconnect.com/en/iot/)
+- [NTN (satellite)](https://www.sajconnect.com/en/ntn/)
+- [Connectivity Platform](https://www.sajconnect.com/en/connectivity-platform/)
+- [KRITIS & NIS2](https://www.sajconnect.com/en/kritis/)
+- [Field Stories](https://www.sajconnect.com/en/blog/)
+- [About](https://www.sajconnect.com/en/about/)
+- [Request a project check](https://www.sajconnect.com/en/contact/)
+- [Careers](https://www.sajconnect.com/en/careers/)
+- [Germany & US](https://www.sajconnect.com/en/germany-us/)
+- [Legal Notice](https://www.sajconnect.com/en/imprint/)
+- [Privacy Policy](https://www.sajconnect.com/en/privacy/)
+
+## Deutsch
+
+- [Private 5G](https://www.sajconnect.com/de/private-5g/)
+- [FRMCS](https://www.sajconnect.com/de/frmcs/)
+- [KRITIS & NIS2](https://www.sajconnect.com/de/kritis/)
+- [Field Stories](https://www.sajconnect.com/de/blog/)
+- [Kontakt](https://www.sajconnect.com/de/contact/)

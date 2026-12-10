@@ -1870,5 +1870,62 @@
     "connectedCar": "Connected-Car Capabilities",
     "partners": "Partner Ecosystem",
     "global": "Global"
+  },
+  "seo": {
+    "about": {
+      "title": "About SAJ Connect: Wireless Engineering, Germany & US",
+      "description": "Specialist engineering consultancy for wireless, mobility and IoT, with teams in Germany and the US."
+    },
+    "blog": {
+      "title": "Field Stories: Wireless Engineering Blog | SAJ Connect",
+      "description": "Field notes from building and testing wireless systems: private 5G, spectrum, device acceptance and more, with the details that matter."
+    },
+    "imprint": {
+      "title": "Legal Notice | SAJ Connect GmbH",
+      "description": "Legal notice of SAJ Connect GmbH, Offenhausen, Germany: company details, commercial register and managing director."
+    },
+    "privacy": {
+      "title": "Privacy Policy | SAJ Connect",
+      "description": "How SAJ Connect processes personal data on this website, including hosting, cookies and analytics, and your rights."
+    },
+    "contact": {
+      "title": "Contact SAJ Connect: Tell Us Where Your Project Is Stuck",
+      "description": "You'll talk to an engineer, not a salesperson. We usually tell you in the first conversation whether we can help."
+    },
+    "kritis": {
+      "title": "KRITIS and NIS2: What the New Duties Mean for Networks",
+      "description": "Germany's NIS2 Act (since Dec 2025) and KRITIS umbrella act (since Mar 2026) put radio, mobile and campus networks in scope. What it means for you."
+    },
+    "esim": {
+      "title": "eSIM and iSIM: SIM Profiles You Can Change Remotely",
+      "description": "eSIM is a chip that loads operator profiles over the air. For IoT devices with 10-15 year lifetimes it decides whether you can still switch operators."
+    },
+    "ntn": {
+      "title": "Non-Terrestrial Networks: Mobile Connectivity via Satellite",
+      "description": "Satellites are part of 3GPP mobile standards since Release 17. Where NTN works for remote sites, ships and fallback, and how it fits terrestrial networks."
+    },
+    "platform": {
+      "title": "Connectivity Platforms: SIMs, Networks and Data Control",
+      "description": "Operating thousands of devices in several countries? Connectivity management platforms and open network APIs give you control, without single-provider lock-in."
+    },
+    "iot": {
+      "title": "IoT Connectivity: Many Devices, Little Data, Long Life",
+      "description": "Meters, sensors and trackers need years on one battery and basement coverage. How to choose NB-IoT, LTE-M or RedCap and plan the move away from 2G."
+    },
+    "sixg": {
+      "title": "6G: What Is Settled and What You Can Prepare Today",
+      "description": "6G is planned for around 2030: ITU framework set, 3GPP studies under way, candidate bands up for discussion in 2027. What to decide today."
+    },
+    "service": {
+      "private5g": {
+        "name": "Private 5G for Industry"
+      },
+      "frmcs": {
+        "name": "FRMCS Radio Planning & Integration"
+      },
+      "automotive": {
+        "name": "Connected Vehicle Integration & Testing"
+      }
+    }
   }
 }

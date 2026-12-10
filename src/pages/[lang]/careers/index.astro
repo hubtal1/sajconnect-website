@@ -4,6 +4,7 @@ import PageHero from "../../../components/PageHero.astro";
 import Layout from "../../../layouts/Layout.astro";
 import ObfuscatedEmail from "../../../components/ObfuscatedEmail.astro";
 import { LOCALES, t, localizedPath, contentSlug, type Locale } from "../../../i18n/utils";
+import { seoText } from "../../../lib/seo";
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -11,12 +12,13 @@ export function getStaticPaths() {
 
 const { lang } = Astro.params as { lang: Locale };
 const tt = t(lang);
+const meta = seoText(lang, "careers");
 
 const allJobs = await getCollection("jobs", ({ data }) => !data.draft && data.locale === lang);
 allJobs.sort((a, b) => +b.data.publishedAt - +a.data.publishedAt);
 ---
 
-<Layout title={tt("careers.title")} description={tt("careers.lead")}>
+<Layout title={tt("careers.title")} seoTitle={meta?.title} description={meta?.description ?? tt("careers.lead")}>
   <PageHero label={tt("nav.careers")} title={tt("careers.title")} lede={tt("careers.lead")} />
 
   <section class="surface-carbon">
