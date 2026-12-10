@@ -505,7 +505,7 @@
   },
   "cookie": {
     "headline": "We respect your privacy",
-    "text": "We only use technically necessary cookies. Optionally, you can enable cookieless statistics to help us improve the site.",
+    "text": "Only necessary cookies. Optional cookieless statistics help us improve the site.",
     "accept": "Allow statistics",
     "decline": "Necessary only",
     "settings": "Settings"

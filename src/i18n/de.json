@@ -505,7 +505,7 @@
   },
   "cookie": {
     "headline": "Wir respektieren Ihre Privatsphäre",
-    "text": "Wir verwenden ausschließlich technisch notwendige Cookies. Optional können Sie cookielose Statistiken aktivieren, damit wir die Webseite verbessern können.",
+    "text": "Nur technisch notwendige Cookies. Optional: Statistik ohne Cookies, damit wir die Seite verbessern.",
     "accept": "Statistiken erlauben",
     "decline": "Nur notwendige",
     "settings": "Einstellungen"
