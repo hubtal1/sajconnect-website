@@ -14,7 +14,7 @@ const tt = t(lang);
 const meta = seoText(lang, "doNotSell");
 ---
 
-<Layout title="Do Not Sell or Share My Personal Information" seoTitle={meta?.title} description={meta?.description ?? tt("usPrivacy.metaDescription")}>
+<Layout title="Do Not Sell or Share My Personal Information" noindex={lang === "de"} seoTitle={meta?.title} description={meta?.description ?? tt("usPrivacy.metaDescription")}>
   <PageHero label={tt("ui.legal")} title="Do Not Sell or Share My Personal Information" />
 
   <section class="surface-carbon">

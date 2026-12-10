@@ -4,9 +4,47 @@ import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
 import { appendFileSync, readFileSync, realpathSync } from "node:fs";
 
 const SITE = "https://www.sajconnect.com";
+
+/** Seiten, die bewusst nicht in die Sitemap gehören (Redaktion, noindex). */
+const SITEMAP_EXCLUDE = /^\/(admin|verwaltung|de\/do-not-sell)\/?$/;
+
+/**
+ * Quelldateien einer Seite für das lastmod der Sitemap:
+ * Blogbeitrag/Stelle = ihre Markdown-Datei, sonst Seitendatei + Sprachdatei.
+ */
+function sourceFiles(pathname) {
+  const [lang, section, slug] = pathname.split("/").filter(Boolean);
+  if (!lang) return [];
+  const i18n = `src/i18n/${lang}.json`;
+  if (!section) return ["src/pages/[lang]/index.astro", i18n];
+  if (section === "blog" && slug) return [`src/content/blog/${slug}.${lang}.md`, `src/content/blog/${slug}.${lang}.mdx`];
+  if (section === "careers" && slug) return [`src/content/jobs/${slug}.${lang}.md`];
+  if (section === "blog") return ["src/pages/[lang]/blog/index.astro", "src/content/blog", i18n];
+  if (section === "careers") return ["src/pages/[lang]/careers/index.astro", "src/content/jobs", i18n];
+  return [`src/pages/[lang]/${section}.astro`, i18n];
+}
+
+const lastmodCache = new Map();
+/** Datum des letzten Commits, der die Quelldateien geändert hat; ohne Git (oder ohne Treffer) undefined. */
+function lastModified(pathname) {
+  if (lastmodCache.has(pathname)) return lastmodCache.get(pathname);
+  let value;
+  const files = sourceFiles(pathname);
+  if (files.length) {
+    try {
+      const out = execFileSync("git", ["log", "-1", "--format=%cI", "--", ...files], { encoding: "utf-8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+      value = out || undefined;
+    } catch {
+      value = undefined;
+    }
+  }
+  lastmodCache.set(pathname, value);
+  return value;
+}
 
 /**
  * Ohne Schrägstrich am Ende antwortet Cloudflare mit 307 (vorübergehend).
@@ -55,11 +93,21 @@ export default defineConfig({
     react(),
     mdx(),
     sitemap({
-      // Redaktionsoberfläche gehört nicht in die Sitemap, die Wurzel "/" auch nicht
-      // (sie leitet per 301 auf /de/ weiter).
+      // Redaktionsoberfläche und noindex-Seiten gehören nicht in die Sitemap, die Wurzel "/"
+      // auch nicht (sie leitet per 301 auf /de/ weiter).
       filter: (page) => {
         const path = new URL(page).pathname;
-        return path !== "/" && !/^\/(admin|verwaltung)\/?$/.test(path);
+        return path !== "/" && !SITEMAP_EXCLUDE.test(path);
+      },
+      // lastmod aus Git; x-default zeigt wie auf den Seiten selbst auf die deutsche Fassung.
+      serialize: (item) => {
+        const lastmod = lastModified(new URL(item.url).pathname);
+        if (lastmod) item.lastmod = lastmod;
+        const de = item.links?.find((link) => link.lang === "de-DE");
+        if (de && !item.links.some((link) => link.lang === "x-default")) {
+          item.links = [...item.links, { lang: "x-default", url: de.url }];
+        }
+        return item;
       },
       i18n: {
         defaultLocale: "de",
