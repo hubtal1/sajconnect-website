@@ -6,13 +6,17 @@ import CookieBanner from "../components/CookieBanner.tsx";
 import RevealScript from "../components/RevealScript.astro";
 import { ClientRouter } from "astro:transitions";
 import { getLocaleFromUrl, t, type Locale } from "../i18n/utils";
-import { buildSeo, organizationJsonLd, websiteJsonLd } from "../lib/seo";
+import { buildSeo, siteGraphJsonLd } from "../lib/seo";
 
 interface Props {
   title?: string;
+  /** Fertiger <title> ohne Markenzusatz (z. B. aus dem SEO-Audit, max. 60 Zeichen) */
+  seoTitle?: string;
   description?: string;
   pagePath?: string;
   hideHeader?: boolean;
+  /** Zusätzliche JSON-LD-Blöcke der Seite (Service, BlogPosting) */
+  jsonLd?: Record<string, unknown>[];
 }
 
 const locale: Locale = getLocaleFromUrl(Astro.url);
@@ -20,7 +24,8 @@ const tt = t(locale);
 
 // Einheitliches Muster "Thema — SAJ Connect"; Titel, die schon auf die Marke enden, bleiben.
 const rawTitle = Astro.props.title ?? tt("site.name");
-const title = rawTitle.endsWith(tt("site.name")) ? rawTitle : `${rawTitle} — ${tt("site.name")}`;
+const title =
+  Astro.props.seoTitle ?? (rawTitle.endsWith(tt("site.name")) ? rawTitle : `${rawTitle} — ${tt("site.name")}`);
 const description = Astro.props.description ?? tt("site.description");
 const pagePath = Astro.props.pagePath ?? Astro.url.pathname;
 
@@ -31,8 +36,8 @@ const seo = buildSeo({
   path: pagePath,
 });
 
-const orgLd = organizationJsonLd();
-const siteLd = websiteJsonLd(locale);
+const siteGraph = siteGraphJsonLd();
+const pageLd = Astro.props.jsonLd ?? [];
 ---
 
 <!doctype html>
@@ -92,8 +97,8 @@ const siteLd = websiteJsonLd(locale);
       })();
     </script>
 
-    <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
-    <script type="application/ld+json" set:html={JSON.stringify(siteLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(siteGraph)} />
+    {pageLd.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
 
     <ClientRouter />
   </head>

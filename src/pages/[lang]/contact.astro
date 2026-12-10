@@ -5,6 +5,7 @@ import ContactForm from "../../components/ContactForm.tsx";
 import ObfuscatedEmail from "../../components/ObfuscatedEmail.astro";
 import { COMPANY } from "../../config/company";
 import { LOCALES, t, type Locale } from "../../i18n/utils";
+import { seoText } from "../../lib/seo";
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -12,6 +13,7 @@ export function getStaticPaths() {
 
 const { lang } = Astro.params as { lang: Locale };
 const tt = t(lang);
+const meta = seoText(lang, "contact");
 
 const responseLine = tt("ui.responseLine");
 const formHeadline = tt("ui.sendMessage");
@@ -19,7 +21,7 @@ const directLabel = tt("ui.direct");
 const responseLabel = tt("ui.responseTime");
 ---
 
-<Layout title={tt("nav.contact")} description={tt("contact.lead")}>
+<Layout title={tt("nav.contact")} seoTitle={meta?.title} description={meta?.description ?? tt("contact.lead")}>
   <PageHero label={tt("nav.contact")} title={tt("contact.title")} lede={tt("contact.lead")} />
 
   <section class="surface-carbon">

@@ -2,6 +2,7 @@
 title: "Die eigene 5G-Frequenz in den USA: So funktioniert CBRS"
 locale: "de"
 description: "Keine Lizenz, keine Auktion, keine Wartezeit: wie Unternehmen mit CBRS auf Sendung gehen, was ein SAS tut und wann sich eine PAL lohnt."
+seoTitle: "Die eigene 5G-Frequenz in den USA: So funktioniert CBRS"
 author: "SAJ Connect Team"
 publishedAt: 2026-08-14
 tags: ["private-5g", "spectrum", "cbrs", "usa"]

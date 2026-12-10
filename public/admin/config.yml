@@ -127,6 +127,8 @@ collections:
           - { label: "English", value: "en" }
           - { label: "Português (BR)", value: "pt-br" }
       - { name: "description", label: "Kurzbeschreibung / Lead", widget: "text", hint: "1–2 Sätze für die Listenansicht und SEO." }
+      - { name: "seoTitle", label: "SEO-Titel (optional)", widget: "string", required: false, hint: "Ersetzt den Browser-Titel, max. 60 Zeichen. Leer = Titel + „— SAJ Connect“." }
+      - { name: "seoDescription", label: "SEO-Beschreibung (optional)", widget: "text", required: false, hint: "Ersetzt die Meta-Beschreibung, max. 160 Zeichen. Leer = Kurzbeschreibung." }
       - { name: "author", label: "Autor:in", widget: "string", default: "SAJ Connect Team" }
       - { name: "publishedAt", label: "Veröffentlicht am", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, picker_utc: false }
       - name: "tags"
