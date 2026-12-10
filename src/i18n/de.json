@@ -1873,12 +1873,12 @@
   },
   "seo": {
     "about": {
-      "title": "Über SAJ Connect: Funk-Engineering in Deutschland & USA",
+      "title": "Über SAJ Connect: Ingenieurberatung für Funktechnik",
       "description": "Spezialisierte Ingenieurberatung für Funkkommunikation, Mobilität und IoT, mit Teams in Deutschland und den USA."
     },
     "blog": {
-      "title": "Field Stories: Funk-Engineering aus der Praxis | SAJ Connect",
-      "description": "Aus der Praxis beim Aufbau und Testen von Funksystemen: Private 5G, Frequenzen, Geräteabnahme und mehr, mit den Details, auf die es ankommt."
+      "title": "Field Stories: Funktechnik aus der Praxis | SAJ Connect",
+      "description": "Aus der Praxis beim Aufbau und Testen von Funksystemen: 5G-Campusnetze, Frequenzen, Geräteabnahme und mehr, mit den Details, auf die es ankommt."
     },
     "imprint": {
       "title": "Impressum | SAJ Connect GmbH",
@@ -1905,20 +1905,42 @@
       "description": "Die eSIM lädt Mobilfunkprofile über das Netz. Für IoT-Geräte mit 10 bis 15 Jahren Laufzeit entscheidet das, ob Sie den Netzbetreiber später wechseln können."
     },
     "ntn": {
-      "title": "Non-Terrestrial Networks: Mobilfunk über Satellit",
-      "description": "Seit 3GPP Release 17 ist Satellit Teil des Mobilfunkstandards. Wo NTN für abgelegene Standorte, Schiffe und als Fallback trägt, und wie es mit Terrestrik passt."
+      "title": "Mobilfunk über Satellit: Non-Terrestrial Networks (NTN)",
+      "description": "Seit 3GPP Release 17 gehört Satellit zum Mobilfunkstandard. Wo NTN für entlegene Standorte, Schiffe und als Rückfallebene trägt und wie es ins Netz passt."
     },
     "platform": {
-      "title": "Connectivity Platforms: SIMs, Netze und Daten im Griff",
-      "description": "Tausende Geräte in mehreren Ländern? Connectivity Management Platforms und Open Network APIs schaffen Überblick, ohne Abhängigkeit von einem Anbieter."
+      "title": "Konnektivitätsplattform: SIMs, Netze und Daten im Griff",
+      "description": "Tausende Geräte in mehreren Ländern? Plattformen für SIM-Verwaltung und offene Netz-APIs schaffen Überblick, ohne Abhängigkeit von einem Anbieter."
     },
     "iot": {
-      "title": "IoT Connectivity: Viele Geräte, lange Laufzeit",
-      "description": "Zähler, Sensoren und Tracker brauchen Jahre Batterielaufzeit und Coverage im Keller. NB-IoT, LTE-M oder RedCap wählen und die Migration weg von 2G planen."
+      "title": "IoT-Konnektivität: Viele Geräte, lange Laufzeit",
+      "description": "Zähler, Sensoren und Tracker brauchen Jahre Batterielaufzeit und Mobilfunkempfang im Keller. NB-IoT, LTE-M oder RedCap wählen, Umstieg von 2G planen."
     },
     "sixg": {
       "title": "6G: Was feststeht und was Sie heute vorbereiten können",
       "description": "6G kommt um 2030: ITU-Rahmen steht, 3GPP-Studien laufen, Kandidatenbänder werden 2027 beraten. Was Sie heute schon entscheiden sollten."
+    },
+    "home": {
+      "title": "Funktechnik, die im Betrieb funktioniert | SAJ Connect"
+    },
+    "careers": {
+      "description": "Wir suchen Ingenieure und Berater, die die Zukunft von Funktechnik und vernetzter Mobilität mitgestalten wollen — von Tag eins an."
+    },
+    "automotive": {
+      "title": "Connected Car: Integration und Test vernetzter Fahrzeuge",
+      "description": "Mobilfunk-, V2X-, eSIM- und OTA-Tests für Fahrzeughersteller und Zulieferer. Fehleranalyse per Trace, wenn Fahrzeug, Netz und Backend sich uneinig sind."
+    },
+    "private5g": {
+      "title": "5G-Campusnetz für die Industrie in Deutschland und den USA",
+      "description": "5G-Campusnetze, die in der Produktion laufen: Frequenzen (3,7 GHz / CBRS), Funkplanung, Geräteintegration und Abnahmetests. Herstellerunabhängig."
+    },
+    "germanyUs": {
+      "title": "Campusnetze in Deutschland und den USA aus einer Hand",
+      "description": "Lokale 3,7-GHz-Frequenzen oder CBRS, CE oder FCC, Betriebsrat und mehr: ein Team, das Ihr Netzkonzept über den Atlantik bringt."
+    },
+    "frmcs": {
+      "title": "FRMCS: Funkplanung und Integration für die Bahn",
+      "description": "Von GSM-R zu FRMCS: Funkplanung, Koexistenz, Integration der Bordtechnik und Testkonzepte für Bahnbetreiber und Fahrzeughersteller."
     },
     "service": {
       "private5g": {

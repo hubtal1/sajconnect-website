@@ -34,8 +34,8 @@ export function buildSeo(meta: SeoMeta) {
 }
 
 export interface SeoText {
-  title: string;
-  description: string;
+  title?: string;
+  description?: string;
 }
 
 /**

@@ -3,7 +3,7 @@ title: "Cause 15"
 locale: "de"
 description: "Warum ein 5G-Modul an der Freigabe eines Netzbetreibers scheiterte und was ein einziger Trace zeigte."
 seoTitle: "Cause 15: Warum ein 5G-Modul die Netzfreigabe nicht bestand"
-seoDescription: "Ein Netzbetreiber lehnte ein 5G-Modul ab, im Trace stand Cause 15. Was ein einziger Trace am Air Interface zeigte, nach etwa 40 Minuten."
+seoDescription: "Ein Netzbetreiber lehnte ein 5G-Modul ab, im Trace stand Cause 15. Was ein einziger Trace auf der Luftschnittstelle zeigte, nach etwa 40 Minuten."
 author: "SAJ Connect Team"
 publishedAt: 2026-08-28
 tags: ["testing", "devices", "certification", "automotive"]

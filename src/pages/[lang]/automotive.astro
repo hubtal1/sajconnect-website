@@ -5,7 +5,7 @@ import ItemRows from "../../components/ItemRows.astro";
 import HeroCta from "../../components/HeroCta.astro";
 import CtaBanner from "../../components/CtaBanner.astro";
 import { LOCALES, t, getDict, localizedPath, type Locale } from "../../i18n/utils";
-import { serviceJsonLd, serviceName } from "../../lib/seo";
+import { seoText, serviceJsonLd, serviceName } from "../../lib/seo";
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -18,6 +18,7 @@ interface Item {
 
 const { lang } = Astro.params as { lang: Locale };
 const tt = t(lang);
+const meta = seoText(lang, "automotive");
 const svcName = serviceName(lang, "automotive");
 const jsonLd = svcName
   ? [serviceJsonLd({ locale: lang, path: Astro.url.pathname, name: svcName, description: tt("automotive.metaDescription") })]
@@ -28,7 +29,7 @@ const how = getDict<Item[]>(lang, "automotive.how.items") ?? [];
 const receive = getDict<{ k: string; v: string }[]>(lang, "automotive.receive.rows") ?? [];
 ---
 
-<Layout title={`${tt("automotive.metaTitle")} — ${tt("site.name")}`} description={tt("automotive.metaDescription")} jsonLd={jsonLd}>
+<Layout title={`${tt("automotive.metaTitle")} — ${tt("site.name")}`} seoTitle={meta?.title} description={meta?.description ?? tt("automotive.metaDescription")} jsonLd={jsonLd}>
   <PageHero label={tt("automotive.label")} title={tt("automotive.title")} lede={tt("automotive.lede")} image="/images/connected-car-fertigung.webp" imagePosition="center 55%">
     <HeroCta secondary={{ href: localizedPath(lang, "/blog/cause-15"), label: tt("automotive.storyLink") }} />
   </PageHero>
