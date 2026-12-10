@@ -1,6 +1,12 @@
 /                              /de/                            301
 /index.html                    /de/                            301
 
+# Entfernter Platzhalter-Beitrag "welcome" (war indexiert) -> Blog-Übersicht
+/de/blog/welcome               /de/blog/                       301
+/de/blog/welcome/              /de/blog/                       301
+/en/blog/welcome               /en/blog/                       301
+/en/blog/welcome/              /en/blog/                       301
+
 # Translated slug aliases — DE
 /de/karriere                   /de/careers/                     301
 /de/karriere/*                 /de/careers/:splat              301
