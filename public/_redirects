@@ -9,8 +9,7 @@
 
 # Translated slug aliases — DE
 /de/karriere                   /de/careers/                     301
-/de/karriere/*                 /de/careers/:splat              301
-/de/leistungen                 /de/capabilities/                301
+/de/leistungen                /de/capabilities/                301
 /de/ueber-uns                  /de/about/                       301
 /de/kontakt                    /de/contact/                     301
 /de/impressum                  /de/imprint/                     301
@@ -67,3 +66,8 @@
 /pt-br/blog/en-blog-german-local-5g-spectrum/  /pt-br/blog/germany-local-5g-spectrum/          301
 /de/kompetenzen                                /de/capabilities/                               301
 /pt-br/competencias                            /pt-br/capabilities/                            301
+
+# Regeln mit Platzhalter (* oder :name) nur hier am Ende: Cloudflare zählt ab der
+# ersten solchen Regel jede weitere als dynamisch (höchstens 100 erlaubt).
+# Die beim Build erzeugten Schrägstrich-Regeln landen vor diesem Abschnitt.
+/de/karriere/*                 /de/careers/:splat              301
