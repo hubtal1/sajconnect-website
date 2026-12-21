@@ -4,9 +4,17 @@ Blog-Artikel und Stellenanzeigen pflegst du im Browser unter
 https://www.sajconnect.com/verwaltung/. Jedes Speichern ist ein Commit auf `main`,
 danach baut Cloudflare die Website automatisch neu (etwa 2 Minuten).
 
+## Anmeldung
+
+Vor der Seite steht eine Anmeldung von Cloudflare (Access). Hinein kommt nur, wer in der Regel
+„Verwaltung: nur freigegebene Personen“ steht. Die Anmeldung gilt 24 Stunden.
+
+Weitere Personen: Cloudflare → Zero Trust → Access controls → Policies → Regel öffnen →
+E-Mail-Adresse ergänzen.
+
 ## Einmalig: Zugriffsschlüssel
 
-Zum Lesen brauchst du nichts, zum Speichern einen GitHub-Schlüssel:
+Zum Speichern brauchst du zusätzlich einen GitHub-Schlüssel:
 
 1. GitHub → Settings → Developer settings → Fine-grained personal access tokens → **Generate new token**
 2. **Repository access:** nur `hubtal1/sajconnect-website`
