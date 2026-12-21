@@ -117,12 +117,16 @@ landen direkt in den lokalen MDX-Dateien (`src/content/jobs/*.md` etc.).
    - **Titel**
    - **Sprache**
    - **Kurzbeschreibung / Lead** — erscheint in der Listenansicht und für SEO
-   - **Autor:in** — Default „SAJ Connect Team"
+   - **Autor:in** — Default „Sebastian Schweiger"
    - **Veröffentlicht am**
+   - **Zuletzt geprüft am:** optional, erscheint im Beitrag und als Änderungsdatum in der Sitemap
+   - **Quellen:** je Zeile `Bezeichnung | https://…`, mindestens zwei Primärquellen je Fachbeitrag
    - **Tags:** Liste, Stichworte kleinbuchstabig (z. B. `5g`, `engineering`)
    - **Titelbild:** optional, Upload via Drag & Drop
    - **Entwurf**
-   - **Inhalt** — Markdown-Editor mit Live-Preview
+   - **Inhalt** — Markdown-Editor mit Live-Preview. Eine Grafik fügst du als eigenen
+     Absatz ein, zum Beispiel `[[grafik:gebuehr]]`. Vorhandene Namen stehen in
+     `src/figures/figures.mjs`
 3. **Publish**
 
 ---
