@@ -87,17 +87,13 @@ public/
 
 Two ways to edit content:
 
-### A) Visual editor (recommended for non-developers)
+### A) Browser editor
 
-The site ships with **Decap CMS** at `/admin/` — a Git-based GUI for editing
-Stellenanzeigen, Blog-Artikel and i18n strings. Changes commit directly to
-GitHub and Cloudflare Pages rebuilds automatically.
+`/verwaltung/` edits blog posts and job listings through the GitHub contents API. Saving needs a
+fine-grained GitHub token for this repository; every save is a commit on `main` and Cloudflare
+rebuilds the site.
 
-→ Full setup + editor guide: [docs/CMS-GUIDE.md](docs/CMS-GUIDE.md)
-
-Local dev: `npm run dev:cms` → http://localhost:4321/admin/ (auth bypassed).
-Production: requires GitHub OAuth app + Cloudflare Worker proxy (one-time
-setup, ~15 min).
+→ Guide: [docs/CMS-GUIDE.md](docs/CMS-GUIDE.md)
 
 ### B) Direct file editing (for developers)
 
