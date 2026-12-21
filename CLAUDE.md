@@ -7,7 +7,7 @@ Notizen eintragen.
 ## Aufbau
 
 Statische Seite mit Astro 5 und Tailwind 4. React nur im Kontaktformular und in der Verwaltung.
-Gehostet als Cloudflare Worker (nicht Pages; die README ist an dieser Stelle veraltet).
+Gehostet als Cloudflare Worker (nicht Pages).
 
 | Ort | Inhalt |
 |---|---|
