@@ -2,7 +2,7 @@
 title: "Bem-vindo à SAJ Connect"
 locale: "pt-br"
 description: "Estamos lançando nosso blog — e compartilhando o que aprendemos pelo caminho."
-author: "SAJ Connect Team"
+author: "Sebastian Schweiger"
 publishedAt: 2026-04-15
 tags: ["news", "team"]
 draft: true

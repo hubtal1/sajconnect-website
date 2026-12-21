@@ -2,9 +2,13 @@
 title: "Private 5G ou Wi-Fi 6E na fábrica? Um guia de decisão honesto"
 locale: "pt-br"
 description: "Quando uma rede celular privada compensa, quando o Wi-Fi é a melhor escolha — e por que a resposta muitas vezes é 'os dois'. Com checklist para a sua decisão."
-author: "SAJ Connect Team"
+seoTitle: "Private 5G ou Wi-Fi 6E na fábrica? Guia de decisão"
+seoDescription: "Quando uma rede celular privada compensa, quando o Wi-Fi é a melhor escolha e por que a resposta muitas vezes é \"os dois\". Com checklist para decidir."
+author: "Sebastian Schweiger"
 publishedAt: 2026-07-10
+reviewedAt: 2026-12-21
 tags: ["private-5g", "wifi", "industry"]
+sources: ["Bundesnetzagentur: autorização geral para WLAN, 5.945–6.425 MHz, Vfg. 76/2025 (PDF, em alemão) | https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Frequenzen/Allgemeinzuteilungen/_DL/MobilfunkDectWlanCBFunk/vfg76_2025.pdf?__blob=publicationFile&v=5", "Bundesnetzagentur: regras para espectro local, 3.700–3.800 MHz (PDF, em alemão) | https://www.bundesnetzagentur.de/SharedDocs/Downloads/DE/Sachgebiete/Telekommunikation/Unternehmen_Institutionen/Frequenzen/OffentlicheNetze/LokaleNetze/Verwaltungsvorschrift3.7-3.8GHz_pdf.pdf", "Taxas para espectro local na Alemanha (BGebV-FreqZut, em alemão), item B.0.10 | https://www.gesetze-im-internet.de/bnetzafreqzutbgebv/anlage.html", "3GPP TS 38.101-1: bandas 5G, entre elas n78 (ETSI, PDF) | https://www.etsi.org/deliver/etsi_ts/138100_138199/13810101/18.15.00_60/ts_13810101v181500p.pdf"]
 draft: false
 ---
 
@@ -30,7 +34,7 @@ Em resumo: para o "escritório dentro do galpão" e Connectivity estacionária, 
 Uma rede privada mostra sua força onde o WLAN encontra limites físicos e conceituais:
 
 - **Mobilidade com requisitos duros.** Veículos autoguiados (AGVs), terminais de empilhadeira, robótica móvel: a conexão 5G atravessa a troca de célula praticamente sem interrupção — quem controla o handover é a rede, não o dispositivo. O roaming Wi-Fi — mesmo com 802.11r — é fonte frequente de problemas na prática, justamente quando o dispositivo está em movimento.
-- **Espectro licenciado.** Na banda dedicada, só você transmite na sua área. Sem dispositivo de visitante, sem micro-ondas — e redes vizinhas são coordenadas, não aleatórias. Para processos que precisam ser determinísticos, ter o espectro só para você é o que de fato justifica o investimento.
+- **Espectro licenciado.** Sem dispositivo de visitante, sem micro-ondas: a faixa é autorizada, e redes vizinhas são coordenadas, não aleatórias. Na Alemanha, só você transmite na sua área; no Brasil, a faixa é [coordenada, não exclusiva](/pt-br/blog/brazil-private-5g-spectrum/). Para processos que precisam ser determinísticos, esse controle é o que de fato justifica o investimento.
 - **Áreas grandes e difíceis.** Pátios externos, armazéns verticais, ambientes metálicos: o 5G cobre com muito menos células de rádio que uma malha Wi-Fi.
 - **Priorização e Quality of Service.** Se o comando de parada de emergência e uma atualização de software compartilham a mesma rede, você quer garantir quem tem prioridade. QoS no 5G é princípio de arquitetura, não acessório.
 - **Identidade baseada em SIM.** Um dispositivo sem o seu SIM não entra na rede — um modelo de segurança diferente de qualquer WLAN com senha ou certificado.
@@ -53,6 +57,8 @@ Dinheiro raramente é comparado de forma justa. Os itens que costumam faltar nas
 6. Quem opera a rede daqui a três anos — seu time, um parceiro, o fornecedor?
 
 Três ou mais "sim" nas perguntas 1–4: leve o Private 5G a sério e faça as contas. Maioria "não", e a pergunta 5 pesando contra: um Wi-Fi 6E bem planejado vai deixar você mais feliz gastando menos.
+
+[[grafik:entscheidung]]
 
 ## A resposta realista muitas vezes é: os dois
 

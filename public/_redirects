@@ -7,6 +7,10 @@
 /en/blog/welcome               /en/blog/                       301
 /en/blog/welcome/              /en/blog/                       301
 
+# Brasilien-Beitrag hat seit 21.12.2026 eine eigene Adresse (vorher dieselbe wie der CBRS-Beitrag)
+/pt-br/blog/private-5g-spectrum   /pt-br/blog/brazil-private-5g-spectrum/   301
+/pt-br/blog/private-5g-spectrum/  /pt-br/blog/brazil-private-5g-spectrum/   301
+
 # Translated slug aliases — DE
 /de/karriere                   /de/careers/                     301
 /de/leistungen                /de/capabilities/                301

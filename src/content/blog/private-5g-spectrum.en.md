@@ -1,25 +1,32 @@
 ---
 title: "Your Own 5G Spectrum in the US: How CBRS Actually Works"
 locale: "en"
-description: "No licence, no auction, no waiting: how enterprises get on air with CBRS, what a SAS does, and when a PAL is worth the money."
+description: "No individual licence, no auction, no waiting: how enterprises get on air with CBRS, what a SAS does, and when a PAL is worth the money."
 seoTitle: "CBRS Explained: Your Own 5G Spectrum in the US"
-author: "SAJ Connect Team"
+seoDescription: "No individual licence, no auction: how enterprises get on air with CBRS in the US, what a SAS does and when a PAL is worth the money."
+author: "Sebastian Schweiger"
 publishedAt: 2026-08-14
+reviewedAt: 2026-12-21
 tags: ["private-5g", "spectrum", "cbrs", "usa"]
+sources: ["47 CFR Part 96: Citizens Broadband Radio Service (eCFR) | https://www.ecfr.gov/current/title-47/part-96", "FCC: PAL auction 105, winning bidders (PDF) | https://docs.fcc.gov/public/attachments/DA-20-1009A2.pdf", "FCC: status of approved SAS administrators, March 2026 (PDF) | https://docs.fcc.gov/public/attachments/DA-26-280A1.pdf", "FCC: proposed changes to the CBRS rules, August 2024 (PDF) | https://docs.fcc.gov/public/attachments/FCC-24-86A1.pdf", "Google: shutdown of the Spectrum Access System | https://docs.cloud.google.com/spectrum-access-system/docs/deprecated"]
 draft: false
 ---
 
-In Germany, a company applies to the regulator and receives its own exclusive slice of spectrum. In the United States, the answer to the same question looks completely different: for most private networks there is no licence at all. The band is called CBRS, and understanding how it works is the first real planning decision of any US campus network.
+In Germany, a company applies to the regulator and receives its own exclusive slice of spectrum. In the United States, the answer to the same question looks completely different: most private networks need no licence of their own at all. The band is called CBRS, and understanding how it works is the first real planning decision of any US campus network.
 
 ## What CBRS is
 
 CBRS (Citizens Broadband Radio Service) covers 150 MHz between 3.55 and 3.7 GHz, governed by FCC Part 96. The band is shared across three tiers. At the top sit incumbents, mainly naval radar and satellite ground stations. In the middle sit Priority Access Licenses (PALs), county-level licences auctioned in 2020. At the bottom sits General Authorized Access (GAA), and that is where most enterprise networks live.
 
+[[grafik:cbrs-stufen]]
+
+The FCC has been reviewing changes to these rules since August 2024, higher power levels among them. As of December 2026 none of them had been adopted.
+
 ## Getting on air with GAA
 
-GAA is licensed by rule: no application to the FCC, no allocation decision, no waiting period. Instead, every base station (a CBSD in FCC language) registers with a Spectrum Access System, a cloud service run by certified administrators such as Google, Federated Wireless or Amdocs. The SAS assigns channels and power levels dynamically and keeps everyone clear of the tiers above.
+GAA is licensed by rule: no application to the FCC, no allocation decision, no waiting period. Instead, every base station (a CBSD in FCC language) registers with a Spectrum Access System, a cloud service run by approved administrators such as Federated Wireless, Sony or Nokia. Google is shutting its service down on 10 June 2027 and is no longer an option for new networks. The SAS assigns channels and power levels dynamically and keeps everyone clear of the tiers above.
 
-In practice this means a US private network is regulatorily ready in days. The real lead time sits in hardware delivery and integration, not in paperwork. Two things are mandatory, though: the radios must be Part 96 certified, and outdoor or higher-power installations must be signed off by a Certified Professional Installer (CPI).
+In practice this means a US private network is regulatorily ready in days. The real lead time sits in hardware delivery and integration, not in paperwork. Two things are mandatory, though: the radios must be Part 96 certified, and some of them must be installed by a Certified Professional Installer (CPI). That covers higher-power Category B devices, outdoor devices with an antenna more than 6 metres above average terrain, and devices that cannot determine their own location. The last point catches many indoor units too.
 
 ## What GAA does not give you
 
@@ -41,10 +48,10 @@ There is no one-off spectrum fee. Instead you pay an ongoing SAS subscription pe
 
 **Skipping the spectrum survey.** In dense areas, GAA can be busy. An hour of measurement before the design phase beats a surprise after the rollout.
 
-**Forgetting the CPI.** Outdoor and Category B installations need a Certified Professional Installer. That is a scheduling item, not a formality.
+**Forgetting the CPI.** Category B devices, high outdoor antennas and devices that cannot locate themselves need a Certified Professional Installer. That is a scheduling item, not a formality.
 
 ## Bottom line
 
-The US model trades certainty for speed: you get on air in days, but you share the band. The German model trades speed for certainty: a formal application, then the spectrum is yours alone. Neither is better in the abstract — but your architecture, your redundancy planning and your business case need to know which world they live in.
+The US model trades certainty for speed: you get on air in days, but you share the band. The German model trades speed for certainty: a formal application, then the spectrum is yours alone. Neither is better in the abstract — but your architecture, your redundancy planning and your business case need to know which world they live in. How the German application works in detail is covered in [Your Own 5G Spectrum in Germany](/en/blog/germany-local-5g-spectrum/).
 
 We plan and operate private networks on both sides of the Atlantic. If you are weighing up a US deployment: [let's talk about your project](/en/contact/).
