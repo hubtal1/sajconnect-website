@@ -8,6 +8,10 @@ dist/
 .vscode/
 *.log
 .cache/
+__pycache__/
+
+# Vorgaben und Aufgaben, nur auf diesem Rechner
+CLAUDE.local.md
 
 # Cloudflare Worker
 admin-oauth-worker/.wrangler/
