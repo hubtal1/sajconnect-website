@@ -1,5 +1,6 @@
 import { getDict, localizedPath, t, type Locale } from "../i18n/utils";
 import { COMPANY } from "../config/company";
+import { findPerson } from "../config/people";
 
 export const SITE = "https://www.sajconnect.com";
 
@@ -132,6 +133,22 @@ export function serviceJsonLd(opts: { locale: Locale; path: string; key: string;
 
 const isoDate = (date: Date) => date.toISOString().slice(0, 10);
 
+/** Person mit Zugehörigkeit zur Firma; das LinkedIn-Profil kommt aus config/people.ts, falls vorhanden. */
+function personNode(name: string, jobTitle?: string) {
+  const person = findPerson(name);
+  return {
+    "@type": "Person",
+    name,
+    ...(jobTitle && { jobTitle }),
+    ...(person && { url: person.linkedin, sameAs: [person.linkedin] }),
+    worksFor: { "@id": ORG_ID },
+  };
+}
+
+export function personJsonLd(name: string, jobTitle?: string) {
+  return { "@context": "https://schema.org", ...personNode(name, jobTitle) };
+}
+
 /** BlogPosting je Beitrag. Autor und Datumsangaben stehen genauso sichtbar auf der Seite. */
 export function blogPostingJsonLd(opts: {
   locale: Locale;
@@ -156,7 +173,7 @@ export function blogPostingJsonLd(opts: {
     image: `${SITE}/og-default.png`,
     datePublished: isoDate(opts.publishedAt),
     dateModified: isoDate(opts.modifiedAt),
-    author: { "@type": "Person", name: opts.author },
+    author: personNode(opts.author),
     publisher: { "@id": ORG_ID },
     ...(opts.sources.length > 0 && {
       citation: opts.sources.map((s) => ({ "@type": "CreativeWork", name: s.label, url: s.url })),

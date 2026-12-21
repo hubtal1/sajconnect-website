@@ -2,8 +2,10 @@
 import { getCollection } from "astro:content";
 import PageHero from "../../../components/PageHero.astro";
 import CtaBanner from "../../../components/CtaBanner.astro";
+import PersonCard from "../../../components/PersonCard.astro";
 import RelatedPosts from "../../../components/RelatedPosts.astro";
 import SourceList from "../../../components/SourceList.astro";
+import { findPerson } from "../../../config/people";
 import Layout from "../../../layouts/Layout.astro";
 import { t, contentSlug, type Locale } from "../../../i18n/utils";
 import { parseSource, postLocales, publishedPosts } from "../../../lib/posts";
@@ -22,6 +24,7 @@ const { entry } = Astro.props;
 const { lang, slug } = Astro.params as { lang: Locale; slug: string };
 const tt = t(lang);
 const { title, description, author, publishedAt, reviewedAt, tags, cta } = entry.data;
+const person = findPerson(author);
 const metaDescription = entry.data.seoDescription ?? description;
 const sources = entry.data.sources.map(parseSource);
 const others = (await publishedPosts(lang)).map((post) => contentSlug(post.id)).filter((other) => other !== slug);
@@ -84,6 +87,14 @@ const facts = [
     <article class="container-prose pb-16 pt-12 editorial-prose">
       <Content />
     </article>
+    {person && (
+      <div class="container-prose pb-12">
+        <div class="max-w-[68ch] border-t border-[var(--color-hairline-dark)] pt-8">
+          <h2 class="mono-label-sm mb-3 text-[var(--color-text-on-carbon-faint)]">{tt("blog.author")}</h2>
+          <PersonCard lang={lang} person={person} />
+        </div>
+      </div>
+    )}
     {sources.length > 0 && (
       <div class="container-prose pb-20">
         <div class="max-w-[68ch] border-t border-[var(--color-hairline-dark)] pt-8">

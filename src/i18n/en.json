@@ -425,7 +425,15 @@
         }
       ]
     },
-    "focusValue": "Automotive · Industry · Rail"
+    "focusValue": "Automotive · Industry · Rail",
+    "people": {
+      "title": "Who is behind SAJ Connect",
+      "managingDirector": "Managing Director of SAJ Connect GmbH"
+    }
+  },
+  "people": {
+    "linkedin": "Profile on LinkedIn",
+    "sebastianSchweiger": "Works on connectivity projects at SAJ Connect. It started with a commercial apprenticeship at Alcatel-Lucent in Nuremberg; responsibility for connectivity in South America came later."
   },
   "careers": {
     "title": "Careers at SAJ Connect",

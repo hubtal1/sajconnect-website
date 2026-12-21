@@ -425,7 +425,15 @@
         }
       ]
     },
-    "focusValue": "Automotive · Indústria · Ferrovia"
+    "focusValue": "Automotive · Indústria · Ferrovia",
+    "people": {
+      "title": "Quem está por trás da SAJ Connect",
+      "managingDirector": "Diretor-geral da SAJ Connect GmbH"
+    }
+  },
+  "people": {
+    "linkedin": "Perfil no LinkedIn",
+    "sebastianSchweiger": "Trabalha em projetos de Connectivity na SAJ Connect. O início foi uma formação comercial na Alcatel-Lucent, em Nuremberg; depois veio a responsabilidade por Connectivity na América do Sul."
   },
   "careers": {
     "title": "Carreiras na SAJ Connect",

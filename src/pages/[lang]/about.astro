@@ -1,10 +1,12 @@
 ---
 import { COMPANY } from "../../config/company";
+import { PEOPLE } from "../../config/people";
 import Layout from "../../layouts/Layout.astro";
 import PageHero from "../../components/PageHero.astro";
+import PersonCard from "../../components/PersonCard.astro";
 import CtaBanner from "../../components/CtaBanner.astro";
 import { LOCALES, t, getDict, type Locale } from "../../i18n/utils";
-import { seoText } from "../../lib/seo";
+import { personJsonLd, seoText } from "../../lib/seo";
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -21,9 +23,13 @@ const meta = seoText(lang, "about");
 const diffs = getDict<Diff[]>(lang, "about.differentiators.items") ?? [];
 // "Standorte" / "Locations" / "Localizações" aus der Faktenzeile wiederverwenden
 const locationsLabel = getDict<{ k: string }[]>(lang, "dossier.hero.spec.rows")?.[0]?.k ?? tt("ui.headquarter");
+const jsonLd = [
+  personJsonLd(COMPANY.managingDirector, tt("about.people.managingDirector")),
+  ...PEOPLE.map((person) => personJsonLd(person.name)),
+];
 ---
 
-<Layout title={tt("about.title")} seoTitle={meta?.title} description={meta?.description ?? tt("about.lead")}>
+<Layout title={tt("about.title")} seoTitle={meta?.title} description={meta?.description ?? tt("about.lead")} jsonLd={jsonLd}>
   <PageHero label={COMPANY.legalName} title={tt("about.title")} lede={tt("about.lead")} />
 
   <!-- Einstieg: Text links, Eckdaten rechts -->
@@ -36,6 +42,20 @@ const locationsLabel = getDict<{ k: string }[]>(lang, "dossier.hero.spec.rows")?
         <dt class="mono-label mt-6 text-[var(--color-text-on-carbon-faint)]">{locationsLabel}</dt>
         <dd class="mt-1.5 text-base font-bold text-[var(--color-text-on-carbon)]">{tt("landing.locations")}</dd>
       </dl>
+    </div>
+  </section>
+
+  <!-- Personen -->
+  <section class="surface-carbon">
+    <div class="container-prose border-t border-[var(--color-hairline-dark)] py-16 md:py-24">
+      <h2 class="display-md text-[var(--color-text-on-carbon)]">{tt("about.people.title")}</h2>
+      <ul class="mt-10 grid grid-cols-1 gap-x-16 gap-y-10 md:grid-cols-2">
+        <li>
+          <p class="text-lg font-bold text-[var(--color-text-on-carbon)]">{COMPANY.managingDirector}</p>
+          <p class="mt-2 text-base leading-relaxed text-[var(--color-text-on-carbon-muted)]">{tt("about.people.managingDirector")}</p>
+        </li>
+        {PEOPLE.map((person) => <li><PersonCard lang={lang} person={person} /></li>)}
+      </ul>
     </div>
   </section>
 

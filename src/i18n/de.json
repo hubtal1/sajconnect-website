@@ -425,7 +425,15 @@
         }
       ]
     },
-    "focusValue": "Automotive · Industrie · Bahn"
+    "focusValue": "Automotive · Industrie · Bahn",
+    "people": {
+      "title": "Wer hinter SAJ Connect steht",
+      "managingDirector": "Geschäftsführer der SAJ Connect GmbH"
+    }
+  },
+  "people": {
+    "linkedin": "Profil auf LinkedIn",
+    "sebastianSchweiger": "Arbeitet bei SAJ Connect an Connectivity-Projekten. Der Einstieg war eine kaufmännische Ausbildung bei Alcatel-Lucent in Nürnberg, später kam die Verantwortung für Connectivity in Südamerika dazu."
   },
   "careers": {
     "title": "Karriere bei SAJ Connect",
