@@ -1,12 +1,8 @@
 import { useId, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import deRaw from "../i18n/de.json";
-import enRaw from "../i18n/en.json";
-import ptRaw from "../i18n/pt-br.json";
+import type de from "../i18n/de.json";
 import type { Locale } from "../i18n/utils";
-
-const dicts = { de: deRaw, en: enRaw, "pt-br": ptRaw } as const;
 
 const Schema = z.object({
   name: z.string().min(2),
@@ -26,11 +22,13 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 interface Props {
   locale: Locale;
+  /** Texte des Formulars, nur in der Sprache der Seite */
+  texts: (typeof de)["contact"]["form"];
+  privacyLabel: string;
   endpoint?: string;
 }
 
-export default function ContactForm({ locale, endpoint }: Props) {
-  const t = dicts[locale].contact.form;
+export default function ContactForm({ locale, texts: t, privacyLabel, endpoint }: Props) {
   const e = t.errors;
   // Eindeutige IDs je Formular-Instanz für <label for> und aria-describedby
   const uid = useId();
@@ -215,7 +213,7 @@ export default function ContactForm({ locale, endpoint }: Props) {
               rel="noopener"
               className="underline decoration-1 underline-offset-2 hover:text-[var(--color-cobalt-light)]"
             >
-              ({dicts[locale].footer.privacy})
+              ({privacyLabel})
             </a>
           </span>
         </div>

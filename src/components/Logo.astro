@@ -5,13 +5,15 @@ interface Props {
   /** Show the "Connectivity is our passion" tagline (full logo)
    *  When false, the bottom portion is cropped via object-fit. */
   withTagline?: boolean;
+  /** "lazy" für Logos weit unten auf der Seite */
+  loading?: "eager" | "lazy";
   /** Optional inline class */
   class?: string;
 }
 
-const { width = 200, withTagline = true, class: className } = Astro.props;
+const { width = 200, withTagline = true, loading = "eager", class: className } = Astro.props;
 
-// Source PNG: 1128 × 406 (full logo with tagline)
+// Vektorlogo, aus logo.png nachgezeichnet: 1128 × 406 (mit Tagline)
 const fullRatio = 406 / 1128;        // 0.36 — full logo
 const wordRatio = (406 * 0.66) / 1128; // 0.24 — crops bottom ~34% (full tagline gone)
 const ratio = withTagline ? fullRatio : wordRatio;
@@ -19,13 +21,13 @@ const height = Math.round(width * ratio);
 ---
 
 <img
-  src="/logo.png"
+  src="/logo.svg"
   alt="SAJ Connect"
   width={width}
   height={height}
   class:list={["saj-logo", !withTagline && "saj-logo--cropped", className]}
   style={`width:${width}px;height:${height}px;`}
-  loading="eager"
+  loading={loading}
   decoding="async"
 />
 

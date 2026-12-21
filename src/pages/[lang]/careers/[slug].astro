@@ -24,7 +24,7 @@ const dateLocale = lang === "de" ? "de-DE" : lang === "pt-br" ? "pt-BR" : "en-US
 ---
 
 <Layout title={`${entry.data.title} — ${tt("careers.title")}`} description={entry.data.summary}>
-  <PageHero back={{ href: localizedPath(lang, "/careers"), label: tt("careers.openPositions") }} label={tt("ui.position")} title={entry.data.title} lede={entry.data.summary} />
+  <PageHero crumb={entry.data.title} label={tt("ui.position")} title={entry.data.title} lede={entry.data.summary} />
 
   <section class="surface-carbon">
     <div class="container-prose">

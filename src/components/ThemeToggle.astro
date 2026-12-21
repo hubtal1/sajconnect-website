@@ -1,0 +1,51 @@
+---
+/** Hell/Dunkel-Umschalter ohne React: Beide Symbole stehen im HTML, das Theme am <html> entscheidet, welches man sieht. */
+import { getLocaleFromUrl, type Locale } from "../i18n/utils";
+
+const labels: Record<Locale, string> = {
+  de: "Zwischen hellem und dunklem Design wechseln",
+  en: "Switch between light and dark theme",
+  "pt-br": "Alternar entre tema claro e escuro",
+};
+const label = labels[getLocaleFromUrl(Astro.url)];
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-label={label}
+  title={label}
+  class="group flex h-[34px] w-[34px] items-center justify-center border border-[var(--color-hairline-dark)] bg-transparent transition-colors hover:border-[var(--color-cobalt-light)]"
+>
+  <svg class="theme-icon-sun text-[var(--color-text-on-carbon-muted)] transition-colors group-hover:text-[var(--color-cobalt-light)]" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+    <circle cx="8" cy="8" r="3"></circle>
+    <path d="M8 1.5v1.5M8 13v1.5M14.5 8H13M3 8H1.5M12.6 3.4l-1 1M5.4 10.6l-1 1M12.6 12.6l-1-1M5.4 5.4l-1-1"></path>
+  </svg>
+  <svg class="theme-icon-moon text-[var(--color-text-on-carbon-muted)] transition-colors group-hover:text-[var(--color-cobalt-light)]" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7Z"></path>
+  </svg>
+</button>
+
+<script>
+  // Einmal am Dokument: gilt auch nach einem Seitenwechsel über den ClientRouter.
+  document.addEventListener("click", (event) => {
+    if (!(event.target as Element | null)?.closest?.("[data-theme-toggle]")) return;
+    const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("saj_theme", next);
+    } catch {
+      /* Speicher nicht verfügbar: Wahl gilt nur für diesen Aufruf */
+    }
+  });
+</script>
+
+<style is:global>
+  .theme-icon-moon,
+  [data-theme="light"] .theme-icon-sun {
+    display: none;
+  }
+  [data-theme="light"] .theme-icon-moon {
+    display: block;
+  }
+</style>

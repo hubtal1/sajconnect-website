@@ -447,7 +447,10 @@
     "published": "Publicado",
     "tags": "Tags",
     "noPostsLabel": "Ainda sem artigos",
-    "ctaButton": "Solicitar análise do projeto"
+    "ctaButton": "Solicitar análise do projeto",
+    "related": "Artigos relacionados",
+    "reviewed": "Última revisão",
+    "author": "Autor"
   },
   "contact": {
     "title": "Conte onde o seu projeto travou.",
@@ -1668,11 +1671,61 @@
     "cta": {
       "headline": "Uma rede não aceita o seu dispositivo?",
       "sub": "Conte o que o trace mostra, ou que ainda não existe um. Normalmente sabemos já depois da primeira conversa se, e como, podemos ajudar."
+    },
+    "tests": {
+      "title": "O que testamos e o que você fica sabendo",
+      "colTest": "Teste",
+      "colCheck": "O que verificamos",
+      "colResult": "Resultado",
+      "rows": [
+        {
+          "k": "Registro na rede",
+          "check": "Attach, registro e novo registro em redes e ambientes diferentes",
+          "result": "Um trace por caso de teste, com a causa de cada rejeição"
+        },
+        {
+          "k": "Mobilidade",
+          "check": "Troca de célula, falhas de Coverage e mudança entre 4G e 5G em movimento",
+          "result": "Registro com local, hora e motivo de cada queda"
+        },
+        {
+          "k": "Interoperabilidade",
+          "check": "O mesmo dispositivo em redes de várias operadoras e fabricantes",
+          "result": "Comparação das diferenças e quem precisa agir"
+        },
+        {
+          "k": "eSIM",
+          "check": "Download, troca e exclusão de perfis, comportamento em caso de interrupção",
+          "result": "Aprovado ou não, por perfil e operadora"
+        },
+        {
+          "k": "Atualização OTA",
+          "check": "Interrupção, retomada e rollback com sinal ruim",
+          "result": "Padrões de falha e recomendação para liberar a campanha"
+        },
+        {
+          "k": "Cadeia até o backend",
+          "check": "Veículo, unidade telemática, rede e backend juntos",
+          "result": "A falha atribuída a uma parte da cadeia"
+        },
+        {
+          "k": "HIL e SIL",
+          "check": "Sequências repetíveis sem veículo",
+          "result": "Uma falha reproduzível em vez de uma observação isolada"
+        }
+      ]
+    },
+    "scope": {
+      "title": "Não somos um laboratório de certificação.",
+      "paras": [
+        "Um laboratório de certificação diz se um dispositivo passa. Nós descobrimos por que ele não passa.",
+        "Não emitimos certificados nem homologações. Isso continua com laboratórios acreditados, organismos de certificação e operadoras. Nosso trabalho vem antes e entre essas etapas: analisamos falhas, comprovamos a causa com traces e preparamos o próximo teste."
+      ]
     }
   },
   "private5g": {
     "title": "Private 5G que funciona na produção, não só no piloto.",
-    "lede": "Planejamento, implantação, integração e testes de redes 5G privativas para fábricas, portos e centros logísticos, na Alemanha (licenças locais em 3,7–3,8 GHz) e nos EUA (CBRS).",
+    "lede": "Uma rede 5G privativa (Private 5G) é uma rede móvel própria que a empresa usa no seu terreno. Na Alemanha, você solicita espectro local na faixa de 3,7–3,8 GHz à Bundesnetzagentur; nos EUA, usa o CBRS conforme a FCC Part 96. A SAJ Connect planeja, integra e testa essas redes sem vínculo com fabricantes.",
     "metaTitle": "Private 5G para a indústria na Alemanha e nos EUA",
     "metaDescription": "Private 5G que funciona na produção: espectro (3,7 GHz / CBRS), RF Planning, integração de dispositivos e testes de aceite. Vendor-agnostic.",
     "stall": {
@@ -1727,7 +1780,64 @@
           "links": []
         }
       ]
-    }
+    },
+    "models": {
+      "title": "Quem opera a rede?",
+      "items": [
+        {
+          "title": "Você mesmo opera.",
+          "text": "Espectro próprio, Core Network próprio, SIM cards próprios. Dados e regras ficam em casa. Em troca, você precisa de pessoas que dominem atualizações, falhas e novos dispositivos no dia a dia."
+        },
+        {
+          "title": "Um prestador de serviço opera para você.",
+          "text": "Em geral, o espectro fica em nome da sua empresa, e um parceiro cuida do monitoramento e da manutenção. Funciona bem quando a unidade opera dia e noite e ninguém na casa responde por rádio. Defina em contrato quem atende de madrugada e de quem é a configuração."
+        },
+        {
+          "title": "Uma operadora móvel fornece a rede.",
+          "text": "A operadora usa o próprio espectro e constrói uma rede separada no seu terreno ou reserva capacidade na rede pública. Você não precisa solicitar espectro, mas depende da operadora para mudanças e prazo de contrato."
+        }
+      ],
+      "closing": "Raramente é a tecnologia que decide qual modelo serve. O que decide é quem vai manter a rede funcionando daqui a três anos."
+    },
+    "cost": {
+      "title": "Quanto custa uma rede 5G privativa",
+      "paras": [
+        "Na Alemanha, o espectro costuma ser o menor item. A taxa única depende da largura de banda, da duração e da área. O gráfico mostra três exemplos calculados.",
+        "Nos EUA, a maioria das redes privativas não paga taxa de espectro. Em vez disso, há uma assinatura contínua do Spectrum Access System, que distribui os canais.",
+        "A maior parte do orçamento vai para medições e RF Planning, Core Network e equipamentos de rádio, dispositivos com módulo 5G, integração com TI e TO e operação. Não existe um preço fechado sério para isso: só uma medição no local mostra de quantas células um galpão precisa."
+      ]
+    },
+    "faq": {
+      "title": "Perguntas frequentes",
+      "items": [
+        {
+          "q": "Quanto tempo leva para ter espectro próprio?",
+          "a": "Na Alemanha, a Bundesnetzagentur tem seis semanas para decidir sobre um pedido completo. RF Planning, documentação e acordos com redes vizinhas vêm antes disso. Nos EUA, a maioria das redes não precisa de licença própria: a estação-base se registra em um Spectrum Access System e depois pode transmitir."
+        },
+        {
+          "q": "Quem pode solicitar espectro 5G local na Alemanha?",
+          "a": "Quem tem um direito sobre o terreno, ou seja, proprietários e locatários, ou quem foi autorizado por eles. Vários proprietários de um parque industrial podem pedir em conjunto."
+        },
+        {
+          "q": "O Wi-Fi não basta?",
+          "a": "Muitas vezes, sim. Para escritórios, postos fixos e dispositivos que se movem devagar, o Wi-Fi 6E costuma ser a opção mais barata. Uma rede privativa compensa quando veículos ou robôs trocam de célula o tempo todo, quando certas aplicações precisam de prioridade ou quando é preciso cobrir galpões grandes, portos ou pátios logísticos."
+        },
+        {
+          "q": "Quais dispositivos funcionam em uma rede privativa?",
+          "a": "Dispositivos que suportam a banda certa (n78 na Alemanha, n48 nos EUA) e o modo standalone. A ficha técnica nem sempre basta como prova. Teste exatamente o modelo e a versão de software que você quer usar antes de comprar em volume."
+        },
+        {
+          "q": "E no Brasil?",
+          "a": "No Brasil, o caminho é o Serviço Limitado Privado da Anatel, com a faixa de 3,7–3,8 GHz para redes próprias. Nosso artigo sobre o espectro no Brasil explica o pedido, os prazos e as taxas."
+        }
+      ]
+    },
+    "sources": [
+      "Bundesnetzagentur: redes locais, visão geral e formulários (em alemão) | https://www.bundesnetzagentur.de/lokalesbreitband",
+      "Regulamento de taxas de espectro (BGebV-FreqZut, em alemão), item B.0.10 | https://www.gesetze-im-internet.de/bnetzafreqzutbgebv/anlage.html",
+      "§ 91 TKG: autorização e prazo de seis semanas (em alemão) | https://www.gesetze-im-internet.de/tkg_2021/__91.html",
+      "47 CFR Part 96: Citizens Broadband Radio Service (eCFR, em inglês) | https://www.ecfr.gov/current/title-47/part-96"
+    ]
   },
   "capabilities": {
     "title": "As competências por trás de cada projeto",
@@ -1744,7 +1854,7 @@
   },
   "atlantic": {
     "title": "Uma equipe para os dois lados do Atlântico.",
-    "lede": "Muitas empresas têm unidades na Alemanha e nos EUA. A planta é a mesma. As regras, não.",
+    "lede": "Muitas empresas têm unidades na Alemanha e nos EUA. A planta é a mesma, as regras da rede 5G não: na Alemanha, você solicita espectro próprio à Bundesnetzagentur. Nos EUA, você divide a faixa CBRS com outros usuários, e um Spectrum Access System distribui os canais.",
     "metaTitle": "Private 5G na Alemanha e nos EUA",
     "metaDescription": "Licenças locais em 3,7 GHz ou CBRS, CE ou FCC, conselho de trabalhadores e mais: uma equipe para levar o seu blueprint através do Atlântico.",
     "tableTitle": "O que muda quando o seu blueprint atravessa o Atlântico",
@@ -1754,22 +1864,47 @@
     "rows": [
       {
         "k": "Espectro",
-        "de": "Licenças locais em 3,7–3,8 GHz, solicitadas à Bundesnetzagentur (sem leilão)",
-        "us": "CBRS (3,55–3,7 GHz), acesso por meio de um Spectrum Access System; acesso geral ou Priority Access Licences (PAL)"
+        "de": "Licenças locais em 3,7–3,8 GHz, solicitadas à Bundesnetzagentur, sem leilão. A autorização vale para o seu terreno, por até dez anos e no máximo até o fim de 2040.",
+        "us": "CBRS em 3,55–3,7 GHz. A maioria das redes corporativas usa o acesso geral (GAA), sem licença própria. As Priority Access Licences (PAL) valem por condado e foram leiloadas em 2020."
+      },
+      {
+        "k": "Proteção contra interferência",
+        "de": "Na sua área, ninguém mais usa o seu espectro. No limite do terreno, você respeita valores máximos e se coordena com redes vizinhas.",
+        "us": "O acesso geral não tem proteção. Radares, estações terrenas de satélite e detentores de PAL têm prioridade, e o sistema pode redistribuir canais a qualquer momento."
+      },
+      {
+        "k": "Custo do espectro",
+        "de": "Taxa única conforme largura de banda, duração e área. Exemplo: 100 MHz por dez anos em 0,5 km² de área urbanizada custam 16.000 €.",
+        "us": "Sem taxa de espectro no acesso geral, mas com assinatura contínua de um Spectrum Access System."
+      },
+      {
+        "k": "Tempo até começar",
+        "de": "Decisão em até seis semanas, a partir do pedido completo.",
+        "us": "Não há pedido para a rede. A estação-base pode transmitir assim que estiver instalada e registrada em um Spectrum Access System."
+      },
+      {
+        "k": "Banda e dispositivos",
+        "de": "Banda n78. Os dispositivos precisam suportá-la no modo standalone.",
+        "us": "Banda n48. Um dispositivo que funciona na Alemanha não a suporta automaticamente."
       },
       {
         "k": "Certificação de dispositivos",
         "de": "Marcação CE conforme a Diretiva de Equipamentos de Rádio (RED)",
-        "us": "FCC Equipment Authorization"
+        "us": "FCC Equipment Authorization; dispositivos CBRS com certificação conforme a Part 96"
+      },
+      {
+        "k": "Instalação",
+        "de": "Certificado de local da Bundesnetzagentur para instalações fixas de rádio a partir de 10 watts EIRP",
+        "us": "Certified Professional Installer (CPI) para dispositivos da categoria B, antenas externas altas e dispositivos que não determinam a própria localização"
       },
       {
         "k": "Infraestrutura crítica",
-        "de": "KRITIS e NIS2",
-        "us": "Requisitos específicos de cada setor"
+        "de": "Lei de implementação da NIS2 (desde dezembro de 2025) e lei-quadro KRITIS (desde março de 2026)",
+        "us": "Requisitos por setor, por exemplo para redes elétricas e portos"
       },
       {
         "k": "Trabalhadores",
-        "de": "Codeterminação do conselho de trabalhadores para sistemas técnicos capazes de monitorar funcionários",
+        "de": "O conselho de trabalhadores participa da decisão quando um sistema técnico pode monitorar funcionários (§ 87 BetrVG).",
         "us": "Outras regras, muitas vezes específicas de cada unidade"
       }
     ],
@@ -1784,16 +1919,51 @@
         "text": "Região de Nuremberg e Spokane, Washington, e no local, onde estiver o seu projeto."
       }
     ],
-    "readTitle": "Leia mais",
-    "read": [
-      {
-        "label": "Espectro 5G próprio na Alemanha",
-        "href": "/pt-br/blog/germany-local-5g-spectrum/"
-      },
-      {
-        "label": "CBRS nos EUA (em inglês)",
-        "href": "/en/blog/private-5g-spectrum/"
-      }
+    "keep": {
+      "title": "O que pode continuar igual",
+      "items": [
+        "Arquitetura do Core Network e integração com TI e TO",
+        "Requisitos das aplicações: Latency, disponibilidade, prioridade",
+        "Casos de teste e critérios de aceite",
+        "Documentação e rotinas de operação"
+      ]
+    },
+    "change": {
+      "title": "O que precisa mudar",
+      "items": [
+        "Espectro, plano de canais e potência de transmissão",
+        "Equipamentos de rádio e dispositivos com a banda certa",
+        "Registro na agência reguladora ou em um Spectrum Access System",
+        "Certificações, comprovantes e pessoal de instalação"
+      ]
+    },
+    "order": {
+      "title": "A segunda unidade em quatro passos",
+      "items": [
+        {
+          "title": "Verificar a lista de dispositivos",
+          "text": "Quais dispositivos suportam a banda do país de destino e estão certificados lá? Resolva isso primeiro, porque a resposta define compras e cronograma."
+        },
+        {
+          "title": "Esclarecer o espectro",
+          "text": "Na Alemanha, comece cedo com o RF Planning e o pedido. Nos EUA, verifique se radares, detentores de PAL ou vizinhos usam a mesma faixa no local."
+        },
+        {
+          "title": "Medir no local",
+          "text": "Galpões parecem iguais e mesmo assim se comportam de forma diferente para o rádio. Prateleiras, paredes e máquinas definem de quantas células você precisa."
+        },
+        {
+          "title": "Repetir o aceite",
+          "text": "Os mesmos casos de teste da primeira unidade, com os dispositivos da segunda. Assim você vê na hora o que se comporta de outro jeito."
+        }
+      ]
+    },
+    "sources": [
+      "Bundesnetzagentur: redes locais, visão geral e formulários (em alemão) | https://www.bundesnetzagentur.de/lokalesbreitband",
+      "§ 91 TKG: autorização e prazo de seis semanas (em alemão) | https://www.gesetze-im-internet.de/tkg_2021/__91.html",
+      "§ 4 BEMFV: certificado de local (em alemão) | https://www.gesetze-im-internet.de/bemfv/__4.html",
+      "§ 87 BetrVG: codeterminação (em alemão) | https://www.gesetze-im-internet.de/betrvg/__87.html",
+      "47 CFR Part 96: Citizens Broadband Radio Service (eCFR, em inglês) | https://www.ecfr.gov/current/title-47/part-96"
     ]
   },
   "usPrivacy": {
@@ -1858,7 +2028,9 @@
     "menu": "Menu",
     "imprintLabel": "Imprint",
     "privacyLabel": "Privacidade",
-    "responseValue": "Em até um dia útil"
+    "responseValue": "Em até um dia útil",
+    "breadcrumbs": "Navegação estrutural",
+    "sources": "Fontes"
   },
   "connectedCar": {
     "platformLabel": "Plataforma veicular",
@@ -1870,5 +2042,53 @@
     "connectedCar": "Competências Connected Car",
     "partners": "Ecossistema de parceiros",
     "global": "Global"
+  },
+  "seo": {
+    "about": {
+      "title": "Sobre a SAJ Connect: engenharia wireless, Alemanha e EUA",
+      "description": "Consultoria de engenharia especializada em comunicação wireless, mobilidade e IoT, com equipes na Alemanha e nos EUA."
+    },
+    "blog": {
+      "title": "Field Stories: engenharia wireless na prática | SAJ Connect",
+      "description": "O que aprendemos construindo e testando sistemas wireless: private 5G, espectro, aceite de dispositivos e mais, com os detalhes que importam."
+    },
+    "imprint": {
+      "title": "Aviso Legal | SAJ Connect GmbH",
+      "description": "Aviso Legal da SAJ Connect GmbH, Offenhausen, Alemanha: endereço, registro comercial e diretor-geral. Apenas a versão alemã é juridicamente vinculante."
+    },
+    "privacy": {
+      "title": "Política de Privacidade | SAJ Connect",
+      "description": "Como a SAJ Connect trata dados pessoais neste site: hospedagem, cookies e armazenamento local, formulário de contato e os seus direitos."
+    },
+    "contact": {
+      "title": "Contato com a SAJ Connect: onde o seu projeto travou?",
+      "description": "Você fala com um engenheiro, não com um vendedor. Normalmente dizemos já na primeira conversa se podemos ajudar. Respondemos em até um dia útil."
+    },
+    "doNotSell": {
+      "title": "Não vender nem compartilhar dados (CCPA/CPRA) | SAJ Connect",
+      "description": "Visitantes dos EUA podem se opor aqui à venda e ao compartilhamento de seus dados pessoais (CCPA/CPRA)."
+    },
+    "organization": {
+      "description": "A SAJ Connect GmbH (Offenhausen, Alemanha; HRB 45795, AG Nürnberg) é uma consultoria de engenharia wireless independente de fabricantes: Private 5G, FRMCS, integração e testes de veículos conectados, IoT/eSIM, NTN e KRITIS/NIS2."
+    },
+    "service": {
+      "private5g": "Private 5G para a indústria",
+      "frmcs": "FRMCS: RF Planning e integração",
+      "automotive": "Integração e testes de veículos conectados",
+      "esim": "eSIM e iSIM",
+      "iot": "Conectividade IoT",
+      "ntn": "Redes móveis via satélite (NTN)",
+      "kritis": "KRITIS e NIS2 para redes de rádio e de campus",
+      "sixg": "Preparação para o 6G",
+      "platform": "Plataformas de conectividade"
+    },
+    "germanyUs": {
+      "title": "Private 5G: regras na Alemanha e nos EUA comparadas",
+      "description": "Espectro, certificação, instalação e conselho de trabalhadores: o que vale para redes 5G privativas na Alemanha e nos EUA e o que muda na segunda unidade."
+    },
+    "private5g": {
+      "title": "Rede 5G privativa para a indústria na Alemanha e nos EUA",
+      "description": "Private 5G que funciona na produção: espectro (3,7 GHz / CBRS), RF Planning, integração de dispositivos e testes de aceite. Vendor-agnostic."
+    }
   }
 }

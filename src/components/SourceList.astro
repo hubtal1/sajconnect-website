@@ -1,0 +1,23 @@
+---
+/** Liste geprüfter Quellen; die Überschrift setzt die Seite. */
+interface Props {
+  sources: { label: string; url: string }[];
+}
+
+const { sources } = Astro.props;
+---
+
+<ul class="space-y-2 text-sm">
+  {sources.map((source) => (
+    <li>
+      <a
+        href={source.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-[var(--color-text-on-carbon-muted)] underline decoration-[var(--color-hairline-dark)] decoration-1 underline-offset-4 transition-colors hover:text-[var(--color-cobalt-light)] hover:decoration-[var(--color-cobalt-light)]"
+      >
+        {source.label}
+      </a>
+    </li>
+  ))}
+</ul>

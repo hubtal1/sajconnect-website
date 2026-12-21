@@ -1,7 +1,7 @@
 ---
 import { COMPANY } from "../config/company";
 import Logo from "./Logo.astro";
-import UsPrivacyLink from "./UsPrivacyLink.tsx";
+import UsPrivacyLink from "./UsPrivacyLink.astro";
 import { getLocaleFromUrl, t, localizedPath, type Locale } from "../i18n/utils";
 
 const locale: Locale = getLocaleFromUrl(Astro.url);
@@ -13,7 +13,7 @@ const year = new Date().getFullYear();
   <div class="container-prose pt-20 pb-10">
     <div class="grid grid-cols-12 gap-x-4 gap-y-8 md:gap-8">
       <div class="col-span-12 md:col-span-4">
-        <Logo width={240} withTagline={true} />
+        <Logo width={240} withTagline={true} loading="lazy" />
         <p class="mt-6 max-w-sm text-base text-[var(--color-text-on-carbon-muted)]">
           {tt("footer.tagline")}
         </p>
@@ -38,6 +38,7 @@ const year = new Date().getFullYear();
           <li><a href={localizedPath(locale, "/ntn")} class="inline-flex min-h-6 items-center hover:text-[var(--color-cobalt-light)]">{tt("nav.ntn")}</a></li>
           <li><a href={localizedPath(locale, "/connectivity-platform")} class="inline-flex min-h-6 items-center hover:text-[var(--color-cobalt-light)]">{tt("nav.platform")}</a></li>
           <li><a href={localizedPath(locale, "/kritis")} class="inline-flex min-h-6 items-center hover:text-[var(--color-cobalt-light)]">{tt("nav.kritis")}</a></li>
+          <li><a href={localizedPath(locale, "/6g")} class="inline-flex min-h-6 items-center hover:text-[var(--color-cobalt-light)]">{tt("nav.sixg")}</a></li>
         </ul>
       </div>
 
@@ -57,7 +58,7 @@ const year = new Date().getFullYear();
           <li><a href={localizedPath(locale, "/imprint")} class="inline-flex min-h-6 items-center hover:text-[var(--color-cobalt-light)]">{tt("footer.imprint")}</a></li>
           <li><a href={localizedPath(locale, "/privacy")} class="inline-flex min-h-6 items-center hover:text-[var(--color-cobalt-light)]">{tt("footer.privacy")}</a></li>
         </ul>
-        <UsPrivacyLink client:idle locale={locale} />
+        <UsPrivacyLink />
       </div>
     </div>
 

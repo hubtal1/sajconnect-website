@@ -447,7 +447,10 @@
     "published": "Published",
     "tags": "Tags",
     "noPostsLabel": "No articles yet",
-    "ctaButton": "Request a project check"
+    "ctaButton": "Request a project check",
+    "related": "Related articles",
+    "reviewed": "Last reviewed",
+    "author": "Author"
   },
   "contact": {
     "title": "Tell us where your project is stuck.",
@@ -1668,11 +1671,61 @@
     "cta": {
       "headline": "Have a device that a network won't accept?",
       "sub": "Tell us what the trace says, or that there isn't one yet. We usually know after the first conversation whether, and how, we can help."
+    },
+    "tests": {
+      "title": "What we test and what you know afterwards",
+      "colTest": "Test",
+      "colCheck": "What we check",
+      "colResult": "Result",
+      "rows": [
+        {
+          "k": "Network attach",
+          "check": "Attach, registration and re-registration in different networks and environments",
+          "result": "A trace per test case, with the cause for every rejection"
+        },
+        {
+          "k": "Mobility",
+          "check": "Cell changes, coverage gaps and switching between 4G and 5G while driving",
+          "result": "A log with place, time and reason for every drop"
+        },
+        {
+          "k": "Interoperability",
+          "check": "The same device in networks of several operators and vendors",
+          "result": "A comparison of the differences and who needs to act"
+        },
+        {
+          "k": "eSIM",
+          "check": "Download, switching and deletion of profiles, behaviour when interrupted",
+          "result": "Pass or fail, per profile and operator"
+        },
+        {
+          "k": "OTA update",
+          "check": "Interruption, resumption and rollback under poor coverage",
+          "result": "Failure patterns and a recommendation for releasing the campaign"
+        },
+        {
+          "k": "Chain to the backend",
+          "check": "Vehicle, telematics unit, network and backend together",
+          "result": "The fault pinned to one part of the chain"
+        },
+        {
+          "k": "HIL and SIL",
+          "check": "Repeatable sequences without a vehicle",
+          "result": "A reproducible fault instead of a one-off observation"
+        }
+      ]
+    },
+    "scope": {
+      "title": "We are not a test house.",
+      "paras": [
+        "A test house tells you whether a device passes. We find out why it doesn't.",
+        "We don't issue certificates or type approvals. That stays with accredited laboratories, certification bodies and network operators. Our work comes before and in between: we analyse failures, prove the cause with traces and prepare the next test."
+      ]
     }
   },
   "private5g": {
     "title": "Private 5G that runs in production, not just in the pilot.",
-    "lede": "Planning, deployment, integration and testing of private 5G networks for factories, ports and logistics sites, in Germany (local 3.7–3.8 GHz licences) and the US (CBRS).",
+    "lede": "A private 5G network is a company's own cellular network on its own site. In Germany you apply to the Bundesnetzagentur for local spectrum in the 3.7–3.8 GHz band; in the US you use CBRS under FCC Part 96. SAJ Connect plans, integrates and tests these networks vendor-neutrally.",
     "metaTitle": "Private 5G for Industry in Germany & the US",
     "metaDescription": "Private 5G that runs in production: spectrum (3.7 GHz / CBRS), RF planning, device integration and acceptance testing. Vendor-agnostic.",
     "stall": {
@@ -1727,7 +1780,64 @@
           "links": []
         }
       ]
-    }
+    },
+    "models": {
+      "title": "Who runs the network?",
+      "items": [
+        {
+          "title": "You run it yourself.",
+          "text": "Your own spectrum, core network and SIM cards. Data and rules stay in house. In return you need people who can handle updates, faults and new devices as part of their day."
+        },
+        {
+          "title": "A service provider runs it for you.",
+          "text": "The spectrum is usually held by your company, while a partner takes care of monitoring and maintenance. This fits sites that run around the clock with nobody in house responsible for radio. Put in the contract who responds at night and who owns the configuration."
+        },
+        {
+          "title": "A mobile operator provides it.",
+          "text": "The operator uses its own spectrum and either builds a separate network on your site or reserves capacity in the public one. You don't have to apply for spectrum, but you depend on the operator for changes and contract length."
+        }
+      ],
+      "closing": "Technology rarely decides which model fits. What decides is who will keep the network running in three years."
+    },
+    "cost": {
+      "title": "What a private 5G network costs",
+      "paras": [
+        "In Germany the spectrum is usually the smallest item. The one-off fee depends on bandwidth, duration and area. The chart shows three worked examples.",
+        "In the US most private networks pay no spectrum fee. Instead there is an ongoing subscription for the Spectrum Access System, which assigns the channels.",
+        "Most of the budget goes into measurements and radio planning, core network and radio equipment, devices with a 5G module, the connection to IT and OT, and operations. There is no serious flat price for that: only a measurement on site shows how many cells a hall needs."
+      ]
+    },
+    "faq": {
+      "title": "Common questions",
+      "items": [
+        {
+          "q": "How long does it take to get your own spectrum?",
+          "a": "In Germany the Bundesnetzagentur has six weeks to decide on a complete application. Radio planning, paperwork and agreements with neighbouring networks come before that. In the US most networks need no licence of their own: the base station registers with a Spectrum Access System and can then transmit."
+        },
+        {
+          "q": "Who can apply for local 5G spectrum in Germany?",
+          "a": "Anyone with a right to the site, meaning owners and tenants, or someone they have authorised. Several owners in one industrial park can apply together."
+        },
+        {
+          "q": "Isn't Wi-Fi enough?",
+          "a": "Often it is. For offices, fixed workstations and slow-moving devices, Wi-Fi 6E is usually the cheaper choice. A private 5G network pays off when vehicles or robots keep changing cells, when certain applications need priority, or when large halls, ports or logistics yards have to be covered."
+        },
+        {
+          "q": "Which devices work on a private 5G network?",
+          "a": "Devices that support the right band (n78 in Germany, n48 in the US) and standalone mode. The data sheet isn't always sufficient proof. Test the exact model and software version you want to use before you order in volume."
+        },
+        {
+          "q": "Does a private network fall under NIS2 or KRITIS?",
+          "a": "A purely internal campus network is normally not a public telecommunications network under German law. But if your company falls under NIS2 or operates critical infrastructure, the network belongs in your risk management."
+        }
+      ]
+    },
+    "sources": [
+      "Bundesnetzagentur: Local networks, overview and application documents (German) | https://www.bundesnetzagentur.de/lokalesbreitband",
+      "Spectrum fee ordinance (BGebV-FreqZut, German), item B.0.10 | https://www.gesetze-im-internet.de/bnetzafreqzutbgebv/anlage.html",
+      "Section 91 TKG: assignment and six-week deadline (German) | https://www.gesetze-im-internet.de/tkg_2021/__91.html",
+      "47 CFR Part 96: Citizens Broadband Radio Service (eCFR) | https://www.ecfr.gov/current/title-47/part-96"
+    ]
   },
   "capabilities": {
     "title": "The skills behind every project",
@@ -1744,7 +1854,7 @@
   },
   "atlantic": {
     "title": "One team for both sides of the Atlantic.",
-    "lede": "Many companies run sites in Germany and in the US. The plant looks the same. The rules don't.",
+    "lede": "Many companies run sites in Germany and in the US. The plant looks the same, but the rules for the 5G network don't: in Germany you apply to the Bundesnetzagentur for spectrum of your own. In the US you share the CBRS band with others, and a Spectrum Access System assigns the channels.",
     "metaTitle": "Private 5G in Germany and the US",
     "metaDescription": "Local 3.7 GHz licences vs CBRS, CE vs FCC, works council and more: one team to take your blueprint across the Atlantic.",
     "tableTitle": "What changes when your blueprint crosses the Atlantic",
@@ -1754,22 +1864,47 @@
     "rows": [
       {
         "k": "Spectrum",
-        "de": "Local licences in 3.7–3.8 GHz, applied for at the Bundesnetzagentur (no auction)",
-        "us": "CBRS (3.55–3.7 GHz), accessed through a Spectrum Access System; general access or Priority Access Licences (PAL)"
+        "de": "Local licences in 3.7–3.8 GHz, applied for at the Bundesnetzagentur without an auction. The licence covers your site for up to ten years, ending in 2040 at the latest.",
+        "us": "CBRS in 3.55–3.7 GHz. Most enterprise networks use General Authorized Access (GAA) without a licence of their own. Priority Access Licences (PAL) apply per county and were auctioned in 2020."
+      },
+      {
+        "k": "Protection from interference",
+        "de": "Nobody else uses your spectrum inside your area. At the site boundary you keep to field strength limits and coordinate with neighbouring networks.",
+        "us": "General access comes with no protection. Radar, satellite ground stations and PAL holders go first, and the system can reassign channels at any time."
+      },
+      {
+        "k": "Cost of spectrum",
+        "de": "One-off fee based on bandwidth, duration and area. Example: 100 MHz for ten years on 0.5 km² of settlement land costs €16,000.",
+        "us": "No spectrum fee for general access, but an ongoing subscription with a Spectrum Access System provider."
+      },
+      {
+        "k": "Time to get started",
+        "de": "A decision within six weeks, once the application is complete.",
+        "us": "No application for the network. A base station may transmit once it is installed and registered with a Spectrum Access System."
+      },
+      {
+        "k": "Band and devices",
+        "de": "Band n78. End devices have to support it in standalone mode.",
+        "us": "Band n48. A device that works in Germany doesn't automatically support it."
       },
       {
         "k": "Device certification",
         "de": "CE marking under the Radio Equipment Directive (RED)",
-        "us": "FCC equipment authorisation"
+        "us": "FCC equipment authorisation, for CBRS devices with certification under Part 96"
+      },
+      {
+        "k": "Installation",
+        "de": "Site certificate from the Bundesnetzagentur for fixed radio systems of 10 watts EIRP or more",
+        "us": "Certified Professional Installer (CPI) for Category B devices, high outdoor antennas and devices that cannot determine their own location"
       },
       {
         "k": "Critical infrastructure",
-        "de": "KRITIS and NIS2",
-        "us": "Sector-specific requirements"
+        "de": "NIS2 implementation act (since December 2025) and KRITIS umbrella act (since March 2026)",
+        "us": "Requirements by sector, for example for power grids and ports"
       },
       {
         "k": "Workforce",
-        "de": "Works council co-determination for technical systems that can monitor employees",
+        "de": "The works council has a say when a technical system can monitor employees (Section 87 BetrVG).",
         "us": "Different rules, often site-specific"
       }
     ],
@@ -1784,16 +1919,51 @@
         "text": "Nuremberg area and Spokane, Washington, and on site wherever your project is."
       }
     ],
-    "readTitle": "Read more",
-    "read": [
-      {
-        "label": "Your Own 5G Spectrum in Germany",
-        "href": "/en/blog/germany-local-5g-spectrum/"
-      },
-      {
-        "label": "How CBRS Actually Works",
-        "href": "/en/blog/private-5g-spectrum/"
-      }
+    "keep": {
+      "title": "What can stay the same",
+      "items": [
+        "Core network design and the connection to IT and OT",
+        "Application requirements: latency, availability, priority",
+        "Test cases and acceptance criteria",
+        "Documentation and operating procedures"
+      ]
+    },
+    "change": {
+      "title": "What has to change",
+      "items": [
+        "Spectrum, channel plan and transmit power",
+        "Radio equipment and end devices with the right band",
+        "Registration with the regulator or a Spectrum Access System",
+        "Certifications, paperwork and installation staff"
+      ]
+    },
+    "order": {
+      "title": "The second site in four steps",
+      "items": [
+        {
+          "title": "Check the device list",
+          "text": "Which devices support the band in the target country and are certified there? Settle this first, because the answer drives purchasing and schedule."
+        },
+        {
+          "title": "Clarify the spectrum",
+          "text": "In Germany, start radio planning and the application early. In the US, check whether radar, PAL holders or neighbours use the same band at your location."
+        },
+        {
+          "title": "Measure on site",
+          "text": "Halls look alike and still behave differently for radio. Racking, walls and machines decide how many cells you need."
+        },
+        {
+          "title": "Repeat the acceptance test",
+          "text": "The same test cases as at the first site, with the devices of the second. That shows you immediately what behaves differently."
+        }
+      ]
+    },
+    "sources": [
+      "Bundesnetzagentur: Local networks, overview and application documents (German) | https://www.bundesnetzagentur.de/lokalesbreitband",
+      "Section 91 TKG: assignment and six-week deadline (German) | https://www.gesetze-im-internet.de/tkg_2021/__91.html",
+      "Section 4 BEMFV: site certificate (German) | https://www.gesetze-im-internet.de/bemfv/__4.html",
+      "Section 87 Works Constitution Act: co-determination (German) | https://www.gesetze-im-internet.de/betrvg/__87.html",
+      "47 CFR Part 96: Citizens Broadband Radio Service (eCFR) | https://www.ecfr.gov/current/title-47/part-96"
     ]
   },
   "usPrivacy": {
@@ -1858,7 +2028,9 @@
     "menu": "Menu",
     "imprintLabel": "Imprint",
     "privacyLabel": "Privacy",
-    "responseValue": "Within one business day"
+    "responseValue": "Within one business day",
+    "breadcrumbs": "Breadcrumbs",
+    "sources": "Sources"
   },
   "connectedCar": {
     "platformLabel": "Vehicle Platform",
@@ -1917,15 +2089,22 @@
       "description": "6G is planned for around 2030: ITU framework set, 3GPP studies under way, candidate bands up for discussion in 2027. What to decide today."
     },
     "service": {
-      "private5g": {
-        "name": "Private 5G for Industry"
-      },
-      "frmcs": {
-        "name": "FRMCS Radio Planning & Integration"
-      },
-      "automotive": {
-        "name": "Connected Vehicle Integration & Testing"
-      }
+      "private5g": "Private 5G for Industry",
+      "frmcs": "FRMCS Radio Planning & Integration",
+      "automotive": "Connected Vehicle Integration & Testing",
+      "esim": "eSIM and iSIM",
+      "iot": "IoT Connectivity",
+      "ntn": "Non-Terrestrial Networks (NTN)",
+      "kritis": "KRITIS and NIS2 for Radio and Campus Networks",
+      "sixg": "6G Preparation",
+      "platform": "Connectivity Platforms"
+    },
+    "organization": {
+      "description": "SAJ Connect GmbH (Offenhausen, Germany; HRB 45795, AG Nürnberg) is a vendor-agnostic wireless engineering consultancy for private 5G, FRMCS, connected-vehicle integration and testing, IoT/eSIM, NTN and KRITIS/NIS2."
+    },
+    "germanyUs": {
+      "title": "Private 5G Rules: Germany and the US Compared",
+      "description": "Spectrum, device certification, installation and works councils: what applies to private 5G in Germany and the US, and what changes at the second site."
     }
   }
 }

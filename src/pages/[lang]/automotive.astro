@@ -1,11 +1,13 @@
 ---
+import photo from "../../assets/images/connected-car-fertigung.webp";
 import Layout from "../../layouts/Layout.astro";
 import PageHero from "../../components/PageHero.astro";
 import ItemRows from "../../components/ItemRows.astro";
 import HeroCta from "../../components/HeroCta.astro";
 import CtaBanner from "../../components/CtaBanner.astro";
+import RelatedPosts from "../../components/RelatedPosts.astro";
 import { LOCALES, t, getDict, localizedPath, type Locale } from "../../i18n/utils";
-import { seoText, serviceJsonLd, serviceName } from "../../lib/seo";
+import { seoText, serviceJsonLd } from "../../lib/seo";
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -19,18 +21,18 @@ interface Item {
 const { lang } = Astro.params as { lang: Locale };
 const tt = t(lang);
 const meta = seoText(lang, "automotive");
-const svcName = serviceName(lang, "automotive");
-const jsonLd = svcName
-  ? [serviceJsonLd({ locale: lang, path: Astro.url.pathname, name: svcName, description: tt("automotive.metaDescription") })]
-  : [];
+const description = meta?.description ?? tt("automotive.metaDescription");
+const jsonLd = [serviceJsonLd({ locale: lang, path: Astro.url.pathname, key: "automotive", description })];
 const stuck = getDict<string[]>(lang, "automotive.stuck.items") ?? [];
 const what = getDict<Item[]>(lang, "automotive.what.items") ?? [];
 const how = getDict<Item[]>(lang, "automotive.how.items") ?? [];
+const tests = getDict<{ k: string; check: string; result: string }[]>(lang, "automotive.tests.rows") ?? [];
+const scope = getDict<string[]>(lang, "automotive.scope.paras") ?? [];
 const receive = getDict<{ k: string; v: string }[]>(lang, "automotive.receive.rows") ?? [];
 ---
 
-<Layout title={`${tt("automotive.metaTitle")} — ${tt("site.name")}`} seoTitle={meta?.title} description={meta?.description ?? tt("automotive.metaDescription")} jsonLd={jsonLd}>
-  <PageHero label={tt("automotive.label")} title={tt("automotive.title")} lede={tt("automotive.lede")} image="/images/connected-car-fertigung.webp" imagePosition="center 55%">
+<Layout title={`${tt("automotive.metaTitle")} — ${tt("site.name")}`} seoTitle={meta?.title} description={description} jsonLd={jsonLd}>
+  <PageHero title={tt("automotive.title")} lede={tt("automotive.lede")} image={photo} imagePosition="center 55%">
     <HeroCta secondary={{ href: localizedPath(lang, "/blog/cause-15"), label: tt("automotive.storyLink") }} />
   </PageHero>
 
@@ -71,6 +73,36 @@ const receive = getDict<{ k: string; v: string }[]>(lang, "automotive.receive.ro
           </div>
         ))}
       </div>
+
+      <h2 class="display-md mt-20 text-[var(--color-text-on-carbon)]">{tt("automotive.tests.title")}</h2>
+      <!-- Auf dem Handy je Testart ein Block, ab md eine Tabelle -->
+      <table class="mt-10 block w-full text-left text-base leading-relaxed md:table">
+        <thead class="sr-only md:not-sr-only md:table-header-group">
+          <tr class="border-b border-[var(--color-hairline-dark)] align-bottom">
+            {["colTest", "colCheck", "colResult"].map((key) => (
+              <th scope="col" class="mono-label pb-3 pr-10 text-[var(--color-text-on-carbon-faint)]">{tt(`automotive.tests.${key}`)}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody class="block md:table-row-group">
+          {tests.map((row) => (
+            <tr class="block border-b border-[var(--color-hairline-dark)] py-5 align-top md:table-row">
+              <th scope="row" class="block font-bold text-[var(--color-text-on-carbon)] md:table-cell md:w-[14rem] md:py-5 md:pr-10">{row.k}</th>
+              <td class="mt-1 block text-[var(--color-text-on-carbon-muted)] md:table-cell md:py-5 md:pr-10">{row.check}</td>
+              <td class="mt-2 block text-[var(--color-text-on-carbon)] md:table-cell md:w-[36%] md:py-5"><span class="mono-label mr-2 text-[var(--color-saj-green-bright)] md:hidden">{tt("automotive.tests.colResult")}</span>{row.result}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <div class="mt-16 grid grid-cols-1 gap-y-5 md:grid-cols-12 md:gap-x-16">
+        <h2 class="heading-card text-[var(--color-text-on-carbon)] md:col-span-4">{tt("automotive.scope.title")}</h2>
+        <div class="space-y-4 md:col-span-8">
+          {scope.map((p, idx) => (
+            <p class:list={["max-w-[62ch] text-base leading-relaxed", idx === 0 ? "font-bold text-[var(--color-text-on-carbon)]" : "text-[var(--color-text-on-carbon-muted)]"]}>{p}</p>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 
@@ -94,6 +126,8 @@ const receive = getDict<{ k: string; v: string }[]>(lang, "automotive.receive.ro
       </div>
     </div>
   </section>
+
+  <RelatedPosts lang={lang} slugs={["cause-15"]} />
 
   <CtaBanner headline={tt("automotive.cta.headline")} sub={tt("automotive.cta.sub")} />
 </Layout>

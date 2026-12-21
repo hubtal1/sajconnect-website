@@ -3,12 +3,22 @@
  * Fachseite mit Eckdaten, Abschnitten, Beitrag und Quellen (FRMCS, KRITIS).
  * Offen gesetzt wie die Startseite: Haarlinien statt Kacheln, keine Zähler.
  */
+import type { ImageMetadata } from "astro";
+import frmcsPhoto from "../assets/images/frmcs-oberleitung.webp";
+import kritisPhoto from "../assets/images/kritis-mast.webp";
+import esimPhoto from "../assets/images/esim-platine.webp";
+import iotPhoto from "../assets/images/iot-zaehler.webp";
+import ntnPhoto from "../assets/images/ntn-satellit.webp";
+import sixgPhoto from "../assets/images/6g-radioteleskop.webp";
+import platformPhoto from "../assets/images/plattform-netzwerk.webp";
 import Layout from "../layouts/Layout.astro";
 import CtaBanner from "./CtaBanner.astro";
 import PageHero from "./PageHero.astro";
 import HeroCta from "./HeroCta.astro";
+import RelatedPosts from "./RelatedPosts.astro";
+import SourceList from "./SourceList.astro";
 import { getDict, type Locale } from "../i18n/utils";
-import { seoText, serviceJsonLd, serviceName } from "../lib/seo";
+import { seoText, serviceJsonLd } from "../lib/seo";
 
 interface Fact {
   k: string;
@@ -65,14 +75,22 @@ interface Props {
 
 const { lang, ns } = Astro.props;
 // Kopf-Fotos (Unsplash, siehe BILDQUELLEN.md)
-const HERO: Record<Props["ns"], { image: string; position: string }> = {
-  frmcs: { image: "/images/frmcs-oberleitung.webp", position: "center 60%" },
-  kritis: { image: "/images/kritis-mast.webp", position: "center 35%" },
-  esim: { image: "/images/esim-platine.webp", position: "center" },
-  iot: { image: "/images/iot-zaehler.webp", position: "center 45%" },
-  ntn: { image: "/images/ntn-satellit.webp", position: "center 40%" },
-  sixg: { image: "/images/6g-radioteleskop.webp", position: "center 70%" },
-  platform: { image: "/images/plattform-netzwerk.webp", position: "center" },
+const HERO: Record<Props["ns"], { image: ImageMetadata; position: string }> = {
+  frmcs: { image: frmcsPhoto, position: "center 60%" },
+  kritis: { image: kritisPhoto, position: "center 35%" },
+  esim: { image: esimPhoto, position: "center" },
+  iot: { image: iotPhoto, position: "center 45%" },
+  ntn: { image: ntnPhoto, position: "center 40%" },
+  sixg: { image: sixgPhoto, position: "center 70%" },
+  platform: { image: platformPhoto, position: "center" },
+};
+// Beiträge, die zum Thema der Seite passen
+const POSTS: Partial<Record<Props["ns"], string[]>> = {
+  kritis: ["private-5g-vs-wifi-6e", "germany-local-5g-spectrum"],
+  esim: ["cause-15"],
+  iot: ["cause-15", "private-5g-vs-wifi-6e"],
+  sixg: ["germany-local-5g-spectrum", "private-5g-vs-wifi-6e"],
+  platform: ["cause-15"],
 };
 const page = getDict<DeepDive>(lang, ns);
 if (!page) throw new Error(`Fachseite ${ns} fehlt in ${lang}`);
@@ -80,15 +98,14 @@ if (!page) throw new Error(`Fachseite ${ns} fehlt in ${lang}`);
 const pitch = page.pitch;
 const meta = seoText(lang, ns);
 const description = pitch?.lede ?? page.teaser;
-const svcName = serviceName(lang, ns);
-const jsonLd = svcName ? [serviceJsonLd({ locale: lang, path: Astro.url.pathname, name: svcName, description })] : [];
+const jsonLd = [serviceJsonLd({ locale: lang, path: Astro.url.pathname, key: ns, description: meta?.description ?? description })];
 
 const bullet =
   "relative pl-6 before:absolute before:left-0 before:top-[0.8em] before:h-px before:w-3 before:bg-[var(--color-cobalt-light)]";
 ---
 
 <Layout title={pitch?.metaTitle ?? page.metaTitle} seoTitle={meta?.title} description={meta?.description ?? description} jsonLd={jsonLd}>
-  <PageHero label={page.chapter} title={pitch?.title ?? page.title} lede={pitch?.lede ?? page.lede} image={HERO[ns].image} imagePosition={HERO[ns].position}>
+  <PageHero title={pitch?.title ?? page.title} lede={pitch?.lede ?? page.lede} image={HERO[ns].image} imagePosition={HERO[ns].position}>
     {pitch && <HeroCta secondary={{ href: "#hintergrund", label: pitch.factsLink }} />}
   </PageHero>
 
@@ -188,25 +205,14 @@ const bullet =
       <div class="mt-16 grid grid-cols-1 gap-y-6 border-t border-[var(--color-hairline-dark)] pt-10 md:grid-cols-12 md:gap-x-12">
         <h2 class="mono-label text-[var(--color-text-on-carbon-faint)] md:col-span-4">{page.sourcesTitle}</h2>
         <div class="md:col-span-8">
-          <ul class="space-y-2 text-sm">
-            {page.sources.map((s) => (
-              <li>
-                <a
-                  href={s.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-[var(--color-text-on-carbon-muted)] underline decoration-[var(--color-hairline-dark)] decoration-1 underline-offset-4 transition-colors hover:text-[var(--color-cobalt-light)] hover:decoration-[var(--color-cobalt-light)]"
-                >
-                  {s.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <SourceList sources={page.sources} />
           <p class="mt-6 text-sm text-[var(--color-text-on-carbon-faint)]">{page.asOf}</p>
         </div>
       </div>
     </div>
   </section>
+
+  <RelatedPosts lang={lang} slugs={POSTS[ns]} />
 
   <CtaBanner />
 </Layout>

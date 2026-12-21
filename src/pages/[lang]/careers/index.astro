@@ -18,8 +18,8 @@ const allJobs = await getCollection("jobs", ({ data }) => !data.draft && data.lo
 allJobs.sort((a, b) => +b.data.publishedAt - +a.data.publishedAt);
 ---
 
-<Layout title={tt("careers.title")} seoTitle={meta?.title} description={meta?.description ?? tt("careers.lead")}>
-  <PageHero label={tt("nav.careers")} title={tt("careers.title")} lede={tt("careers.lead")} />
+<Layout noindex={allJobs.length === 0} title={tt("careers.title")} seoTitle={meta?.title} description={meta?.description ?? tt("careers.lead")}>
+  <PageHero title={tt("careers.title")} lede={tt("careers.lead")} />
 
   <section class="surface-carbon">
     <div class="container-prose pb-24 pt-14 md:pb-32 md:pt-20">

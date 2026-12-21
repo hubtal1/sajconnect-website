@@ -32,6 +32,8 @@ export const COMPANY = {
   /** Wirtschafts-Identifikationsnummer nach § 139c AO */
   economicId: "DE461462155",
   managingDirector: "Julian von Wild",
+  /** Profile der Firma auf anderen Seiten (schema.org sameAs): nur geprüfte, mit gleicher Anschrift und Website */
+  profiles: ["https://www.linkedin.com/company/sajconnect", "https://www.northdata.de/SAJ+Connect+GmbH"],
   usEntity: {
     legalName: "SAJ Connect US, Inc.",
     street: "100 N Howard St STE R",

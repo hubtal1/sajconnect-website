@@ -2,11 +2,13 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import CookieBanner from "../components/CookieBanner.tsx";
+import CookieBanner from "../components/CookieBanner.astro";
 import RevealScript from "../components/RevealScript.astro";
 import { ClientRouter } from "astro:transitions";
-import { getLocaleFromUrl, t, type Locale } from "../i18n/utils";
-import { buildSeo, siteGraphJsonLd } from "../lib/seo";
+import cantarellRegular from "@fontsource/cantarell/files/cantarell-latin-400-normal.woff2?url";
+import cantarellBold from "@fontsource/cantarell/files/cantarell-latin-700-normal.woff2?url";
+import { getLocaleFromUrl, LOCALES, localizedPath, switchLocale, t, type Locale } from "../i18n/utils";
+import { buildSeo, IN_LANGUAGE, SITE, siteGraphJsonLd } from "../lib/seo";
 
 interface Props {
   title?: string;
@@ -19,6 +21,13 @@ interface Props {
   noindex?: boolean;
   /** Zusätzliche JSON-LD-Blöcke der Seite (Service, BlogPosting) */
   jsonLd?: Record<string, unknown>[];
+  /** "article" für Beiträge */
+  type?: "website" | "article";
+  /**
+   * Nur für Seiten, die es nicht in jeder Sprache gibt: vorhandene Sprachen und die
+   * Übersicht, auf die das Sprachmenü bei den übrigen zeigt (z. B. "/blog").
+   */
+  translations?: { locales: Locale[]; fallback: string };
 }
 
 const locale: Locale = getLocaleFromUrl(Astro.url);
@@ -36,10 +45,22 @@ const seo = buildSeo({
   description,
   locale,
   path: pagePath,
+  type: Astro.props.type,
 });
 
-const siteGraph = siteGraphJsonLd();
+const siteGraph = siteGraphJsonLd(locale);
 const pageLd = Astro.props.jsonLd ?? [];
+
+// Sprachfassungen: hreflang nur zwischen Seiten mit demselben Inhalt, das Sprachmenü immer vollständig.
+const available = Astro.props.translations?.locales ?? LOCALES;
+const languageHrefs = Object.fromEntries(
+  LOCALES.map((loc) => [
+    loc,
+    available.includes(loc) ? switchLocale(Astro.url, loc) : localizedPath(loc, Astro.props.translations!.fallback),
+  ]),
+) as Record<Locale, string>;
+const HREFLANG: Record<Locale, string> = { de: "de", en: "en", "pt-br": IN_LANGUAGE["pt-br"] };
+const alternates = available.length > 1 ? LOCALES.filter((loc) => available.includes(loc)) : [];
 ---
 
 <!doctype html>
@@ -67,11 +88,11 @@ const pageLd = Astro.props.jsonLd ?? [];
     <meta name="twitter:description" content={seo.description} />
     <meta name="twitter:image" content={seo.ogImage} />
 
-    <link rel="alternate" hreflang="de" href={`https://www.sajconnect.com/de${pagePath.replace(/^\/(de|en|pt-br)/, "") || ""}`} />
-    <link rel="alternate" hreflang="en" href={`https://www.sajconnect.com/en${pagePath.replace(/^\/(de|en|pt-br)/, "") || ""}`} />
-    <link rel="alternate" hreflang="pt-BR" href={`https://www.sajconnect.com/pt-br${pagePath.replace(/^\/(de|en|pt-br)/, "") || ""}`} />
-    <link rel="alternate" hreflang="x-default" href={`https://www.sajconnect.com/de${pagePath.replace(/^\/(de|en|pt-br)/, "") || ""}`} />
+    {alternates.map((loc) => <link rel="alternate" hreflang={HREFLANG[loc]} href={`${SITE}${languageHrefs[loc]}`} />)}
+    {alternates.includes("de") && <link rel="alternate" hreflang="x-default" href={`${SITE}${languageHrefs.de}`} />}
 
+    <link rel="preload" as="font" type="font/woff2" href={cantarellRegular} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={cantarellBold} crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -106,12 +127,12 @@ const pageLd = Astro.props.jsonLd ?? [];
     <ClientRouter />
   </head>
   <body class="min-h-screen bg-[var(--color-carbon)] text-[var(--color-text-on-carbon)]">
-    {!Astro.props.hideHeader && <Header />}
+    {!Astro.props.hideHeader && <Header languageHrefs={languageHrefs} />}
     <main>
       <slot />
     </main>
     <Footer />
-    <CookieBanner client:idle locale={locale} />
+    <CookieBanner />
     <RevealScript />
   </body>
 </html>

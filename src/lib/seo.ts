@@ -1,7 +1,7 @@
-import { getDict, type Locale } from "../i18n/utils";
+import { getDict, localizedPath, t, type Locale } from "../i18n/utils";
 import { COMPANY } from "../config/company";
 
-const SITE = "https://www.sajconnect.com";
+export const SITE = "https://www.sajconnect.com";
 
 const OG_LOCALE: Record<Locale, string> = {
   de: "de_DE",
@@ -38,17 +38,9 @@ export interface SeoText {
   description?: string;
 }
 
-/**
- * Title und Description aus dem SEO-Audit (Namensraum "seo" der Sprachdatei).
- * In pt-br bewusst nicht gepflegt: dort greifen die bisherigen Texte.
- */
+/** Title (max. 60 Zeichen) und Description (max. 160 Zeichen) aus dem Namensraum "seo" der Sprachdatei. */
 export function seoText(locale: Locale, key: string): SeoText | undefined {
   return getDict<SeoText | undefined>(locale, `seo.${key}`);
-}
-
-/** Name des Service-Knotens einer Schwerpunktseite, falls für die Sprache gepflegt. */
-export function serviceName(locale: Locale, key: string): string | undefined {
-  return getDict<string | undefined>(locale, `seo.service.${key}.name`);
 }
 
 const ORG_ID = `${SITE}/#organization`;
@@ -60,12 +52,16 @@ export const IN_LANGUAGE: Record<Locale, string> = {
   "pt-br": "pt-BR",
 };
 
+const AREA_SERVED = [
+  { "@type": "Country", name: "Germany" },
+  { "@type": "Country", name: "United States" },
+];
+
 /**
- * Organization + WebSite als ein Graph auf jeder Seite (Fix-Kit 01 aus dem
- * SEO-Audit vom 10.12.2026). Nur verifizierte Angaben: keine Registerdaten,
- * kein sameAs, kein Telefon, keine Personen.
+ * Organization + WebSite als ein Graph auf jeder Seite. Nur geprüfte Angaben:
+ * Registerdaten wie im Impressum, Profile mit derselben Website und Anschrift.
  */
-export function siteGraphJsonLd() {
+export function siteGraphJsonLd(locale: Locale) {
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -77,7 +73,16 @@ export function siteGraphJsonLd() {
         url: `${SITE}/`,
         logo: {
           "@type": "ImageObject",
-          url: `${SITE}/logo.svg`,
+          url: `${SITE}/logo.png`,
+          width: 1128,
+          height: 406,
+        },
+        description: t(locale)("seo.organization.description"),
+        knowsAbout: ["Private 5G", "FRMCS", "V2X", "eSIM", "IoT", "Non-Terrestrial Networks", "NIS2", "KRITIS"],
+        identifier: {
+          "@type": "PropertyValue",
+          propertyID: "Handelsregister",
+          value: `${COMPANY.register.number}, ${COMPANY.register.court.de}`,
         },
         address: {
           "@type": "PostalAddress",
@@ -86,16 +91,14 @@ export function siteGraphJsonLd() {
           addressLocality: COMPANY.address.city,
           addressCountry: COMPANY.address.countryCode,
         },
-        areaServed: [
-          { "@type": "Country", name: "Germany" },
-          { "@type": "Country", name: "United States" },
-        ],
+        areaServed: AREA_SERVED,
         contactPoint: {
           "@type": "ContactPoint",
-          url: `${SITE}/en/contact/`,
-          contactType: "customer support",
+          url: `${SITE}${localizedPath(locale, "/contact")}`,
+          contactType: "sales",
           availableLanguage: ["de", "en", "pt-BR"],
         },
+        sameAs: COMPANY.profiles,
       },
       {
         "@type": "WebSite",
@@ -103,46 +106,74 @@ export function siteGraphJsonLd() {
         name: "SAJ Connect",
         url: `${SITE}/`,
         publisher: { "@id": ORG_ID },
-        inLanguage: ["de-DE", "en-US", "pt-BR"],
+        inLanguage: Object.values(IN_LANGUAGE),
       },
     ],
   };
 }
 
-/** Service-Knoten für eine Schwerpunktseite (Fix-Kit 02). */
-export function serviceJsonLd(opts: { locale: Locale; path: string; name: string; description: string }) {
+/** Service-Knoten einer Leistungsseite; der Name kommt aus "seo.service" der Sprachdatei. */
+export function serviceJsonLd(opts: { locale: Locale; path: string; key: string; description: string }) {
   const url = `${SITE}${opts.path}`;
+  const name = getDict<string | undefined>(opts.locale, `seo.service.${opts.key}`);
+  if (!name) throw new Error(`seo.service.${opts.key} fehlt in ${opts.locale}`);
   return {
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": `${url}#service`,
-    name: opts.name,
+    name,
     description: opts.description,
     url,
     inLanguage: IN_LANGUAGE[opts.locale],
     provider: { "@id": ORG_ID },
-    areaServed: [
-      { "@type": "Country", name: "Germany" },
-      { "@type": "Country", name: "United States" },
-    ],
+    areaServed: AREA_SERVED,
   };
 }
 
-/**
- * BlogPosting je Beitrag (Fix-Kit 03). Autor und Datumsangaben fehlen bewusst,
- * bis sie bestätigt sind.
- */
-export function blogPostingJsonLd(opts: { locale: Locale; path: string; headline: string }) {
+const isoDate = (date: Date) => date.toISOString().slice(0, 10);
+
+/** BlogPosting je Beitrag. Autor und Datumsangaben stehen genauso sichtbar auf der Seite. */
+export function blogPostingJsonLd(opts: {
+  locale: Locale;
+  path: string;
+  headline: string;
+  description: string;
+  author: string;
+  publishedAt: Date;
+  modifiedAt: Date;
+  sources: { label: string; url: string }[];
+}) {
   const url = `${SITE}${opts.path}`;
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "@id": `${url}#article`,
     headline: opts.headline,
+    description: opts.description,
     mainEntityOfPage: url,
     url,
     inLanguage: IN_LANGUAGE[opts.locale],
     image: `${SITE}/og-default.png`,
+    datePublished: isoDate(opts.publishedAt),
+    dateModified: isoDate(opts.modifiedAt),
+    author: { "@type": "Person", name: opts.author },
     publisher: { "@id": ORG_ID },
+    ...(opts.sources.length > 0 && {
+      citation: opts.sources.map((s) => ({ "@type": "CreativeWork", name: s.label, url: s.url })),
+    }),
+  };
+}
+
+/** BreadcrumbList zu den sichtbaren Brotkrumen; der letzte Eintrag ist die Seite selbst. */
+export function breadcrumbJsonLd(items: { label: string; href: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.label,
+      item: `${SITE}${item.href}`,
+    })),
   };
 }

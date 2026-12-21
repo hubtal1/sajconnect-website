@@ -2,9 +2,12 @@
 import { getCollection } from "astro:content";
 import PageHero from "../../../components/PageHero.astro";
 import CtaBanner from "../../../components/CtaBanner.astro";
+import RelatedPosts from "../../../components/RelatedPosts.astro";
+import SourceList from "../../../components/SourceList.astro";
 import Layout from "../../../layouts/Layout.astro";
-import { LOCALES, t, localizedPath, contentSlug, type Locale } from "../../../i18n/utils";
-import { blogPostingJsonLd } from "../../../lib/seo";
+import { t, contentSlug, type Locale } from "../../../i18n/utils";
+import { parseSource, postLocales, publishedPosts } from "../../../lib/posts";
+import { blogPostingJsonLd, IN_LANGUAGE } from "../../../lib/seo";
 
 export async function getStaticPaths() {
   const all = await getCollection("blog", ({ data }) => !data.draft);
@@ -16,54 +19,84 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { lang } = Astro.params as { lang: Locale };
+const { lang, slug } = Astro.params as { lang: Locale; slug: string };
 const tt = t(lang);
-// pt-br bleibt bis zur Entscheidung über die Sprachversion unverändert (SEO-Audit Punkt 12).
-const jsonLd =
-  lang === "pt-br" ? [] : [blogPostingJsonLd({ locale: lang, path: Astro.url.pathname, headline: entry.data.title })];
+const { title, description, author, publishedAt, reviewedAt, tags, cta } = entry.data;
+const metaDescription = entry.data.seoDescription ?? description;
+const sources = entry.data.sources.map(parseSource);
+const others = (await publishedPosts(lang)).map((post) => contentSlug(post.id)).filter((other) => other !== slug);
+
+const jsonLd = [
+  blogPostingJsonLd({
+    locale: lang,
+    path: Astro.url.pathname,
+    headline: title,
+    description: metaDescription,
+    author,
+    publishedAt,
+    modifiedAt: reviewedAt ?? publishedAt,
+    sources,
+  }),
+];
 const { Content } = await entry.render();
 
-const dateLocale = lang === "de" ? "de-DE" : lang === "pt-br" ? "pt-BR" : "en-US";
-const publishedFormatted = new Date(entry.data.publishedAt).toLocaleDateString(dateLocale, {
-  year: "numeric",
-  month: "long",
-  day: "numeric",
-});
+const formatDate = (date: Date) =>
+  date.toLocaleDateString(IN_LANGUAGE[lang], { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+const facts = [
+  { label: tt("blog.published"), value: formatDate(publishedAt), date: publishedAt },
+  ...(reviewedAt ? [{ label: tt("blog.reviewed"), value: formatDate(reviewedAt), date: reviewedAt }] : []),
+  { label: tt("blog.author"), value: author, date: undefined },
+];
 ---
 
-<Layout title={entry.data.title} seoTitle={entry.data.seoTitle} description={entry.data.seoDescription ?? entry.data.description} jsonLd={jsonLd}>
-  <PageHero back={{ href: localizedPath(lang, "/blog"), label: tt("blog.back") }} label={tt("ui.article")} title={entry.data.title} lede={entry.data.description} />
+<Layout
+  title={title}
+  seoTitle={entry.data.seoTitle}
+  description={metaDescription}
+  type="article"
+  jsonLd={jsonLd}
+  translations={{ locales: await postLocales(slug), fallback: "/blog" }}
+>
+  <PageHero crumb={title} label={tt("ui.article")} title={title} lede={description} />
 
   <section class="surface-carbon">
     <div class="container-prose">
-      <div class="grid grid-cols-12 gap-6 border-b border-[var(--color-hairline-dark)] py-6 mono-spec text-[var(--color-text-on-carbon-muted)]">
-        <div class="col-span-6 md:col-span-3">
-          <p class="mono-label-sm text-[var(--color-text-on-carbon-faint)]">{tt("blog.published")}</p>
-          <p class="mt-2">{publishedFormatted}</p>
-        </div>
-        <div class="col-span-6 md:col-span-3">
-          <p class="mono-label-sm text-[var(--color-text-on-carbon-faint)]">{tt("blog.by")}</p>
-          <p class="mt-2">{entry.data.author}</p>
-        </div>
-        {entry.data.tags.length > 0 && (
-          <div class="col-span-12 md:col-span-6">
-            <p class="mono-label-sm text-[var(--color-text-on-carbon-faint)]">{tt("blog.tags")}</p>
-            <div class="mt-2 flex flex-wrap gap-3">
-              {entry.data.tags.map((tag) => (
-                <span class="mono-spec text-[var(--color-text-on-carbon-muted)]"># {tag}</span>
-              ))}
-            </div>
+      <dl class="flex flex-wrap gap-x-12 gap-y-5 border-b border-[var(--color-hairline-dark)] py-6 mono-spec text-[var(--color-text-on-carbon-muted)]">
+        {facts.map((fact) => (
+          <div>
+            <dt class="mono-label-sm text-[var(--color-text-on-carbon-faint)]">{fact.label}</dt>
+            <dd class="mt-2">{fact.date ? <time datetime={fact.date.toISOString().slice(0, 10)}>{fact.value}</time> : fact.value}</dd>
+          </div>
+        ))}
+        {tags.length > 0 && (
+          <div>
+            <dt class="mono-label-sm text-[var(--color-text-on-carbon-faint)]">{tt("blog.tags")}</dt>
+            <dd class="mt-2 flex flex-wrap gap-3">
+              {tags.map((tag) => <span># {tag}</span>)}
+            </dd>
           </div>
         )}
-      </div>
+      </dl>
     </div>
   </section>
 
   <section class="surface-carbon">
-    <article class="container-prose pb-24 pt-12 editorial-prose">
+    <article class="container-prose pb-16 pt-12 editorial-prose">
       <Content />
     </article>
+    {sources.length > 0 && (
+      <div class="container-prose pb-20">
+        <div class="max-w-[68ch] border-t border-[var(--color-hairline-dark)] pt-8">
+          <h2 class="heading-card text-[var(--color-text-on-carbon)]">{tt("ui.sources")}</h2>
+          <div class="mt-4">
+            <SourceList sources={sources} />
+          </div>
+        </div>
+      </div>
+    )}
   </section>
 
-  <CtaBanner headline={entry.data.cta} />
+  <RelatedPosts lang={lang} slugs={others} />
+
+  <CtaBanner headline={cta} />
 </Layout>

@@ -743,6 +743,52 @@
     border-top: 1px solid var(--color-hairline-dark);
     margin: 2.5rem 0;
   }
+  /* Grafiken in Beiträgen (src/figures): Haarlinien statt Kacheln, Text bleibt Text */
+  .fig { margin: 2.5rem 0; max-width: 56rem; border-block: 1px solid var(--color-hairline-dark); padding: 1.5rem 0; }
+  .fig-title { color: var(--color-text-on-carbon); font-weight: 700; line-height: 1.35; }
+  .fig .fig-note { margin: 1.25rem 0 0; font-size: 0.875rem; line-height: 1.55; color: var(--color-text-on-carbon-faint); }
+  .fig ul, .fig ol { list-style: none; margin: 0; padding: 0; max-width: none; }
+  .fig :is(ul, ol) li { margin: 0; padding: 0; }
+  .fig ul li::before { content: none; }
+
+  .fig .fig-legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 0.75rem; font-size: 0.875rem; }
+  .fig-key { display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.5rem; border-radius: 2px; }
+  .fig-bar-a { background-color: var(--color-saj-green-bright); }
+  .fig-bar-b { background-color: var(--color-cobalt-light); }
+  .fig .fig-bars { display: grid; gap: 1.1rem; margin-top: 1.25rem; }
+  .fig .fig-bar-label { margin: 0 0 0.35rem; max-width: none; font-size: 0.9375rem; line-height: 1.4; }
+  .fig-bar-row { display: flex; align-items: center; gap: 0.75rem; }
+  .fig-bar { display: flex; gap: 2px; height: 1.25rem; }
+  .fig-bar span { min-width: 3px; }
+  .fig-bar span:last-child { border-radius: 0 4px 4px 0; }
+  .fig-bar-row strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .fig .fig-tiers li, .fig .fig-steps li { display: grid; gap: 0.15rem 1.5rem; padding: 0.9rem 0; line-height: 1.5; }
+  .fig .fig-tiers li + li, .fig .fig-steps li + li { border-top: 1px solid var(--color-hairline-dark); }
+  .fig .fig-tiers, .fig .fig-steps { margin-top: 0.75rem; }
+  .fig .fig-tiers li { border-left: 4px solid var(--color-saj-green-bright); padding-left: 1rem; }
+  .fig .fig-tiers li:nth-child(2) { border-left-color: var(--color-cobalt-light); margin-left: 1rem; }
+  .fig .fig-tiers li:nth-child(3) { border-left-color: var(--color-text-on-carbon-faint); margin-left: 2rem; }
+  .fig .fig-steps { counter-reset: fig-step; }
+  .fig .fig-steps li { counter-increment: fig-step; position: relative; padding-left: 2.5rem; }
+  .fig-steps li::before { content: counter(fig-step); position: absolute; left: 0; top: 0.9rem; font-family: var(--font-mono); color: var(--color-cobalt-light); }
+  @media (min-width: 640px) {
+    .fig .fig-tiers li { grid-template-columns: 15rem 1fr 1fr; }
+    .fig .fig-steps li { grid-template-columns: 14rem 1fr; }
+  }
+
+  .fig-columns { display: grid; gap: 1.5rem 2rem; margin-top: 1.25rem; }
+  @media (min-width: 640px) {
+    .fig-columns { grid-auto-flow: column; grid-auto-columns: 1fr; }
+  }
+  .fig .fig-columns p { margin: 0; max-width: none; }
+  .fig .fig-columns .fig-columns-head { border-top: 3px solid var(--color-cobalt-light); padding-top: 0.6rem; font-weight: 700; color: var(--color-text-on-carbon); }
+  .fig-columns > div:nth-child(2) .fig-columns-head { border-top-color: var(--color-saj-green-bright); }
+  .fig-columns > div:nth-child(3) .fig-columns-head { border-top-color: var(--color-text-on-carbon-faint); }
+  .fig .fig-columns ul { margin-top: 0.5rem; }
+  .fig .fig-columns li { padding: 0.4rem 0; font-size: 0.9375rem; line-height: 1.5; }
+  .fig .fig-columns .fig-columns-result { margin-top: 0.5rem; font-weight: 700; color: var(--color-text-on-carbon); }
+
   .editorial-prose .callout {
     border: 1px solid var(--color-hairline-dark);
     background-color: var(--color-carbon-soft);
