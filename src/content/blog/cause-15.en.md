@@ -4,9 +4,11 @@ locale: "en"
 description: "Why a 5G module failed operator acceptance, and what one trace revealed."
 seoTitle: "Cause 15: Why a 5G Module Failed Operator Acceptance"
 seoDescription: "An operator refused to approve a 5G module and Cause 15 showed in the trace. What one air-interface trace revealed, in about forty minutes."
-author: "SAJ Connect Team"
+author: "Sebastian Schweiger"
 publishedAt: 2026-08-28
+reviewedAt: 2026-12-21
 tags: ["testing", "devices", "certification", "automotive"]
+sources: ["3GPP TS 24.501: 5G NAS protocol, cause #15 (ETSI, PDF) | https://www.etsi.org/deliver/etsi_ts/124500_124599/124501/18.14.00_60/ts_124501v181400p.pdf", "3GPP TS 24.301: LTE NAS protocol, cause #15 (ETSI, PDF) | https://www.etsi.org/deliver/etsi_ts/124300_124399/124301/18.09.00_60/ts_124301v180900p.pdf"]
 cta: "Have a device that a network won't accept?"
 draft: false
 ---
@@ -30,6 +32,8 @@ We stood around for a while getting nowhere, and eventually one of us suggested 
 It attached on the first attempt. No errors, no delay.
 
 The lab was running its own femtocell, connected to the live core, configured to accept only test devices. Somebody had built that years earlier and the configuration had an error in it, so every ordinary UE that walked in got rejected. Nobody had noticed, because in a lab full of test devices, nothing ordinary ever walked in. The device we had come to defend had been behaving correctly the entire time.
+
+[[grafik:cause-15]]
 
 The whole thing took about forty minutes once we had a trace in front of us.
 

@@ -425,7 +425,15 @@
         }
       ]
     },
-    "focusValue": "Automotive · Industrie · Bahn"
+    "focusValue": "Automotive · Industrie · Bahn",
+    "people": {
+      "title": "Wer hinter SAJ Connect steht",
+      "managingDirector": "Geschäftsführer der SAJ Connect GmbH"
+    }
+  },
+  "people": {
+    "linkedin": "Profil auf LinkedIn",
+    "sebastianSchweiger": "Arbeitet bei SAJ Connect an Connectivity-Projekten. Der Einstieg war eine kaufmännische Ausbildung bei Alcatel-Lucent in Nürnberg, später kam die Verantwortung für Connectivity in Südamerika dazu."
   },
   "careers": {
     "title": "Karriere bei SAJ Connect",
@@ -447,7 +455,10 @@
     "published": "Veröffentlicht",
     "tags": "Tags",
     "noPostsLabel": "Noch keine Artikel",
-    "ctaButton": "Projektcheck anfragen"
+    "ctaButton": "Projektcheck anfragen",
+    "related": "Passende Beiträge",
+    "reviewed": "Zuletzt geprüft",
+    "author": "Autor"
   },
   "contact": {
     "title": "Erzählen Sie uns, wo Ihr Projekt hängt.",
@@ -1191,7 +1202,7 @@
     "sources": [
       {
         "label": "3GPP: Non-Terrestrial Networks, Überblick (englisch)",
-        "url": "https://www.3gpp.org/technologies/ntn-overview"
+        "url": "https://www.3gpp.org/technologies/deep-dive/ntn-overview"
       },
       {
         "label": "3GPP: Release 19 (englisch)",
@@ -1668,11 +1679,61 @@
     "cta": {
       "headline": "Ein Netz nimmt Ihr Gerät nicht an?",
       "sub": "Erzählen Sie uns, was der Trace zeigt, oder dass es noch keinen gibt. Ob und wie wir helfen können, wissen wir meist nach dem ersten Gespräch."
+    },
+    "tests": {
+      "title": "Was wir prüfen und was Sie danach wissen",
+      "colTest": "Testart",
+      "colCheck": "Was wir prüfen",
+      "colResult": "Ergebnis",
+      "rows": [
+        {
+          "k": "Netzanmeldung",
+          "check": "Attach, Registrierung und Wiederanmeldung in verschiedenen Netzen und Umgebungen",
+          "result": "Trace je Testfall, bei jeder Ablehnung mit Ursache"
+        },
+        {
+          "k": "Mobilität",
+          "check": "Zellwechsel, Funklöcher und Wechsel zwischen 4G und 5G während der Fahrt",
+          "result": "Messprotokoll mit Ort, Zeit und Grund jedes Abbruchs"
+        },
+        {
+          "k": "Interoperabilität",
+          "check": "Dasselbe Gerät in Netzen mehrerer Betreiber und Hersteller",
+          "result": "Vergleich der Abweichungen und wer handeln muss"
+        },
+        {
+          "k": "eSIM",
+          "check": "Download, Wechsel und Löschen von Profilen, Verhalten bei Abbruch",
+          "result": "Bestanden oder nicht, je Profil und Betreiber"
+        },
+        {
+          "k": "OTA-Update",
+          "check": "Abbruch, Fortsetzung und Rollback bei schlechtem Empfang",
+          "result": "Fehlerbilder und Empfehlung für die Freigabe der Kampagne"
+        },
+        {
+          "k": "Kette bis zum Backend",
+          "check": "Fahrzeug, Telematikeinheit, Netz und Backend zusammen",
+          "result": "Zuordnung des Fehlers zu einem Teil der Kette"
+        },
+        {
+          "k": "HIL und SIL",
+          "check": "Wiederholbare Abläufe ohne Fahrzeug",
+          "result": "Reproduzierbarer Fehler statt Einzelbeobachtung"
+        }
+      ]
+    },
+    "scope": {
+      "title": "Wir sind kein Prüflabor.",
+      "paras": [
+        "Ein Prüflabor sagt Ihnen, ob ein Gerät besteht. Wir finden heraus, warum es nicht besteht.",
+        "Wir stellen keine Zertifikate und keine Typgenehmigungen aus. Das bleibt bei akkreditierten Laboren, Zertifizierungsstellen und Netzbetreibern. Unsere Arbeit liegt davor und dazwischen: Wir analysieren Ausfälle, belegen die Ursache mit Traces und bereiten die nächste Prüfung vor."
+      ]
     }
   },
   "private5g": {
     "title": "Private 5G, das in der Produktion läuft und nicht nur im Pilotprojekt.",
-    "lede": "Planung, Aufbau, Integration und Testing privater 5G-Netze für Werke, Häfen und Logistikstandorte, in Deutschland (lokale Frequenzen bei 3,7–3,8 GHz) und den USA (CBRS).",
+    "lede": "Ein 5G-Campusnetz (Private 5G) ist ein eigenes Mobilfunknetz, das ein Unternehmen auf seinem Gelände nutzt. In Deutschland beantragen Sie dafür lokale Frequenzen im Band 3,7–3,8 GHz bei der Bundesnetzagentur, in den USA nutzen Sie CBRS nach FCC Part 96. SAJ Connect plant, integriert und testet solche Netze herstellerneutral.",
     "metaTitle": "Private 5G für die Industrie in Deutschland & den USA",
     "metaDescription": "Private 5G, das in der Produktion läuft: Frequenzen (3,7 GHz / CBRS), RF-Planung, Geräteintegration und Abnahmetests. Vendor-agnostic.",
     "stall": {
@@ -1727,7 +1788,64 @@
           "links": []
         }
       ]
-    }
+    },
+    "models": {
+      "title": "Wer betreibt das Campusnetz?",
+      "items": [
+        {
+          "title": "Sie betreiben es selbst.",
+          "text": "Eigene Frequenz, eigenes Core Network, eigene SIM-Karten. Daten und Regeln bleiben im Haus. Dafür brauchen Sie Leute, die Updates, Störungen und neue Geräte im Alltag beherrschen."
+        },
+        {
+          "title": "Ein Dienstleister betreibt es für Sie.",
+          "text": "Die Frequenz läuft in der Regel auf Ihr Unternehmen, Überwachung und Wartung übernimmt ein Partner. Das passt, wenn der Standort rund um die Uhr läuft und intern niemand für Funk zuständig ist. Regeln Sie im Vertrag, wer nachts reagiert und wem die Konfiguration gehört."
+        },
+        {
+          "title": "Ein Mobilfunkanbieter stellt es bereit.",
+          "text": "Der Anbieter nutzt seine eigenen Frequenzen und baut auf Ihrem Gelände ein getrenntes Netz auf oder reserviert Kapazität im öffentlichen Netz. Sie müssen keine Frequenz beantragen, hängen bei Änderungen und Laufzeit aber vom Anbieter ab."
+        }
+      ],
+      "closing": "Welches Modell passt, entscheidet selten die Technik. Es entscheidet, wer das Netz in drei Jahren am Laufen hält."
+    },
+    "cost": {
+      "title": "Was kostet ein Campusnetz?",
+      "paras": [
+        "In Deutschland ist die Frequenz meist der kleinste Posten. Die einmalige Gebühr hängt von Bandbreite, Laufzeit und Fläche ab. Die Grafik zeigt drei durchgerechnete Beispiele.",
+        "In den USA zahlen die meisten privaten Netze keine Frequenzgebühr. Stattdessen fällt laufend ein Abonnement für das Spectrum Access System an, das die Kanäle zuteilt.",
+        "Der größere Teil des Budgets steckt in Messung und Funkplanung, Core Network und Funktechnik, Geräten mit 5G-Modul, der Anbindung an IT und OT und im Betrieb. Dafür gibt es keinen seriösen Pauschalpreis: Wie viele Funkzellen eine Halle braucht, zeigt erst eine Messung vor Ort."
+      ]
+    },
+    "faq": {
+      "title": "Häufige Fragen",
+      "items": [
+        {
+          "q": "Wie lange dauert es bis zur eigenen Frequenz?",
+          "a": "In Deutschland muss die Bundesnetzagentur über einen vollständigen Antrag innerhalb von sechs Wochen entscheiden. Funkplanung, Nachweise und Absprachen mit Nachbarnetzen kommen davor. In den USA brauchen die meisten Netze keine eigene Lizenz: Die Basisstation meldet sich beim Spectrum Access System an und kann danach senden."
+        },
+        {
+          "q": "Wer darf lokale 5G-Frequenzen beantragen?",
+          "a": "Wer ein Recht am Grundstück hat, also Eigentümer, Mieter und Pächter, oder wer von ihnen beauftragt ist. Mehrere Eigentümer eines Gewerbegebiets können gemeinsam beantragen."
+        },
+        {
+          "q": "Reicht nicht auch WLAN?",
+          "a": "Oft ja. Für Büros, feste Arbeitsplätze und langsam bewegte Geräte ist Wi-Fi 6E meist die günstigere Wahl. Ein Campusnetz lohnt sich, wenn Fahrzeuge oder Roboter ständig die Funkzelle wechseln, wenn einzelne Anwendungen Vorrang brauchen oder wenn große Hallen, Häfen oder Logistikflächen versorgt werden müssen."
+        },
+        {
+          "q": "Welche Geräte funktionieren im Campusnetz?",
+          "a": "Geräte, die das passende Band (n78 in Deutschland, n48 in den USA) und den Standalone-Betrieb unterstützen. Das Datenblatt reicht als Nachweis nicht immer. Testen Sie genau das Modell und den Softwarestand, den Sie einsetzen wollen, bevor Sie in Stückzahlen bestellen."
+        },
+        {
+          "q": "Fällt ein Campusnetz unter NIS2 oder KRITIS?",
+          "a": "Ein rein internes Campusnetz ist in der Regel kein öffentliches Telekommunikationsnetz. Fällt Ihr Unternehmen aber unter NIS2 oder ist es Betreiber einer kritischen Anlage, gehört das Netz in Ihr Risikomanagement."
+        }
+      ]
+    },
+    "sources": [
+      "Bundesnetzagentur: Lokale Netze, Übersicht und Antragsunterlagen | https://www.bundesnetzagentur.de/lokalesbreitband",
+      "Besondere Gebührenverordnung Frequenzzuteilungen (BGebV-FreqZut), Anlage B.0.10 | https://www.gesetze-im-internet.de/bnetzafreqzutbgebv/anlage.html",
+      "§ 91 Telekommunikationsgesetz: Zuteilung und Sechs-Wochen-Frist | https://www.gesetze-im-internet.de/tkg_2021/__91.html",
+      "47 CFR Part 96: Citizens Broadband Radio Service (eCFR) | https://www.ecfr.gov/current/title-47/part-96"
+    ]
   },
   "capabilities": {
     "title": "Die Kompetenzen hinter jedem Projekt",
@@ -1744,7 +1862,7 @@
   },
   "atlantic": {
     "title": "Ein Team für beide Seiten des Atlantiks.",
-    "lede": "Viele Unternehmen betreiben Standorte in Deutschland und in den USA. Das Werk sieht gleich aus. Die Regeln nicht.",
+    "lede": "Viele Unternehmen betreiben Standorte in Deutschland und in den USA. Das Werk sieht gleich aus, die Regeln für das 5G-Netz nicht: In Deutschland beantragen Sie eigene Frequenzen bei der Bundesnetzagentur. In den USA teilen Sie sich das CBRS-Band mit anderen, und ein Spectrum Access System vergibt die Kanäle.",
     "metaTitle": "Private 5G in Deutschland und den USA",
     "metaDescription": "Lokale 3,7-GHz-Frequenzen oder CBRS, CE oder FCC, Betriebsrat und mehr: ein Team, das Ihren Blueprint über den Atlantik bringt.",
     "tableTitle": "Was sich ändert, wenn Ihr Blueprint den Atlantik überquert",
@@ -1754,23 +1872,48 @@
     "rows": [
       {
         "k": "Frequenzen",
-        "de": "Lokale Frequenzen bei 3,7–3,8 GHz, beantragt bei der Bundesnetzagentur (ohne Auktion)",
-        "us": "CBRS (3,55–3,7 GHz), Zugang über ein Spectrum Access System; allgemeiner Zugang oder Priority Access Licences (PAL)"
+        "de": "Lokale Frequenzen bei 3,7–3,8 GHz, auf Antrag bei der Bundesnetzagentur und ohne Auktion. Die Zuteilung gilt für Ihr Grundstück, bis zu zehn Jahre und längstens bis Ende 2040.",
+        "us": "CBRS bei 3,55–3,7 GHz. Die meisten Unternehmensnetze nutzen den allgemeinen Zugang (GAA) ohne eigene Lizenz. Priority Access Licences (PAL) gelten je County und wurden 2020 versteigert."
+      },
+      {
+        "k": "Schutz vor Störungen",
+        "de": "In Ihrem Gebiet nutzt niemand sonst Ihre Frequenz. An der Grundstücksgrenze halten Sie Grenzwerte ein und stimmen sich mit Nachbarnetzen ab.",
+        "us": "Beim allgemeinen Zugang gibt es keinen Schutz. Radar, Satelliten-Bodenstationen und PAL-Inhaber haben Vorrang, und das System kann Kanäle jederzeit neu verteilen."
+      },
+      {
+        "k": "Kosten der Frequenz",
+        "de": "Einmalige Gebühr nach Bandbreite, Laufzeit und Fläche. Beispiel: 100 MHz für zehn Jahre auf 0,5 km² Siedlungsfläche kosten 16.000 €.",
+        "us": "Keine Frequenzgebühr beim allgemeinen Zugang, dafür ein laufendes Abonnement beim Betreiber des Spectrum Access System."
+      },
+      {
+        "k": "Zeit bis zum Start",
+        "de": "Entscheidung innerhalb von sechs Wochen, sobald der Antrag vollständig ist.",
+        "us": "Kein Antrag für das Netz. Senden darf die Basisstation, sobald sie installiert und im Spectrum Access System angemeldet ist."
+      },
+      {
+        "k": "Band und Geräte",
+        "de": "Band n78. Endgeräte müssen es im Standalone-Betrieb beherrschen.",
+        "us": "Band n48. Ein Gerät, das in Deutschland funktioniert, unterstützt es nicht automatisch."
       },
       {
         "k": "Gerätezulassung",
         "de": "CE-Kennzeichnung nach der Funkanlagenrichtlinie (RED)",
-        "us": "FCC Equipment Authorization"
+        "us": "FCC Equipment Authorization, für CBRS-Geräte mit Zulassung nach Part 96"
+      },
+      {
+        "k": "Installation",
+        "de": "Standortbescheinigung der Bundesnetzagentur für ortsfeste Funkanlagen ab 10 Watt Strahlungsleistung (EIRP)",
+        "us": "Certified Professional Installer (CPI) für Geräte der Kategorie B, hohe Außenantennen und Geräte ohne eigene Standortbestimmung"
       },
       {
         "k": "Kritische Infrastruktur",
-        "de": "KRITIS und NIS2",
-        "us": "Sektorspezifische Anforderungen"
+        "de": "NIS2-Umsetzungsgesetz (seit Dezember 2025) und KRITIS-Dachgesetz (seit März 2026)",
+        "us": "Anforderungen je Branche, zum Beispiel für Stromnetze und Häfen"
       },
       {
         "k": "Belegschaft",
-        "de": "Mitbestimmung des Betriebsrats bei technischen Systemen, die Beschäftigte überwachen können",
-        "us": "Andere Regeln, oft standortspezifisch"
+        "de": "Der Betriebsrat bestimmt mit, wenn ein technisches System Beschäftigte überwachen kann (§ 87 BetrVG).",
+        "us": "Andere Regeln, oft je Standort verschieden"
       }
     ],
     "offerTitle": "Was wir bieten",
@@ -1784,16 +1927,51 @@
         "text": "Raum Nürnberg und Spokane, Washington, und vor Ort, wo Ihr Projekt ist."
       }
     ],
-    "readTitle": "Weiterlesen",
-    "read": [
-      {
-        "label": "Die eigene 5G-Frequenz in Deutschland",
-        "href": "/de/blog/germany-local-5g-spectrum/"
-      },
-      {
-        "label": "CBRS in den USA",
-        "href": "/de/blog/private-5g-spectrum/"
-      }
+    "keep": {
+      "title": "Was gleich bleiben kann",
+      "items": [
+        "Aufbau des Core Network und Anbindung an IT und OT",
+        "Anforderungen der Anwendungen: Latency, Verfügbarkeit, Vorrang",
+        "Testfälle und Abnahmekriterien",
+        "Dokumentation und Abläufe für den Betrieb"
+      ]
+    },
+    "change": {
+      "title": "Was sich ändern muss",
+      "items": [
+        "Frequenzen, Kanalplan und Sendeleistung",
+        "Funktechnik und Endgeräte mit dem passenden Band",
+        "Anmeldung bei der Behörde oder beim Spectrum Access System",
+        "Zulassungen, Nachweise und Personal für die Installation"
+      ]
+    },
+    "order": {
+      "title": "Der zweite Standort in vier Schritten",
+      "items": [
+        {
+          "title": "Geräteliste prüfen",
+          "text": "Welche Geräte beherrschen das Band des Ziellandes und sind dort zugelassen? Klären Sie das zuerst, denn die Antwort bestimmt Einkauf und Zeitplan."
+        },
+        {
+          "title": "Frequenz klären",
+          "text": "In Deutschland beginnen Sie früh mit Funkplanung und Antrag. In den USA prüfen Sie, ob am Standort Radar, PAL-Inhaber oder Nachbarn im selben Band senden."
+        },
+        {
+          "title": "Vor Ort messen",
+          "text": "Hallen sehen ähnlich aus und verhalten sich für Funk trotzdem verschieden. Regale, Wände und Maschinen entscheiden, wie viele Funkzellen nötig sind."
+        },
+        {
+          "title": "Abnahme wiederholen",
+          "text": "Dieselben Testfälle wie am ersten Standort, mit den Geräten des zweiten. So sehen Sie sofort, was sich anders verhält."
+        }
+      ]
+    },
+    "sources": [
+      "Bundesnetzagentur: Lokale Netze, Übersicht und Antragsunterlagen | https://www.bundesnetzagentur.de/lokalesbreitband",
+      "§ 91 Telekommunikationsgesetz: Zuteilung und Sechs-Wochen-Frist | https://www.gesetze-im-internet.de/tkg_2021/__91.html",
+      "§ 4 BEMFV: Standortbescheinigung | https://www.gesetze-im-internet.de/bemfv/__4.html",
+      "§ 87 Betriebsverfassungsgesetz: Mitbestimmungsrechte | https://www.gesetze-im-internet.de/betrvg/__87.html",
+      "47 CFR Part 96: Citizens Broadband Radio Service (eCFR) | https://www.ecfr.gov/current/title-47/part-96"
     ]
   },
   "usPrivacy": {
@@ -1858,7 +2036,9 @@
     "menu": "Menü",
     "imprintLabel": "Impressum",
     "privacyLabel": "Datenschutz",
-    "responseValue": "Innerhalb eines Werktags"
+    "responseValue": "Innerhalb eines Werktags",
+    "breadcrumbs": "Brotkrumen",
+    "sources": "Quellen"
   },
   "connectedCar": {
     "platformLabel": "Fahrzeugplattform",
@@ -1935,23 +2115,26 @@
       "description": "5G-Campusnetze, die in der Produktion laufen: Frequenzen (3,7 GHz / CBRS), Funkplanung, Geräteintegration und Abnahmetests. Herstellerunabhängig."
     },
     "germanyUs": {
-      "title": "Campusnetze in Deutschland und den USA aus einer Hand",
-      "description": "Lokale 3,7-GHz-Frequenzen oder CBRS, CE oder FCC, Betriebsrat und mehr: ein Team, das Ihr Netzkonzept über den Atlantik bringt."
+      "title": "5G-Campusnetz: Regeln in Deutschland und USA im Vergleich",
+      "description": "Frequenzen, Gerätezulassung, Installation und Betriebsrat: was für 5G-Campusnetze in Deutschland und den USA gilt und was am zweiten Standort anders wird."
     },
     "frmcs": {
       "title": "FRMCS: Funkplanung und Integration für die Bahn",
       "description": "Von GSM-R zu FRMCS: Funkplanung, Koexistenz, Integration der Bordtechnik und Testkonzepte für Bahnbetreiber und Fahrzeughersteller."
     },
     "service": {
-      "private5g": {
-        "name": "Private 5G für die Industrie"
-      },
-      "frmcs": {
-        "name": "FRMCS: RF-Planung und Integration"
-      },
-      "automotive": {
-        "name": "Integration und Test vernetzter Fahrzeuge"
-      }
+      "private5g": "Private 5G für die Industrie",
+      "frmcs": "FRMCS: RF-Planung und Integration",
+      "automotive": "Integration und Test vernetzter Fahrzeuge",
+      "esim": "eSIM und iSIM",
+      "iot": "IoT-Konnektivität",
+      "ntn": "Mobilfunk über Satellit (NTN)",
+      "kritis": "KRITIS und NIS2 für Funk- und Campusnetze",
+      "sixg": "6G-Vorbereitung",
+      "platform": "Konnektivitätsplattformen"
+    },
+    "organization": {
+      "description": "SAJ Connect GmbH (Offenhausen; HRB 45795, AG Nürnberg) ist eine herstellerunabhängige Ingenieurberatung für Funkprojekte: Private 5G, FRMCS, Connected-Vehicle-Integration und -Test, IoT/eSIM, NTN, KRITIS/NIS2."
     }
   }
 }

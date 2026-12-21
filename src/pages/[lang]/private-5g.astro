@@ -1,10 +1,16 @@
 ---
+import photo from "../../assets/images/private5g-fabrik.webp";
 import Layout from "../../layouts/Layout.astro";
 import PageHero from "../../components/PageHero.astro";
 import CtaBanner from "../../components/CtaBanner.astro";
 import HeroCta from "../../components/HeroCta.astro";
+import RelatedPosts from "../../components/RelatedPosts.astro";
+import SourceList from "../../components/SourceList.astro";
+import TextRows from "../../components/TextRows.astro";
+import { figureHtml } from "../../figures/figures.mjs";
 import { LOCALES, t, getDict, type Locale } from "../../i18n/utils";
-import { seoText, serviceJsonLd, serviceName } from "../../lib/seo";
+import { parseSource } from "../../lib/posts";
+import { seoText, serviceJsonLd } from "../../lib/seo";
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -13,22 +19,24 @@ export function getStaticPaths() {
 interface Step {
   title: string;
   text: string;
-  links: { label: string; href: string }[];
+  links?: { label: string; href: string }[];
 }
 
 const { lang } = Astro.params as { lang: Locale };
 const tt = t(lang);
 const meta = seoText(lang, "private5g");
-const svcName = serviceName(lang, "private5g");
-const jsonLd = svcName
-  ? [serviceJsonLd({ locale: lang, path: Astro.url.pathname, name: svcName, description: tt("private5g.metaDescription") })]
-  : [];
+const description = meta?.description ?? tt("private5g.metaDescription");
+const jsonLd = [serviceJsonLd({ locale: lang, path: Astro.url.pathname, key: "private5g", description })];
 const stall = getDict<string[]>(lang, "private5g.stall.items") ?? [];
 const steps = getDict<Step[]>(lang, "private5g.steps.items") ?? [];
+const models = getDict<Step[]>(lang, "private5g.models.items") ?? [];
+const cost = getDict<string[]>(lang, "private5g.cost.paras") ?? [];
+const faq = getDict<{ q: string; a: string }[]>(lang, "private5g.faq.items") ?? [];
+const sources = (getDict<string[]>(lang, "private5g.sources") ?? []).map(parseSource);
 ---
 
-<Layout title={`${tt("private5g.metaTitle")} — ${tt("site.name")}`} seoTitle={meta?.title} description={meta?.description ?? tt("private5g.metaDescription")} jsonLd={jsonLd}>
-  <PageHero label="Private 5G" title={tt("private5g.title")} lede={tt("private5g.lede")} image="/images/private5g-fabrik.webp" imagePosition="center 45%">
+<Layout title={`${tt("private5g.metaTitle")} — ${tt("site.name")}`} seoTitle={meta?.title} description={description} jsonLd={jsonLd}>
+  <PageHero title={tt("private5g.title")} lede={tt("private5g.lede")} image={photo} imagePosition="center 45%">
     <HeroCta />
   </PageHero>
 
@@ -48,30 +56,50 @@ const steps = getDict<Step[]>(lang, "private5g.steps.items") ?? [];
   <section class="paper-sheet">
     <div class="container-prose py-16 md:py-24">
       <h2 class="display-md" style="color: var(--color-paper-ink);">{tt("private5g.steps.title")}</h2>
-      <ol class="mt-10">
-        {steps.map((step, idx) => (
-          <li class="grid grid-cols-1 gap-y-3 py-8 md:grid-cols-12 md:gap-x-12" style={idx > 0 ? "border-top: 1px solid color-mix(in srgb, var(--color-paper-ink) 18%, transparent);" : ""}>
-            <div class="md:col-span-4">
-              <p class="mono-label text-[var(--color-saj-green-bright)]">{String(idx + 1).padStart(2, "0")}</p>
-              <h3 class="heading-card mt-1" style="color: var(--color-paper-ink);">{step.title}</h3>
-            </div>
-            <div class="md:col-span-8">
-              <p class="max-w-[62ch] text-base leading-relaxed" style="color: var(--color-paper-muted);">{step.text}</p>
-              {step.links.length > 0 && (
-                <ul class="mt-3 space-y-1">
-                  {step.links.map((l) => (
-                    <li>
-                      <a href={l.href} class="text-sm font-bold text-[var(--color-cobalt-light)] underline decoration-1 underline-offset-4">{l.label} →</a>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </li>
-        ))}
-      </ol>
+      <TextRows rows={steps} numbered />
     </div>
   </section>
+
+  <!-- Kosten: nur Zahlen, die sich aus der Gebührenverordnung nachrechnen lassen -->
+  <section class="surface-carbon">
+    <div class="container-prose py-16 md:py-24">
+      <h2 class="display-md text-[var(--color-text-on-carbon)]">{tt("private5g.cost.title")}</h2>
+      <div class="mt-8 max-w-[68ch] space-y-5 text-base leading-relaxed text-[var(--color-text-on-carbon-muted)]">
+        {cost.map((p) => <p>{p}</p>)}
+      </div>
+      <Fragment set:html={figureHtml("gebuehr", lang)} />
+    </div>
+  </section>
+
+  <!-- Betriebsmodelle -->
+  <section class="paper-sheet">
+    <div class="container-prose py-16 md:py-24">
+      <h2 class="display-md" style="color: var(--color-paper-ink);">{tt("private5g.models.title")}</h2>
+      <TextRows rows={models} />
+      <p class="mt-6 max-w-[60ch] text-lg font-bold leading-relaxed" style="color: var(--color-paper-ink);">{tt("private5g.models.closing")}</p>
+    </div>
+  </section>
+
+  <!-- Häufige Fragen und Quellen -->
+  <section class="surface-carbon">
+    <div class="container-prose py-16 md:py-24">
+      <h2 class="display-md text-[var(--color-text-on-carbon)]">{tt("private5g.faq.title")}</h2>
+      <div class="mt-10 grid grid-cols-1 gap-x-16 gap-y-10 md:grid-cols-2">
+        {faq.map((item) => (
+          <div>
+            <h3 class="heading-card text-[var(--color-text-on-carbon)]">{item.q}</h3>
+            <p class="mt-3 max-w-[56ch] text-base leading-relaxed text-[var(--color-text-on-carbon-muted)]">{item.a}</p>
+          </div>
+        ))}
+      </div>
+      <h2 class="heading-card mt-16 text-[var(--color-text-on-carbon)]">{tt("ui.sources")}</h2>
+      <div class="mt-4">
+        <SourceList sources={sources} />
+      </div>
+    </div>
+  </section>
+
+  <RelatedPosts lang={lang} slugs={["private-5g-vs-wifi-6e", "germany-local-5g-spectrum", "private-5g-spectrum", "brazil-private-5g-spectrum"]} />
 
   <CtaBanner />
 </Layout>

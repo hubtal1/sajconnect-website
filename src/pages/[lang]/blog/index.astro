@@ -1,9 +1,9 @@
 ---
-import { getCollection } from "astro:content";
 import PageHero from "../../../components/PageHero.astro";
 import Layout from "../../../layouts/Layout.astro";
 import { LOCALES, t, localizedPath, contentSlug, type Locale } from "../../../i18n/utils";
-import { seoText } from "../../../lib/seo";
+import { publishedPosts } from "../../../lib/posts";
+import { IN_LANGUAGE, seoText } from "../../../lib/seo";
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -13,14 +13,11 @@ const { lang } = Astro.params as { lang: Locale };
 const tt = t(lang);
 const meta = seoText(lang, "blog");
 
-const posts = await getCollection("blog", ({ data }) => !data.draft && data.locale === lang);
-posts.sort((a, b) => +b.data.publishedAt - +a.data.publishedAt);
-
-const dateLocale = lang === "de" ? "de-DE" : lang === "pt-br" ? "pt-BR" : "en-US";
+const posts = await publishedPosts(lang);
 ---
 
 <Layout title={tt("blog.title")} seoTitle={meta?.title} description={meta?.description ?? tt("blog.lead")}>
-  <PageHero label="Blog" title={tt("blog.title")} lede={tt("blog.lead")} />
+  <PageHero title={tt("blog.title")} lede={tt("blog.lead")} />
 
   <section class="surface-carbon">
     <div class="container-prose pb-24 pt-14 md:pb-32 md:pt-20">
@@ -46,10 +43,11 @@ const dateLocale = lang === "de" ? "de-DE" : lang === "pt-br" ? "pt-BR" : "en-US
 
                 <div class="col-span-12 md:col-span-2">
                   <p class="mono-spec text-[var(--color-text-on-carbon-muted)]">
-                    {new Date(post.data.publishedAt).toLocaleDateString(dateLocale, {
+                    {new Date(post.data.publishedAt).toLocaleDateString(IN_LANGUAGE[lang], {
                       year: "numeric",
                       month: "long",
                       day: "numeric",
+                      timeZone: "UTC",
                     })}
                   </p>
                 </div>

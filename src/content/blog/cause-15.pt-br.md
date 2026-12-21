@@ -2,9 +2,13 @@
 title: "Cause 15"
 locale: "pt-br"
 description: "Por que um módulo 5G foi reprovado no aceite da operadora, e o que um único trace revelou."
-author: "SAJ Connect Team"
+seoTitle: "Cause 15: por que um módulo 5G foi reprovado no aceite"
+seoDescription: "Uma operadora recusou a homologação de um módulo 5G e o trace mostrou Cause 15. O que um único trace revelou, uns quarenta minutos depois do primeiro registro."
+author: "Sebastian Schweiger"
 publishedAt: 2026-08-28
+reviewedAt: 2026-12-21
 tags: ["testing", "devices", "certification", "automotive"]
+sources: ["3GPP TS 24.501: protocolo NAS do 5G, Cause #15 (ETSI, PDF) | https://www.etsi.org/deliver/etsi_ts/124500_124599/124501/18.14.00_60/ts_124501v181400p.pdf", "3GPP TS 24.301: protocolo NAS do LTE, Cause #15 (ETSI, PDF) | https://www.etsi.org/deliver/etsi_ts/124300_124399/124301/18.09.00_60/ts_124301v180900p.pdf"]
 cta: "Uma rede não aceita o seu dispositivo?"
 draft: false
 ---
@@ -28,6 +32,8 @@ Ficamos ali um tempo sem avançar, até que alguém sugeriu tirar o módulo do l
 Fez attach na primeira tentativa. Sem erro, sem demora.
 
 O laboratório rodava uma Femtocell própria, conectada ao core de produção, configurada para aceitar apenas dispositivos de teste. Alguém tinha montado aquilo anos antes, e havia um erro na configuração: todo UE comum era rejeitado. Ninguém tinha percebido, porque num laboratório cheio de dispositivos de teste nunca aparece nada comum. O dispositivo que fomos defender tinha se comportado corretamente o tempo todo.
+
+[[grafik:cause-15]]
 
 Do primeiro trace até a resposta, uns quarenta minutos.
 

@@ -1,0 +1,78 @@
+---
+/** Sprachmenü ohne React. Die Liste steht immer im HTML: Suchmaschinen brauchen die Links. */
+import { LOCALES, type Locale } from "../i18n/utils";
+
+interface Props {
+  currentLocale: Locale;
+  /** Ziel je Sprache; fehlt eine Übersetzung, zeigt der Link auf die Übersicht dieser Sprache */
+  hrefs: Record<Locale, string>;
+}
+
+const { currentLocale, hrefs } = Astro.props;
+const labels: Record<Locale, string> = { de: "DE", en: "EN", "pt-br": "PT" };
+const fullLabels: Record<Locale, string> = { de: "Deutsch", en: "English", "pt-br": "Português (BR)" };
+const hrefLangs: Record<Locale, string> = { de: "de", en: "en", "pt-br": "pt-BR" };
+// Name des Knopfs für Screenreader; das sichtbare Kürzel (DE/EN/PT) bleibt enthalten.
+const buttonLabels: Record<Locale, string> = {
+  de: "Sprache wählen, aktuell Deutsch (DE)",
+  en: "Choose language, current: English (EN)",
+  "pt-br": "Selecionar idioma, atual: Português (PT)",
+};
+---
+
+<div class="relative" data-lang-switch>
+  <button
+    type="button"
+    class="mono-label flex items-center gap-1.5 border border-[var(--color-hairline-dark)] bg-transparent px-3 py-1.5 text-[var(--color-text-on-carbon-muted)] transition-colors hover:border-[var(--color-cobalt-light)] hover:text-[var(--color-cobalt-light)]"
+    aria-label={buttonLabels[currentLocale]}
+    aria-haspopup="true"
+    aria-expanded="false"
+  >
+    {labels[currentLocale]}
+    <svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+      <path d="M2 4l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+  </button>
+  <ul class="absolute right-0 mt-2 hidden min-w-[180px] border border-[var(--color-hairline-dark)] bg-[var(--color-carbon)] py-1.5 backdrop-blur-md">
+    {LOCALES.map((loc) => (
+      <li>
+        <a
+          href={hrefs[loc]}
+          hreflang={hrefLangs[loc]}
+          class:list={[
+            "flex items-center justify-between px-4 py-2 text-sm transition-colors hover:bg-[var(--color-carbon-soft)]",
+            loc === currentLocale ? "text-[var(--color-cobalt-light)]" : "text-[var(--color-text-on-carbon-muted)] hover:text-[var(--color-bone)]",
+          ]}
+        >
+          <span>{fullLabels[loc]}</span>
+          <span class="mono-label text-[var(--color-text-on-carbon-faint)]">{labels[loc]}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  function setOpen(root: Element, open: boolean) {
+    root.querySelector("ul")?.classList.toggle("hidden", !open);
+    root.querySelector("button")?.setAttribute("aria-expanded", String(open));
+  }
+  // Einmal am Dokument: gilt auch nach einem Seitenwechsel über den ClientRouter.
+  document.addEventListener("click", (event) => {
+    const target = event.target as Element;
+    document.querySelectorAll("[data-lang-switch]").forEach((root) => {
+      const button = root.querySelector("button");
+      if (button?.contains(target)) setOpen(root, button.getAttribute("aria-expanded") !== "true");
+      else if (!root.contains(target)) setOpen(root, false);
+    });
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    document.querySelectorAll("[data-lang-switch]").forEach((root) => {
+      const button = root.querySelector("button");
+      if (button?.getAttribute("aria-expanded") !== "true") return;
+      setOpen(root, false);
+      button.focus();
+    });
+  });
+</script>

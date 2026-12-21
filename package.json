@@ -11,8 +11,6 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
-    "cms": "decap-server",
-    "dev:cms": "concurrently -n astro,cms -c cyan,magenta \"npm run dev\" \"npm run cms\"",
     "format": "prettier --write ."
   },
   "dependencies": {
@@ -36,8 +34,6 @@
   "devDependencies": {
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "concurrently": "^9.1.0",
-    "decap-server": "^3.1.0",
     "prettier": "^3.4.0",
     "prettier-plugin-astro": "^0.14.1",
     "prettier-plugin-tailwindcss": "^0.6.9"

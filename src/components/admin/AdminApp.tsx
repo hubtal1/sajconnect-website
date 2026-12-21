@@ -124,7 +124,7 @@ function serializeMd(kind: Kind, fm: Record<string, string | string[]>, body: st
     lines.push(`summary: ${q(fm.summary)}`);
   } else {
     lines.push(`description: ${q(fm.description)}`);
-    lines.push(`author: ${q(fm.author || "SAJ Connect Team")}`);
+    lines.push(`author: ${q(fm.author || "Sebastian Schweiger")}`);
   }
   lines.push(`publishedAt: ${publishedAt}`);
   if (kind === "blog") {
@@ -251,7 +251,7 @@ function newForm(kind: Kind): FormState {
     location: "Remote / Hybrid",
     employmentType: "full-time",
     department: "Engineering",
-    author: "SAJ Connect Team",
+    author: "Sebastian Schweiger",
     tags: "news",
     langs: {
       de: { ...emptyLang(), enabled: true },

@@ -4,9 +4,11 @@ locale: "de"
 description: "Wann sich ein Campusnetz lohnt, wann Wi-Fi die bessere Wahl ist — und warum die Antwort oft ‚beides‘ lautet. Mit Prüffragen für Ihre Entscheidung."
 seoTitle: "5G-Campusnetz oder WLAN (Wi-Fi 6E) in der Fabrik: Leitfaden"
 seoDescription: "Wann sich ein Campusnetz lohnt, wann WLAN die bessere Wahl ist und warum die Antwort oft „beides“ lautet. Mit Prüffragen zur Entscheidung."
-author: "SAJ Connect Team"
+author: "Sebastian Schweiger"
 publishedAt: 2026-07-10
+reviewedAt: 2026-12-21
 tags: ["private-5g", "wifi", "industry"]
+sources: ["Bundesnetzagentur: Allgemeinzuteilung WLAN 5.945–6.425 MHz, Vfg. 76/2025 (PDF) | https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Frequenzen/Allgemeinzuteilungen/_DL/MobilfunkDectWlanCBFunk/vfg76_2025.pdf?__blob=publicationFile&v=5", "Bundesnetzagentur: Verwaltungsvorschrift für lokale Frequenzen 3.700–3.800 MHz (PDF) | https://www.bundesnetzagentur.de/SharedDocs/Downloads/DE/Sachgebiete/Telekommunikation/Unternehmen_Institutionen/Frequenzen/OffentlicheNetze/LokaleNetze/Verwaltungsvorschrift3.7-3.8GHz_pdf.pdf", "Gebühren für lokale Frequenzen (BGebV-FreqZut), Anlage B.0.10 | https://www.gesetze-im-internet.de/bnetzafreqzutbgebv/anlage.html", "3GPP TS 38.101-1: 5G-Bänder, darunter n78 (ETSI, PDF) | https://www.etsi.org/deliver/etsi_ts/138100_138199/13810101/18.15.00_60/ts_13810101v181500p.pdf"]
 draft: false
 ---
 
@@ -41,7 +43,7 @@ Ein Campusnetz spielt seine Stärken dort aus, wo WLAN physikalisch und konzepti
 
 Beim Geld wird selten sauber verglichen. Die Punkte, die in Angeboten gern fehlen:
 
-**Bei Private 5G:** Endgeräte und Router mit 5G-Modul kosten spürbar mehr als Wi-Fi-Pendants. SIM-/Profilverwaltung ist ein neuer Betriebsprozess. Und ein Campusnetz will betrieben werden — die Frage „wer macht Day-2?“ gehört in jede Kalkulation. Die Frequenzzuteilung der Bundesnetzagentur ist dagegen der kleinste Posten: eine überschaubare Verwaltungsgebühr, abhängig von Fläche, Bandbreite und Laufzeit — typisch vier- bis niedrig fünfstellig für zehn Jahre, plus geringe jährliche Beiträge.
+**Bei Private 5G:** Endgeräte und Router mit 5G-Modul kosten spürbar mehr als Wi-Fi-Pendants. SIM-/Profilverwaltung ist ein neuer Betriebsprozess. Und ein Campusnetz will betrieben werden — die Frage „wer macht Day-2?“ gehört in jede Kalkulation. Die Frequenzzuteilung der Bundesnetzagentur ist dagegen der kleinste Posten: eine überschaubare Verwaltungsgebühr, abhängig von Fläche, Bandbreite und Laufzeit — typisch vier- bis niedrig fünfstellig für zehn Jahre.
 
 **Bei Wi-Fi:** In anspruchsvollen Hallen wird das Access-Point-Raster dicht — Verkabelung, Switches und Montage summieren sich. Und die Kosten wiederkehrender Interference-Probleme tauchen in keinem Angebot auf, sondern erst im Betrieb: als Stillstand, Fehlersuche und Frust.
 
@@ -55,6 +57,8 @@ Beim Geld wird selten sauber verglichen. Die Punkte, die in Angeboten gern fehle
 6. Wer betreibt das Netz in drei Jahren — Ihr Team, ein Partner, der Ausrüster?
 
 Dreimal oder öfter „ja“ bei 1–4: Rechnen Sie Private 5G ernsthaft durch. Überwiegend „nein“ und Frage 5 dagegen: Ein gut geplantes Wi-Fi 6E wird Sie glücklicher und günstiger machen.
+
+[[grafik:entscheidung]]
 
 ## Die realistische Antwort heißt oft: beides
 

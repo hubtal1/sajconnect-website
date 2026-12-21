@@ -1,9 +1,15 @@
 ---
-import LanguageSwitcher from "./LanguageSwitcher.tsx";
-import ThemeToggle from "./ThemeToggle.tsx";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+import ThemeToggle from "./ThemeToggle.astro";
 import Logo from "./Logo.astro";
 import { getLocaleFromUrl, t, localizedPath, type Locale } from "../i18n/utils";
 
+interface Props {
+  /** Ziele des Sprachmenüs (kommen aus dem Layout) */
+  languageHrefs: Record<Locale, string>;
+}
+
+const { languageHrefs } = Astro.props;
 const locale: Locale = getLocaleFromUrl(Astro.url);
 const tt = t(locale);
 
@@ -21,6 +27,7 @@ const capabilities = [
   { label: tt("nav.ntn"), href: localizedPath(locale, "/ntn") },
   { label: tt("nav.platform"), href: localizedPath(locale, "/connectivity-platform") },
   { label: tt("nav.kritis"), href: localizedPath(locale, "/kritis") },
+  { label: tt("nav.sixg"), href: localizedPath(locale, "/6g") },
 ];
 
 const nav = [
@@ -67,8 +74,8 @@ const nav = [
     </nav>
 
     <div class="flex items-center gap-2">
-      <ThemeToggle client:idle />
-      <LanguageSwitcher client:idle currentLocale={locale} pathname={Astro.url.pathname} />
+      <ThemeToggle />
+      <LanguageSwitcher currentLocale={locale} hrefs={languageHrefs} />
       <a href={localizedPath(locale, "/contact")} class="btn-dossier ml-1 hidden !px-4 !py-2 md:inline-flex">
         {tt("nav.projectCheck")}
       </a>

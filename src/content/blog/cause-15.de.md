@@ -4,9 +4,11 @@ locale: "de"
 description: "Warum ein 5G-Modul an der Freigabe eines Netzbetreibers scheiterte und was ein einziger Trace zeigte."
 seoTitle: "Cause 15: Warum ein 5G-Modul die Netzfreigabe nicht bestand"
 seoDescription: "Ein Netzbetreiber lehnte ein 5G-Modul ab, im Trace stand Cause 15. Was ein einziger Trace auf der Luftschnittstelle zeigte, nach etwa 40 Minuten."
-author: "SAJ Connect Team"
+author: "Sebastian Schweiger"
 publishedAt: 2026-08-28
+reviewedAt: 2026-12-21
 tags: ["testing", "devices", "certification", "automotive"]
+sources: ["3GPP TS 24.501: 5G-NAS-Protokoll, Cause #15 (ETSI, PDF) | https://www.etsi.org/deliver/etsi_ts/124500_124599/124501/18.14.00_60/ts_124501v181400p.pdf", "3GPP TS 24.301: LTE-NAS-Protokoll, Cause #15 (ETSI, PDF) | https://www.etsi.org/deliver/etsi_ts/124300_124399/124301/18.09.00_60/ts_124301v180900p.pdf"]
 cta: "Ein Netz nimmt Ihr Gerät nicht an?"
 draft: false
 ---
@@ -30,6 +32,8 @@ Wir standen eine Weile herum und kamen nicht weiter, bis irgendwann jemand vorsc
 Es attachte im ersten Anlauf. Keine Fehler, keine Verzögerung.
 
 Im Labor lief eine eigene Femtozelle, angebunden an den Live-Core, konfiguriert so, dass sie nur Testgeräte annimmt. Jemand hatte das Jahre zuvor aufgebaut, und in der Konfiguration steckte ein Fehler, sodass jedes gewöhnliche UE abgewiesen wurde. Aufgefallen war das nie, weil in einem Labor voller Testgeräte eben nie etwas Gewöhnliches vorbeikommt. Das Gerät, für das wir angereist waren, hatte sich die ganze Zeit korrekt verhalten.
+
+[[grafik:cause-15]]
 
 Vom ersten Trace bis zur Auflösung vergingen etwa vierzig Minuten.
 

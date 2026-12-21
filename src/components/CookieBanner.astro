@@ -1,0 +1,79 @@
+---
+/**
+ * Hinweis zu Statistik-Skripten. Ohne React und nur in der Sprache der Seite:
+ * Der Text liegt in einem <template> und kommt erst in die Seite, wenn er gebraucht wird.
+ */
+import { getLocaleFromUrl, t } from "../i18n/utils";
+
+const tt = t(getLocaleFromUrl(Astro.url));
+---
+
+<template data-cookie-template>
+  <div
+    data-cookie-banner
+    role="dialog"
+    aria-live="polite"
+    aria-label={tt("cookie.headline")}
+    class="fixed inset-x-0 bottom-0 z-50 px-2 pb-2 sm:px-4 sm:pb-4 md:px-6 md:pb-6"
+  >
+    <!-- Auf dem Handy kompakt (ohne Kopfzeile, Buttons nebeneinander), damit der Hero-Button sichtbar bleibt -->
+    <div class="mx-auto max-w-3xl border border-[var(--color-hairline-dark)] bg-[var(--color-carbon-soft)]/95 p-3 backdrop-blur-lg sm:p-6 md:p-7">
+      <div class="hidden items-center gap-2 sm:flex">
+        <span class="block h-1.5 w-1.5 rounded-full bg-[var(--color-cobalt-light)]" style="box-shadow: 0 0 12px rgba(36,64,240,0.6);"></span>
+        <p class="mono-label text-[var(--color-cobalt-light)]">Privacy</p>
+      </div>
+      <h3 class="heading-card mt-3 hidden text-[var(--color-bone)] sm:block">{tt("cookie.headline")}</h3>
+      <p class="text-[0.8125rem] leading-snug text-[var(--color-text-on-carbon-muted)] sm:mt-3 sm:text-sm sm:leading-5">{tt("cookie.text")}</p>
+      <div class="mt-2 flex flex-row gap-2 sm:mt-5 sm:justify-end">
+        <button type="button" data-consent="decline" class="btn btn-ghost flex-1 justify-center !py-1.5 !px-3 text-sm sm:flex-none sm:!py-2 sm:!px-4">{tt("cookie.decline")}</button>
+        <button type="button" data-consent="accept" class="btn btn-primary flex-1 justify-center !py-1.5 !px-3 text-sm sm:flex-none sm:!py-2 sm:!px-4">{tt("cookie.accept")}</button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+  import { EU_CONSENT_KEY, euConsentAccepted, getCountry, isUS, loadMarketingScripts, marketingAllowed } from "../lib/consent";
+
+  async function showIfNeeded() {
+    const country = await getCountry();
+
+    if (isUS(country)) {
+      // USA: Opt-out-Prinzip (CPRA) — kein EU-Banner. Marketing lädt sofort,
+      // außer der Nutzer hat widersprochen oder sein Browser sendet GPC.
+      if (marketingAllowed(country)) loadMarketingScripts();
+      return;
+    }
+
+    // EU + Rest: Opt-in-Prinzip — ohne gespeicherte Entscheidung blockieren.
+    if (euConsentAccepted()) {
+      loadMarketingScripts();
+      return;
+    }
+    try {
+      if (localStorage.getItem(EU_CONSENT_KEY)) return;
+    } catch {
+      /* Speicher nicht verfügbar: Hinweis zeigen */
+    }
+    // Erst jetzt nachsehen: Während der Abfrage kann die Seite gewechselt haben.
+    const template = document.querySelector<HTMLTemplateElement>("template[data-cookie-template]");
+    if (!template || document.querySelector("[data-cookie-banner]")) return;
+    template.after(template.content.cloneNode(true));
+  }
+
+  document.addEventListener("click", (event) => {
+    const button = (event.target as Element | null)?.closest?.<HTMLElement>("[data-cookie-banner] [data-consent]");
+    if (!button) return;
+    const consent = button.dataset.consent;
+    try {
+      localStorage.setItem(EU_CONSENT_KEY, JSON.stringify({ consent, at: new Date().toISOString() }));
+    } catch {
+      /* Speicher nicht verfügbar */
+    }
+    if (consent === "accept") loadMarketingScripts();
+    button.closest("[data-cookie-banner]")?.remove();
+  });
+
+  // Läuft nach dem Laden und nach jedem Seitenwechsel über den ClientRouter.
+  document.addEventListener("astro:page-load", showIfNeeded);
+</script>

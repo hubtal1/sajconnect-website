@@ -1,0 +1,72 @@
+---
+/**
+ * Brotkrumen, sichtbar und als BreadcrumbList für Suchmaschinen aus denselben Daten.
+ * Der Pfad ergibt sich aus der Adresse, die Namen aus der Sprachdatei.
+ */
+import { getLocaleFromUrl, localizedPath, t } from "../i18n/utils";
+import { breadcrumbJsonLd } from "../lib/seo";
+
+interface Props {
+  /** Name der Seite, wenn er nicht aus der Sprachdatei kommt (Beitrag, Stelle) */
+  current?: string;
+}
+
+const SECTIONS: Record<string, { label: string; parent?: string }> = {
+  automotive: { label: "nav.automotive" },
+  "private-5g": { label: "nav.private5g" },
+  frmcs: { label: "nav.rail" },
+  "germany-us": { label: "nav.germanyUs" },
+  capabilities: { label: "nav.capabilities" },
+  esim: { label: "nav.esim", parent: "capabilities" },
+  iot: { label: "nav.iot", parent: "capabilities" },
+  ntn: { label: "nav.ntn", parent: "capabilities" },
+  "connectivity-platform": { label: "nav.platform", parent: "capabilities" },
+  kritis: { label: "nav.kritis", parent: "capabilities" },
+  "6g": { label: "nav.sixg", parent: "capabilities" },
+  blog: { label: "nav.fieldStories" },
+  about: { label: "nav.about" },
+  careers: { label: "nav.careers" },
+  contact: { label: "nav.contact" },
+  imprint: { label: "footer.imprint" },
+  privacy: { label: "footer.privacy" },
+  "do-not-sell": { label: "Do Not Sell" },
+};
+
+const { current } = Astro.props;
+const locale = getLocaleFromUrl(Astro.url);
+const tt = t(locale);
+const [, section, slug] = Astro.url.pathname.split("/").filter(Boolean);
+
+const items: { label: string; href: string }[] = [];
+if (section && SECTIONS[section]) {
+  const { label, parent } = SECTIONS[section];
+  items.push({ label: tt("nav.home"), href: localizedPath(locale, "/") });
+  if (parent) items.push({ label: tt(SECTIONS[parent].label), href: localizedPath(locale, `/${parent}`) });
+  items.push({ label: tt(label), href: localizedPath(locale, `/${section}`) });
+  if (slug && current) items.push({ label: current, href: Astro.url.pathname });
+} else if (section) {
+  // Neue Seite ohne Eintrag oben: lieber beim Bauen auffallen als still ohne Brotkrumen erscheinen.
+  throw new Error(`Breadcrumbs.astro: Name für die Seite "${section}" fehlt in SECTIONS`);
+}
+---
+
+{items.length > 0 && (
+  <nav aria-label={tt("ui.breadcrumbs")} class="mb-8 text-sm" style="color: #aab4f0;">
+    <ol class="flex items-center gap-x-2">
+      {items.map((item, index) => {
+        const last = index === items.length - 1;
+        return (
+          <li class:list={["flex items-center gap-x-2", last ? "min-w-0" : "shrink-0"]}>
+            {index > 0 && <span aria-hidden="true">/</span>}
+            {last ? (
+              <span aria-current="page" class="truncate text-white">{item.label}</span>
+            ) : (
+              <a href={item.href} class="inline-flex min-h-6 items-center underline-offset-4 transition-colors hover:text-white hover:underline">{item.label}</a>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+  </nav>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbJsonLd(items))} />
+)}

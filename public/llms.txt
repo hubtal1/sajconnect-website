@@ -13,13 +13,20 @@
 - [NTN (satellite)](https://www.sajconnect.com/en/ntn/)
 - [Connectivity Platform](https://www.sajconnect.com/en/connectivity-platform/)
 - [KRITIS & NIS2](https://www.sajconnect.com/en/kritis/)
+- [6G](https://www.sajconnect.com/en/6g/)
 - [Field Stories](https://www.sajconnect.com/en/blog/)
 - [About](https://www.sajconnect.com/en/about/)
 - [Request a project check](https://www.sajconnect.com/en/contact/)
-- [Careers](https://www.sajconnect.com/en/careers/)
 - [Germany & US](https://www.sajconnect.com/en/germany-us/)
 - [Legal Notice](https://www.sajconnect.com/en/imprint/)
 - [Privacy Policy](https://www.sajconnect.com/en/privacy/)
+
+## Field Stories
+
+- [Your Own 5G Spectrum in Germany: application, fees, duration](https://www.sajconnect.com/en/blog/germany-local-5g-spectrum/)
+- [How CBRS Actually Works: private 5G spectrum in the US](https://www.sajconnect.com/en/blog/private-5g-spectrum/)
+- [Private 5G or Wi-Fi 6E on the Factory Floor?](https://www.sajconnect.com/en/blog/private-5g-vs-wifi-6e/)
+- [Cause 15: why a 5G module was rejected in acceptance](https://www.sajconnect.com/en/blog/cause-15/)
 
 ## Deutsch
 
@@ -27,4 +34,14 @@
 - [FRMCS](https://www.sajconnect.com/de/frmcs/)
 - [KRITIS & NIS2](https://www.sajconnect.com/de/kritis/)
 - [Field Stories](https://www.sajconnect.com/de/blog/)
+- [Deutschland & USA](https://www.sajconnect.com/de/germany-us/)
+- [Die eigene 5G-Frequenz in Deutschland](https://www.sajconnect.com/de/blog/germany-local-5g-spectrum/)
+- [CBRS in den USA](https://www.sajconnect.com/de/blog/private-5g-spectrum/)
+- [Private 5G oder Wi-Fi 6E in der Fabrik?](https://www.sajconnect.com/de/blog/private-5g-vs-wifi-6e/)
+- [Cause 15](https://www.sajconnect.com/de/blog/cause-15/)
 - [Kontakt](https://www.sajconnect.com/de/contact/)
+
+## Português (Brasil)
+
+- [Private 5G](https://www.sajconnect.com/pt-br/private-5g/)
+- [Espectro 5G próprio no Brasil: o caminho pela Anatel](https://www.sajconnect.com/pt-br/blog/brazil-private-5g-spectrum/)
