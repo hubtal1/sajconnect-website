@@ -14,19 +14,19 @@ const tt = t(getLocaleFromUrl(Astro.url));
     role="dialog"
     aria-live="polite"
     aria-label={tt("cookie.headline")}
-    class="fixed inset-x-0 bottom-0 z-50 px-2 pb-2 sm:px-4 sm:pb-4 md:px-6 md:pb-6"
+    class="fixed inset-x-0 bottom-0 z-50 px-2 pb-2 md:px-0 md:pb-0"
   >
-    <!-- Auf dem Handy kompakt (ohne Kopfzeile, Buttons nebeneinander), damit der Hero-Button sichtbar bleibt -->
-    <div class="mx-auto max-w-3xl border border-[var(--color-hairline-dark)] bg-[var(--color-carbon-soft)]/95 p-3 backdrop-blur-lg sm:p-6 md:p-7">
-      <div class="hidden items-center gap-2 sm:flex">
-        <span class="block h-1.5 w-1.5 rounded-full bg-[var(--color-cobalt-light)]" style="box-shadow: 0 0 12px rgba(36,64,240,0.6);"></span>
-        <p class="mono-label text-[var(--color-cobalt-light)]">Privacy</p>
-      </div>
-      <h3 class="heading-card mt-3 hidden text-[var(--color-bone)] sm:block">{tt("cookie.headline")}</h3>
-      <p class="text-[0.8125rem] leading-snug text-[var(--color-text-on-carbon-muted)] sm:mt-3 sm:text-sm sm:leading-5">{tt("cookie.text")}</p>
-      <div class="mt-2 flex flex-row gap-2 sm:mt-5 sm:justify-end">
-        <button type="button" data-consent="decline" class="btn btn-ghost flex-1 justify-center !py-1.5 !px-3 text-sm sm:flex-none sm:!py-2 sm:!px-4">{tt("cookie.decline")}</button>
-        <button type="button" data-consent="accept" class="btn btn-primary flex-1 justify-center !py-1.5 !px-3 text-sm sm:flex-none sm:!py-2 sm:!px-4">{tt("cookie.accept")}</button>
+    <!-- Handy: kompakt, Knöpfe nebeneinander, damit der Hauptknopf sichtbar bleibt. Ab 768 px: flache Leiste am unteren Rand, damit sie wenig Inhalt verdeckt. -->
+    <div class="mx-auto max-w-3xl border border-[var(--color-hairline-dark)] bg-[var(--color-carbon-soft)]/95 p-3 backdrop-blur-lg md:max-w-none md:border-x-0 md:border-b-0 md:p-0">
+      <div class="md:mx-auto md:flex md:max-w-[1320px] md:items-center md:justify-between md:gap-8 md:px-6 md:py-3 lg:px-12">
+        <div>
+          <p class="hidden text-[0.9375rem] font-bold leading-snug text-[var(--color-bone)] sm:block">{tt("cookie.headline")}</p>
+          <p class="text-[0.8125rem] leading-snug text-[var(--color-text-on-carbon-muted)] sm:text-sm sm:leading-5">{tt("cookie.text")}</p>
+        </div>
+        <div class="mt-2 flex shrink-0 flex-row gap-2 md:mt-0">
+          <button type="button" data-consent="decline" class="btn btn-ghost min-h-11 flex-1 !px-3 !py-1.5 text-sm md:flex-none md:!px-4">{tt("cookie.decline")}</button>
+          <button type="button" data-consent="accept" class="btn btn-primary min-h-11 flex-1 !px-3 !py-1.5 text-sm md:flex-none md:!px-4">{tt("cookie.accept")}</button>
+        </div>
       </div>
     </div>
   </div>

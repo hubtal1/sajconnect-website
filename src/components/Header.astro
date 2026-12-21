@@ -37,7 +37,7 @@ const nav = [
 ---
 
 <header class="sticky top-0 z-40 border-b border-[var(--color-hairline-dark)] bg-[var(--color-carbon)] text-[var(--color-text-on-carbon)]">
-  <div class="container-prose flex h-20 items-center justify-between gap-4">
+  <div class="container-prose flex h-20 items-center justify-between gap-2 sm:gap-4">
     <a href={localizedPath(locale, "/")} class="group flex items-center transition-opacity hover:opacity-80" aria-label="SAJ Connect — Home">
       <Logo width={180} withTagline={true} />
     </a>
@@ -73,16 +73,16 @@ const nav = [
       ))}
     </nav>
 
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-1.5 sm:gap-2">
       <ThemeToggle />
       <LanguageSwitcher currentLocale={locale} hrefs={languageHrefs} />
-      <a href={localizedPath(locale, "/contact")} class="btn-dossier ml-1 hidden !px-4 !py-2 md:inline-flex">
+      <a href={localizedPath(locale, "/contact")} class="btn-dossier ml-1 hidden min-h-11 !px-4 !py-2 md:inline-flex">
         {tt("nav.projectCheck")}
       </a>
       <!-- Menü-Symbol unterhalb der Desktop-Navigation: eine Kopfzeile statt zwei -->
       <button
         type="button"
-        class="site-menu-toggle inline-flex h-10 w-10 items-center justify-center border border-[var(--color-hairline-dark)] text-[var(--color-text-on-carbon)] transition-colors hover:border-[var(--color-cobalt-light)] hover:text-[var(--color-cobalt-light)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-cobalt-light)] xl:hidden"
+        class="site-menu-toggle inline-flex h-11 w-11 items-center justify-center border border-[var(--color-hairline-dark)] text-[var(--color-text-on-carbon)] transition-colors hover:border-[var(--color-cobalt-light)] hover:text-[var(--color-cobalt-light)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-cobalt-light)] xl:hidden"
         aria-controls="site-menu"
         aria-expanded="false"
         aria-label={tt("ui.menu")}
@@ -98,7 +98,7 @@ const nav = [
   <div id="site-menu" class="border-t border-[var(--color-hairline-dark)] xl:hidden" hidden>
     <nav class="container-prose flex max-h-[calc(100dvh-5rem)] flex-col gap-1 overflow-y-auto pb-6 pt-3 text-base" aria-label={tt("ui.menu")}>
       {focus.map((s) => (
-        <a href={s.href} class="py-2 text-[var(--color-text-on-carbon-muted)] hover:text-[var(--color-cobalt-light)]">
+        <a href={s.href} class="py-2.5 text-[var(--color-text-on-carbon-muted)] hover:text-[var(--color-cobalt-light)]">
           {s.label}
         </a>
       ))}
@@ -106,7 +106,7 @@ const nav = [
         {tt("nav.capabilities")}
       </p>
       {capabilities.map((s) => (
-        <a href={s.href} class="py-2 text-[var(--color-text-on-carbon-muted)] hover:text-[var(--color-cobalt-light)]">
+        <a href={s.href} class="py-2.5 text-[var(--color-text-on-carbon-muted)] hover:text-[var(--color-cobalt-light)]">
           {s.label}
         </a>
       ))}
@@ -114,7 +114,7 @@ const nav = [
         {tt("ui.company")}
       </p>
       {[...nav, { label: tt("nav.careers"), href: localizedPath(locale, "/careers") }, { label: tt("nav.contact"), href: localizedPath(locale, "/contact") }].map((item) => (
-        <a href={item.href} class="py-2 text-[var(--color-text-on-carbon-muted)] hover:text-[var(--color-cobalt-light)]">
+        <a href={item.href} class="py-2.5 text-[var(--color-text-on-carbon-muted)] hover:text-[var(--color-cobalt-light)]">
           {item.label}
         </a>
       ))}
