@@ -22,6 +22,7 @@ Gehostet als Cloudflare Worker (nicht Pages).
 | `integrations/` | Sicherheits-Header, Änderungsdatum der Sitemap, Weiterleitungen beim Bauen |
 | `public/_redirects`, `_headers` | Weiterleitungen und Header für Cloudflare |
 | `scripts/pruefen/` | Prüfungen für Bau, Vorschau und Live-Seite |
+| `werkzeuge/firmenabfrage/` | Internes Recherchewerkzeug (OpenRegister), nicht Teil der Website, siehe README dort |
 | `worker/index.js` | Nur `/api/*` (Kontaktformular); Zugangsdaten liegen in Cloudflare |
 
 ## Befehle

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Firmenabfrage</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/stil.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="marke" href="#/">Firmenabfrage</a>
+      <span id="guthaben"></span>
+    </header>
+    <p id="demo" class="hinweis" hidden>Beispieldaten: Alle Firmen und Personen sind frei erfunden.</p>
+    <main>
+      <form id="suche" role="search">
+        <div class="suchzeile">
+          <label class="versteckt" for="name">Firmenname</label>
+          <input id="name" name="name" type="search" placeholder="Firmenname" autocomplete="off" />
+          <button id="suchknopf">Suchen <small>1 Credit</small></button>
+        </div>
+        <details id="filter">
+          <summary>Filter</summary>
+          <div class="felder">
+            <label>Ort<input name="ort" /></label>
+            <label>PLZ<input name="plz" inputmode="numeric" /></label>
+            <label>Rechtsform<select name="rechtsform"></select></label>
+            <label>Branche (WZ-Code)<input name="branche" placeholder="z. B. 61" /></label>
+            <label>Stichwort im Unternehmenszweck<input name="zweck" /></label>
+            <fieldset>
+              <legend>Mitarbeiter (gemeldet oder geschätzt)</legend>
+              <input name="mitarbeiterVon" type="number" min="0" placeholder="von" aria-label="Mitarbeiter von" />
+              <input name="mitarbeiterBis" type="number" min="0" placeholder="bis" aria-label="Mitarbeiter bis" />
+            </fieldset>
+            <fieldset>
+              <legend>Umsatz in Mio. € (gemeldet oder geschätzt)</legend>
+              <input name="umsatzVon" type="number" min="0" step="any" placeholder="von" aria-label="Umsatz von" />
+              <input name="umsatzBis" type="number" min="0" step="any" placeholder="bis" aria-label="Umsatz bis" />
+            </fieldset>
+            <label class="haken"><input name="nurAktive" type="checkbox" checked />Nur aktive Firmen</label>
+          </div>
+        </details>
+      </form>
+      <div id="inhalt" aria-live="polite"></div>
+    </main>
+    <footer>Daten: OpenRegister. Schätzungen sind gekennzeichnet. Maßgeblich ist der amtliche Registerauszug.</footer>
+  </body>
+</html>
