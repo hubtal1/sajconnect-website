@@ -187,7 +187,7 @@ function netz(firma, eigentuemer, beteiligungen) {
   const L = links.slice(0, HOECHSTENS), R = rechts.slice(0, HOECHSTENS);
   const BR = 250, HO = 52, hoehe = Math.max(L.length, R.length, 1) * 68 + 16;
   const kurz = (t) => (t.length > 32 ? `${t.slice(0, 31)}…` : t);
-  const yVon = (i, n) => (hoehe / (n + 1)) * (i + 1);
+  const yVon = (i, n) => (hoehe / n) * (i + 0.5);
   const kasten = (k, x, y, klasse) => {
     const href = zielVon(k.id);
     return s(href && klasse !== "mitte" ? "a" : "g", { class: `knoten ${klasse}`, href: klasse !== "mitte" && href, transform: `translate(${x} ${y - HO / 2})` },
@@ -253,20 +253,20 @@ function firmenseite(f, id) {
         d.owners.length ? tabelle([["Name", (o) => verweis(o.id, o.name)], ["Ort", (o) => (o.natural_person ?? o.legal_person)?.city], ["Anteil", (o) => prozent(o.percentage_share), true], ["Nennwert", (o) => zahl(o.nominal_share, { style: "currency", currency: "EUR" }), true]], d.owners) : h("p", null, "Keine Eigentümer gefunden."));
     })),
     abschnitt("Wirtschaftlich Berechtigte", h("p", { class: "leise" }, "Von OpenRegister aus den Beteiligungen berechnet, kein Auszug aus dem Transparenzregister."),
-      nachladen("Berechtigte laden", 25, `${pfad}/ubo`, (d) => d.ubos.length ? tabelle([["Name", (u) => verweis(u.id, u.name)], ["Anteil", (u) => prozent(u.percentage_share), true], ["Höchstens", (u) => prozent(u.max_percentage_share), true]], d.ubos) : h("p", null, "Keine gefunden."))),
+      nachladen("Berechtigte laden", 25, `${pfad}/ubo`, (d) => d.ubos.length ? tabelle([["Name", (u) => verweis(u.id, u.name)], ["Anteil", (u) => prozent(u.percentage_share), true], ...(d.ubos.some((u) => u.max_percentage_share != null) ? [["Höchstens", (u) => prozent(u.max_percentage_share), true]] : [])], d.ubos) : h("p", null, "Keine gefunden."))),
     abschnitt("Beteiligungen", nachladen("Beteiligungen laden", 10, `${pfad}/beteiligungen`, (d) => {
       stand.holdings = d.holdings; netzNeu();
       return beteiligungstabelle(d.holdings);
     })),
     abschnitt("Kennzahlen", zahlen, schaetzungen(f.estimates),
-      nachladen("Mehr Bilanzdaten laden", 10, `${pfad}/finanzen`, (d) => {
+      f.indicators.length > 0 && nachladen("Mehr Bilanzdaten laden", 10, `${pfad}/finanzen`, (d) => {
         zahlen.replaceChildren(kennzahlen(d.indicators, true));
         return h("p", { class: "leise" }, "Die Tabelle oben enthält jetzt alle Bilanzdaten.");
       })),
     f.documents?.length ? abschnitt("Dokumente", tabelle([["Dokument", (d) => DOKUMENTE[d.type] ?? d.type], ["Datum", (d) => datum(d.date)], ["", (d) => nachladen("Abrufen", 10, `dokument/${encodeURIComponent(d.id)}`, (x) => {
       const href = sichereAdresse(x.url ?? "");
       return href ? h("a", { href, target: "_blank", rel: "noopener noreferrer" }, "Öffnen") : h("span", null, "Nicht verfügbar");
-    })]], f.documents)) : null,
+    })]], [...f.documents].sort((a, b) => b.date.localeCompare(a.date)))) : null,
     historie.length ? abschnitt("Verlauf", tabelle([["Ab", (z) => datum(z[0])], ["Art", (z) => z[1]], ["Eintrag", (z) => z[2]]], historie)) : null,
   ];
 }
